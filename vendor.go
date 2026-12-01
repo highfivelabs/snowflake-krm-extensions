@@ -13,6 +13,10 @@ import (
 var Vendor = &rest.Vendor{
 	Name:           "snowflake",
 	DefaultBaseURL: "", // every Connection names its Snowflake
+	// AllowedHosts: under the "public" endpoint policy (--endpoints),
+	// only these. Snowflake account URLs: {org}-{account}.snowflakecomputing.com, or
+	// .snowflakecomputing.cn in the China region.
+	AllowedHosts:   []string{"*.snowflakecomputing.com", "*.snowflakecomputing.cn"},
 	CredentialKeys: []string{"token"},
 	Authorize: func(r *http.Request, c map[string]string) {
 		r.Header.Set("Authorization", "Bearer "+c["token"])
