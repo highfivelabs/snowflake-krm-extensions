@@ -100,9 +100,6 @@ spec:
                 - AZURE
                 - PING_FEDERATE
                 - CUSTOM
-                x-kubernetes-validations:
-                - rule: self == oldSelf
-                  message: "external_oauth_type cannot be changed: Snowflake never returns it, so a change would not be applied"
               name:
                 type: string
                 description: The ExternalOauthIntegration's name. A plain name (letters, digits, _ and $) is upper-cased, as Snowflake does an unquoted one; any other is kept as written, and one written in double quotes keeps its case.

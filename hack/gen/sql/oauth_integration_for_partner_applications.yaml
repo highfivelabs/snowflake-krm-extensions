@@ -2,7 +2,7 @@ kind: OauthIntegrationForPartnerApplications
 terraform: [snowflake_oauth_integration_for_partner_applications]
 scope: account
 fields:
-  oauth_client: {enum: [LOOKER, TABLEAU_DESKTOP, TABLEAU_SERVER], required: true, type: keyword, immutable: true}
+  oauth_client: {enum: [LOOKER, TABLEAU_DESKTOP, TABLEAU_SERVER], required: true, type: keyword}
   oauth_redirect_uri: {type: string}
   enabled: {type: boolean}
   oauth_issue_refresh_tokens: {type: boolean}
