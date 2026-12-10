@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_authentication_policy
     hfl.dev/api-path: /api/v2/statements (CREATE AUTHENTICATION POLICY)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: authentication.snowflake.hfl.dev
   scope: Namespaced

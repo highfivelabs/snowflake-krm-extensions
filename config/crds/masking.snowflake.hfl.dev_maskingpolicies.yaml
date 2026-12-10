@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_masking_policy
     hfl.dev/api-path: /api/v2/statements (CREATE MASKING POLICY)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: masking.snowflake.hfl.dev
   scope: Namespaced

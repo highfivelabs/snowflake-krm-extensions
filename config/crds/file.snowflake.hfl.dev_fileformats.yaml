@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_file_format, snowflake_file_format_avro, snowflake_file_format_csv, snowflake_file_format_json, snowflake_file_format_orc, snowflake_file_format_parquet, snowflake_file_format_xml
     hfl.dev/api-path: /api/v2/statements (CREATE FILE FORMAT)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: file.snowflake.hfl.dev
   scope: Namespaced

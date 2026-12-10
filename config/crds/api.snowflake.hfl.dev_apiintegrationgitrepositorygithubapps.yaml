@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_api_integration_git_repository_github_app
     hfl.dev/api-path: /api/v2/statements (CREATE API INTEGRATION)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: api.snowflake.hfl.dev
   scope: Namespaced

@@ -1,6 +1,9 @@
 {
-  "recorded": "2026-11-20T23:57:23Z",
+  "recorded": "2026-12-10T01:01:38Z",
   "target": "Snowflake trial",
+  "vars": {
+    "table": "{{RUN_}}"
+  },
   "interactions": [
     {
       "method": "DELETE",

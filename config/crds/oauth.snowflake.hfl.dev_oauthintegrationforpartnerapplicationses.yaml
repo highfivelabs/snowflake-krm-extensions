@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_oauth_integration_for_partner_applications
     hfl.dev/api-path: /api/v2/statements (CREATE SECURITY INTEGRATION)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: oauth.snowflake.hfl.dev
   scope: Namespaced

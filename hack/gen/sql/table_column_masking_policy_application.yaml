@@ -9,7 +9,7 @@ fields:
 create: ALTER TABLE {table} MODIFY COLUMN {column} SET MASKING POLICY {masking_policy}
 read:
 - statement: DESCRIBE TABLE {table} TYPE = COLUMNS
-  match: {name: "{column}"}
+  match: {name: "{column}", policy name: '{masking_policy}'}
   columns: {masking_policy: policy name}
 delete: ALTER TABLE IF EXISTS {table} MODIFY COLUMN {column} UNSET MASKING POLICY
 sample:

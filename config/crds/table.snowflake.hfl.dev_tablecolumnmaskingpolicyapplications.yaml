@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_table_column_masking_policy_application
     hfl.dev/api-path: /api/v2/statements (ALTER TABLE MODIFY)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: table.snowflake.hfl.dev
   scope: Namespaced

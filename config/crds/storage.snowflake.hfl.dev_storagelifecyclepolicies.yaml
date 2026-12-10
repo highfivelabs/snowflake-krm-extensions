@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_storage_lifecycle_policy
     hfl.dev/api-path: /api/v2/statements (CREATE STORAGE LIFECYCLE POLICY)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: storage.snowflake.hfl.dev
   scope: Namespaced

@@ -19,7 +19,7 @@ read:
 - statement: DESCRIBE SECURITY INTEGRATION {@id}
   properties: {name: property, value: property_value}
   columns:
-    oauth_client: OAUTH_CLIENT
+    enabled: ENABLED
     oauth_redirect_uri: OAUTH_REDIRECT_URI
     oauth_issue_refresh_tokens: OAUTH_ISSUE_REFRESH_TOKENS
     oauth_refresh_token_validity: OAUTH_REFRESH_TOKEN_VALIDITY

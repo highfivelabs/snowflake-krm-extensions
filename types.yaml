@@ -1816,7 +1816,7 @@ kinds:
     oauth_client_secret: example-secret
     oauth_grant: CLIENT_CREDENTIALS
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: &id002
@@ -1979,7 +1979,7 @@ kinds:
     oauth_token_endpoint: https://mcp.example.com/token
     oauth_authorization_endpoint: https://mcp.example.com/authorize
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id002
@@ -2055,7 +2055,7 @@ kinds:
     - https://github.com/example-org/
     enabled: true
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id002
@@ -2123,7 +2123,7 @@ kinds:
     oauth_client_id: example-client
     oauth_client_secret: example-secret
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id002
@@ -2268,7 +2268,7 @@ kinds:
     - PASSWORD
     mfa_enrollment: REQUIRED
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: &id003
@@ -2344,7 +2344,7 @@ kinds:
     schedule: USING CRON 0 2 * * * UTC
     expire_after_days: 30
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id003
@@ -2400,7 +2400,7 @@ kinds:
     name: example_agent
     comment: example-comment
     specification: "models:\n  orchestration: auto\ninstructions:\n  response: Answer briefly.\n"
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id003
@@ -4161,6 +4161,7 @@ kinds:
   writeOnly:
   - external_oauth_rsa_public_key
   - external_oauth_rsa_public_key_2
+  - external_oauth_type
   terraform:
   - snowflake_external_oauth_integration
   sample:
@@ -4174,7 +4175,7 @@ kinds:
     external_oauth_jws_keys_url:
     - https://idp.example.com/keys
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id002
@@ -4235,7 +4236,6 @@ kinds:
         name: property
         value: property_value
       columns:
-        external_oauth_type: EXTERNAL_OAUTH_TYPE
         external_oauth_issuer: EXTERNAL_OAUTH_ISSUER
         external_oauth_token_user_mapping_claim: EXTERNAL_OAUTH_TOKEN_USER_MAPPING_CLAIM
         external_oauth_snowflake_user_mapping_attribute: EXTERNAL_OAUTH_SNOWFLAKE_USER_MAPPING_ATTRIBUTE
@@ -4248,7 +4248,6 @@ kinds:
         external_oauth_scope_mapping_attribute: EXTERNAL_OAUTH_SCOPE_MAPPING_ATTRIBUTE
     alter:
       enabled: ALTER SECURITY INTEGRATION {@id} SET ENABLED = {enabled}
-      external_oauth_type: ALTER SECURITY INTEGRATION {@id} SET EXTERNAL_OAUTH_TYPE = {external_oauth_type}
       external_oauth_issuer: ALTER SECURITY INTEGRATION {@id} SET EXTERNAL_OAUTH_ISSUER = {external_oauth_issuer}
       external_oauth_token_user_mapping_claim: ALTER SECURITY INTEGRATION {@id} SET EXTERNAL_OAUTH_TOKEN_USER_MAPPING_CLAIM = ({external_oauth_token_user_mapping_claim})
       external_oauth_snowflake_user_mapping_attribute: ALTER SECURITY INTEGRATION {@id} SET EXTERNAL_OAUTH_SNOWFLAKE_USER_MAPPING_ATTRIBUTE = {external_oauth_snowflake_user_mapping_attribute}
@@ -4485,7 +4484,7 @@ kinds:
     - 'NULL'
     - ""
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id003
@@ -4769,7 +4768,7 @@ kinds:
     object_name: example_db.example_schema.example_table
     account_role_name: example_owner
     revertOwnershipToRole: example_admin
-  readiness: fake
+  readiness: live
   sql:
     mode: set
     fields:
@@ -4810,7 +4809,7 @@ kinds:
     object_type: DATABASE
     object_name: example_db
     to_share: example_share
-  readiness: fake
+  readiness: live
   sql:
     mode: grant
     fields:
@@ -5420,7 +5419,7 @@ kinds:
     return_data_type: VARCHAR
     body: CASE WHEN CURRENT_ROLE() IN ('ANALYST') THEN val ELSE '*****' END
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id003
@@ -5572,7 +5571,7 @@ kinds:
   sample:
     user: example_user
     network_policy_name: example_policy
-  readiness: fake
+  readiness: live
   sql:
     mode: set
     fields:
@@ -5608,7 +5607,7 @@ kinds:
     oauth_redirect_uri: https://app.example.com/callback
     enabled: true
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id002
@@ -5702,6 +5701,8 @@ kinds:
   read:
     method: POST
     path: /api/v2/statements
+  writeOnly:
+  - oauth_client
   terraform:
   - snowflake_oauth_integration_for_partner_applications
   sample:
@@ -5709,7 +5710,7 @@ kinds:
     oauth_client: TABLEAU_DESKTOP
     enabled: true
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id002
@@ -5755,7 +5756,7 @@ kinds:
         name: property
         value: property_value
       columns:
-        oauth_client: OAUTH_CLIENT
+        enabled: ENABLED
         oauth_redirect_uri: OAUTH_REDIRECT_URI
         oauth_issue_refresh_tokens: OAUTH_ISSUE_REFRESH_TOKENS
         oauth_refresh_token_validity: OAUTH_REFRESH_TOKEN_VALIDITY
@@ -5789,7 +5790,7 @@ kinds:
     value: 7
     object_type: DATABASE
     object_name: example_db
-  readiness: fake
+  readiness: live
   sql:
     mode: set
     fields:
@@ -6405,7 +6406,7 @@ kinds:
     name: example_policy
     body: PROJECTION_CONSTRAINT(ALLOW => false)
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id003
@@ -6589,7 +6590,7 @@ kinds:
     frequency: MONTHLY
     start_timestamp: IMMEDIATELY
     suspend_trigger: 90
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id002
@@ -6661,7 +6662,7 @@ kinds:
       type: VARCHAR
     body: CURRENT_ROLE() = 'ADMIN' OR region = 'EU'
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id003
@@ -6717,7 +6718,7 @@ kinds:
     saml2_x509_cert: MIIexample
     enabled: true
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id002
@@ -6998,7 +6999,7 @@ kinds:
         qualified_expression_name: orders.order_count
         sql_expression: COUNT(orders.order_id)
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id003
@@ -7161,7 +7162,7 @@ kinds:
     name: example_policy
     session_idle_timeout_mins: 30
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id003
@@ -7229,7 +7230,7 @@ kinds:
   sample:
     name: example_share
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id002
@@ -7317,7 +7318,7 @@ kinds:
     storage_allowed_locations:
     - s3://example-bucket/path/
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id002
@@ -7419,7 +7420,7 @@ kinds:
       type: TIMESTAMP_NTZ
     body: created_at < DATEADD(year, -1, CURRENT_TIMESTAMP())
     comment: example-comment
-  readiness: fake
+  readiness: live
   sql:
     mode: object
     id: *id003
@@ -7480,7 +7481,7 @@ kinds:
     table: example_db.example_schema.example_table
     column: email
     masking_policy: example_db.example_schema.example_policy
-  readiness: fake
+  readiness: live
   sql:
     mode: set
     fields:
@@ -7496,6 +7497,7 @@ kinds:
     - statement: DESCRIBE TABLE {table} TYPE = COLUMNS
       match:
         name: "{column}"
+        policy name: "{masking_policy}"
       columns:
         masking_policy: policy name
 - kind: TableConstraint
@@ -7722,7 +7724,7 @@ kinds:
   sample:
     user_name: example_user
     authentication_policy_name: example_db.example_schema.example_policy
-  readiness: fake
+  readiness: live
   sql:
     mode: set
     fields:
@@ -7734,6 +7736,8 @@ kinds:
     delete: ALTER USER {user_name} UNSET AUTHENTICATION POLICY
     read:
     - statement: SHOW AUTHENTICATION POLICIES ON USER {user_name}
+      match:
+        database_name.schema_name.name: "{authentication_policy_name}"
       columns:
         authentication_policy_name: database_name.schema_name.name
 - kind: UserPasswordPolicyAttachment
@@ -7749,7 +7753,7 @@ kinds:
   sample:
     user_name: example_user
     password_policy_name: example_db.example_schema.example_policy
-  readiness: fake
+  readiness: live
   sql:
     mode: set
     fields:
@@ -7761,6 +7765,8 @@ kinds:
     delete: ALTER USER {user_name} UNSET PASSWORD POLICY
     read:
     - statement: SHOW PASSWORD POLICIES ON USER {user_name}
+      match:
+        database_name.schema_name.name: "{password_policy_name}"
       columns:
         password_policy_name: database_name.schema_name.name
 - kind: UserProgrammaticAccessToken
@@ -7843,7 +7849,7 @@ kinds:
   sample:
     name: example_user
     rsa_public_key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAexample
-  readiness: fake
+  readiness: live
   sql:
     mode: set
     fields:
@@ -7883,7 +7889,7 @@ kinds:
   sample:
     user_name: example_user
     session_policy_name: example_db.example_schema.example_policy
-  readiness: fake
+  readiness: live
   sql:
     mode: set
     fields:
