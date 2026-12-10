@@ -32,7 +32,7 @@
       "path": "/api/v2/databases/{{run_}}/schemas/PUBLIC/network-rules/{{name_}}",
       "status": 404,
       "contentType": "application/json",
-      "response": "{\"code\":\"002003\",\"message\":\"\\nnetwork rule '{{run_}}.public.{{name_}}' does not exist or not authorized. your primary role accountadmin must have apply masking policy granted on account ja15367.\",\"request_id\":\"b157b44b-fef2-4f2b-b9ee-efc8b5e64277\",\"error_code\":\"002003\"}"
+      "response": "{\"code\":\"002003\",\"message\":\"\\nnetwork rule '{{run_}}.public.{{name_}}' does not exist or not authorized. your primary role accountadmin must have apply masking policy granted on account account-locator.\",\"request_id\":\"b157b44b-fef2-4f2b-b9ee-efc8b5e64277\",\"error_code\":\"002003\"}"
     }
   ]
 }
