@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_row_access_policy
     hfl.dev/api-path: /api/v2/statements (CREATE ROW ACCESS POLICY)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: row.snowflake.hfl.dev
   scope: Namespaced

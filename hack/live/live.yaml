@@ -437,13 +437,15 @@ kinds:
   skip: "needs private connectivity (Business Critical edition); the trial is Enterprise"
 
 - kind: ApiIntegrationExternalMcpDynamicClient
-  skip: "not yet tried: external MCP server integrations are new; whether the trial accepts one with a made-up server is unknown"
+  skip: "needs a real MCP server: creating it fetches the server's OAuth metadata (error 010750 on a made-up host)"
 
 - kind: ApiIntegrationExternalMcpOauth2
-  skip: "not yet tried: external MCP server integrations are new; whether the trial accepts one with a made-up server is unknown"
+  replaceSample: true
+  spec: {name: "{{name_}}", api_allowed_prefixes: ["https://mcp.hfl-live.example/"], enabled: false, oauth_authorization_endpoint: "https://mcp.hfl-live.example/oauth/authorize", oauth_token_endpoint: "https://mcp.hfl-live.example/oauth/token", oauth_client_id: hfl-live, oauth_client_secret: not-a-real-secret, comment: first}
+  change: {comment: second}
 
 - kind: ExternalAccessIntegration
-  skip: "not yet tried: whether a trial account may make an external access integration (Snowflake limits external network access on trials); it also needs an egress network rule"
+  skip: "external access is not supported for trial accounts (error 509009)"
 
 - kind: ExternalFunction
   skip: "needs a reachable proxy service (an AWS API Gateway, Azure API Management or Google API Gateway) and an API integration for it"
@@ -472,8 +474,11 @@ kinds:
 - kind: IcebergTableFromRest
   skip: "needs an external volume on a real bucket and a reachable Iceberg REST catalog"
 
+# Making an agent runs nothing; it is never asked anything.
 - kind: CortexAgent
-  skip: "not yet tried: whether a Cortex agent can be made in the trial (Cortex on Google Cloud regions); making one runs nothing"
+  replaceSample: true
+  spec: {database: "{{run_}}", schema: PUBLIC, name: "{{name_}}", comment: first, specification: "models:\n  orchestration: auto\ninstructions:\n  response: Answer briefly.\n"}
+  change: {comment: second}
 
 - kind: IntelligenceCortexAgentAttachment
   skip: "adds an agent to the account's Snowflake Intelligence object, which every user of the account sees; off limits"
@@ -532,14 +537,20 @@ kinds:
 - kind: ScimIntegration
   skip: "needs the account-wide GENERIC_SCIM_PROVISIONER role made and granted to ACCOUNTADMIN; live runs do not add account-wide roles"
 
+# A policy only: no backup set uses it, so nothing is stored.
 - kind: BackupPolicy
-  skip: "not yet tried: backups are new; whether the trial takes a backup policy is unknown, and a backup set using it would store data"
+  replaceSample: true
+  spec: {database: "{{run_}}", schema: PUBLIC, name: "{{name_}}", expire_after_days: 30, comment: first}
+  change: {comment: second}
 
+# A policy only: it is never attached to a table.
 - kind: StorageLifecyclePolicy
-  skip: "not yet tried: storage lifecycle policies are new; whether the trial takes one is unknown"
+  replaceSample: true
+  spec: {database: "{{run_}}", schema: PUBLIC, name: "{{name_}}", argument: [{name: CREATED_AT, type: TIMESTAMP_NTZ}], body: "CREATED_AT < DATEADD(year, -1, CURRENT_TIMESTAMP())", comment: first}
+  change: {comment: second}
 
 - kind: TableStorageLifecyclePolicyAttachment
-  skip: "needs a storage lifecycle policy (StorageLifecyclePolicy is not yet tried), and runs on a warehouse: credits"
+  skip: "attaching a storage lifecycle policy to a table runs on a warehouse: credits"
 
 - kind: WarehouseAdaptive
   skip: "not yet tried: whether a new adaptive warehouse runs, and so spends credits, before any query"

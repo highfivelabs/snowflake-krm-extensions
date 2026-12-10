@@ -11,21 +11,21 @@
       "body": "{\"comment\":\"first\",\"definition\":\"SELECT 1\",\"name\":\"{{name_}}\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"warehouse\":\"{{run_}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"comment\":\"first\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
+      "response": "{\"comment\":\"first\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/databases/{{run_}}/schemas/PUBLIC/tasks/{{name_}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"comment\":\"first\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
+      "response": "{\"comment\":\"first\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/databases/{{run_}}/schemas/PUBLIC/tasks/{{name_}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"comment\":\"first\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
+      "response": "{\"comment\":\"first\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
     },
     {
       "method": "PUT",
@@ -33,36 +33,36 @@
       "body": "{\"comment\":\"second\",\"definition\":\"SELECT 1\",\"name\":\"{{name_}}\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"warehouse\":\"{{run_}}\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"comment\":\"second\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
+      "response": "{\"comment\":\"second\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/databases/{{run_}}/schemas/PUBLIC/tasks/{{name_}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"comment\":\"second\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
+      "response": "{\"comment\":\"second\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/databases/{{run_}}/schemas/PUBLIC/tasks/{{name_}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"comment\":\"second\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
+      "response": "{\"comment\":\"second\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
     },
     {
       "method": "PUT",
       "path": "/api/v2/databases/{{run_}}/schemas/PUBLIC/tasks/{{name_}}",
-      "body": "{\"comment\":\"hfl-live-drift\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}",
+      "body": "{\"comment\":\"hfl-live-drift\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"comment\":\"hfl-live-drift\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
+      "response": "{\"comment\":\"hfl-live-drift\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/databases/{{run_}}/schemas/PUBLIC/tasks/{{name_}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"comment\":\"hfl-live-drift\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
+      "response": "{\"comment\":\"hfl-live-drift\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
     },
     {
       "method": "PUT",
@@ -70,14 +70,14 @@
       "body": "{\"comment\":\"second\",\"definition\":\"SELECT 1\",\"name\":\"{{name_}}\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"warehouse\":\"{{run_}}\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"comment\":\"second\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
+      "response": "{\"comment\":\"second\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
     },
     {
       "method": "GET",
       "path": "/api/v2/databases/{{run_}}/schemas/PUBLIC/tasks/{{name_}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"comment\":\"second\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
+      "response": "{\"comment\":\"second\",\"created_on\":\"2000-01-01T00:00:00Z\",\"database_name\":\"example-database-name\",\"definition\":\"SELECT 1\",\"id\":\"example-id\",\"last_committed_on\":\"2000-01-01T00:00:00Z\",\"last_suspended_on\":\"2000-01-01T00:00:00Z\",\"name\":\"{{name_}}\",\"owner\":\"example-owner\",\"owner_role_type\":\"example-owner-role-type\",\"schedule\":{\"minutes\":60,\"schedule_type\":\"MINUTES_TYPE\"},\"schema_name\":\"example-schema-name\",\"state\":\"started\",\"task_relations\":\"example-task-relations\",\"warehouse\":\"{{run_}}\"}\n"
     },
     {
       "method": "DELETE",

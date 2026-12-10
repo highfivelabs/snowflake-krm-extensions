@@ -8,6 +8,7 @@ fields:
 create: ALTER USER {user_name} SET AUTHENTICATION POLICY {authentication_policy_name}
 read:
 - statement: SHOW AUTHENTICATION POLICIES ON USER {user_name}
+  match: {database_name.schema_name.name: '{authentication_policy_name}'}
   columns: {authentication_policy_name: database_name.schema_name.name}
 delete: ALTER USER {user_name} UNSET AUTHENTICATION POLICY
 sample:

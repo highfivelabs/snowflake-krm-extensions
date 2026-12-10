@@ -37,6 +37,21 @@
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:03Z"
   },
+  "ApiAuthenticationIntegration.api.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:41:05Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:41:05Z"
+  },
   "ApiIntegration.api.snowflake.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -51,6 +66,81 @@
     "date": "2026-11-20T23:57:11Z",
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:11Z"
+  },
+  "ApiIntegrationExternalMcpOauth2.api.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:43:54Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:43:54Z"
+  },
+  "ApiIntegrationGitRepositoryGithubApp.api.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:41:07Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:41:07Z"
+  },
+  "ApiIntegrationGitRepositoryOauth2.api.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:41:12Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:41:12Z"
+  },
+  "AuthenticationPolicy.authentication.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:39:42Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:39:42Z"
+  },
+  "BackupPolicy.backup.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:44:12Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:44:12Z"
   },
   "CatalogIntegration.catalog.snowflake.hfl.dev": {
     "result": "pass",
@@ -77,6 +167,21 @@
     "date": "2026-11-20T23:57:20Z",
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:20Z"
+  },
+  "CortexAgent.cortex.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:44:10Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:44:10Z"
   },
   "Database.database.snowflake.hfl.dev": {
     "result": "pass",
@@ -119,6 +224,21 @@
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:21Z"
   },
+  "ExternalOauthIntegration.external.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100053-f9c6",
+    "date": "2026-12-10T00:53:39Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:53:39Z"
+  },
   "ExternalVolume.external.snowflake.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -131,6 +251,21 @@
     "date": "2026-11-20T23:57:14Z",
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:14Z"
+  },
+  "FileFormat.file.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:39:30Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:39:30Z"
   },
   "Function.function.snowflake.hfl.dev": {
     "result": "pass",
@@ -145,6 +280,32 @@
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:08Z"
   },
+  "GrantOwnership.grant.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:39:46Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:39:46Z"
+  },
+  "GrantPrivilegesToShare.grant.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:39:45Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:39:45Z"
+  },
   "ImageRepository.image.snowflake.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -158,6 +319,21 @@
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:14Z"
   },
+  "MaskingPolicy.masking.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:39:33Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:39:33Z"
+  },
   "NetworkPolicy.network.snowflake.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -170,6 +346,19 @@
     "date": "2026-11-20T23:56:56Z",
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:56:56Z"
+  },
+  "NetworkPolicyAttachment.network.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:43:35Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:43:35Z"
   },
   "NetworkRule.network.snowflake.hfl.dev": {
     "result": "pass",
@@ -210,6 +399,51 @@
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:12Z"
   },
+  "OauthIntegrationForCustomClients.oauth.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:41:16Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:41:16Z"
+  },
+  "OauthIntegrationForPartnerApplications.oauth.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100101-6fc4",
+    "date": "2026-12-10T01:01:38Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T01:01:38Z"
+  },
+  "ObjectParameter.object.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:39:48Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:39:48Z"
+  },
   "PasswordPolicy.password.snowflake.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -249,6 +483,66 @@
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:09Z"
   },
+  "ProjectionPolicy.projection.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:39:37Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:39:37Z"
+  },
+  "ResourceMonitor.resource.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:40:54Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:40:54Z"
+  },
+  "RowAccessPolicy.row.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:39:35Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:39:35Z"
+  },
+  "Saml2Integration.saml2.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:41:22Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:41:22Z"
+  },
   "Schema.schema.snowflake.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -277,6 +571,21 @@
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:56:57Z"
   },
+  "SemanticView.semantic.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:40:52Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:40:52Z"
+  },
   "Sequence.sequence.snowflake.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -290,6 +599,36 @@
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:56:51Z"
   },
+  "SessionPolicy.session.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:39:39Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:39:39Z"
+  },
+  "Share.share.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:39:44Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:39:44Z"
+  },
   "Stage.stage.snowflake.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -302,6 +641,36 @@
     "date": "2026-11-20T23:56:54Z",
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:56:54Z"
+  },
+  "StorageIntegration.storage.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:41:25Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:41:25Z"
+  },
+  "StorageLifecyclePolicy.storage.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:44:15Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:44:15Z"
   },
   "Stream.stream.snowflake.hfl.dev": {
     "result": "pass",
@@ -343,6 +712,19 @@
     "date": "2026-11-20T23:56:54Z",
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:56:54Z"
+  },
+  "TableColumnMaskingPolicyApplication.table.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100053-f9c6",
+    "date": "2026-12-10T00:53:35Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:53:35Z"
   },
   "Tag.tag.snowflake.hfl.dev": {
     "result": "pass",
@@ -389,6 +771,45 @@
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:05Z"
   },
+  "UserAuthenticationPolicyAttachment.user.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100053-f9c6",
+    "date": "2026-12-10T00:53:45Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:53:45Z"
+  },
+  "UserPasswordPolicyAttachment.user.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100053-f9c6",
+    "date": "2026-12-10T00:53:43Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:53:43Z"
+  },
+  "UserPublicKeySet.user.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:43:36Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:43:36Z"
+  },
   "UserRoleGrant.user.snowflake.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -400,6 +821,19 @@
     "date": "2026-11-20T23:57:06Z",
     "target": "Snowflake trial",
     "lastPass": "2026-11-20T23:57:06Z"
+  },
+  "UserSessionPolicyAttachment.user.snowflake.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100039-9385",
+    "date": "2026-12-10T00:42:30Z",
+    "target": "Snowflake trial",
+    "lastPass": "2026-12-10T00:42:30Z"
   },
   "View.view.snowflake.hfl.dev": {
     "result": "pass",

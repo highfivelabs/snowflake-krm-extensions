@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_cortex_agent
     hfl.dev/api-path: /api/v2/statements (CREATE AGENT COMMENT)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: cortex.snowflake.hfl.dev
   scope: Namespaced

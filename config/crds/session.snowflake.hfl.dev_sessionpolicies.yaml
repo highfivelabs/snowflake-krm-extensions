@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_session_policy
     hfl.dev/api-path: /api/v2/statements (CREATE SESSION POLICY)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: session.snowflake.hfl.dev
   scope: Namespaced

@@ -1,0 +1,84 @@
+{
+  "recorded": "2026-12-10T00:43:33Z",
+  "target": "Snowflake trial",
+  "vars": {
+    "table": "{{RUN_}}"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/network-policies",
+      "body": "{\"allowed_ip_list\":[\"192.0.2.0/24\"],\"name\":\"{{name_}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"status\" : \"Network policy {{NAME_}} is created.\"\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/users",
+      "body": "{\"comment\":\"krm live test; deleted after the kind\",\"disabled\":true,\"name\":\"{{name_}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"status\" : \"User {{NAME_}} successfully created.\"\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW PARAMETERS LIKE 'NETWORK_POLICY' IN USER \\\"{{NAME_}}\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"resultSetMetaData\" : {\n    \"numRows\" : 1,\n    \"format\" : \"jsonv2\",\n    \"partitionInfo\" : [ {\n      \"rowCount\" : 1,\n      \"uncompressedSize\" : 84\n    } ],\n    \"rowType\" : [ {\n      \"name\" : \"key\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"value\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"default\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"level\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"description\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"type\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    } ]\n  },\n  \"data\" : [ [\"NETWORK_POLICY\",\"\",\"\",\"\",\"Network policy assigned for the given target.\",\"STRING\"] ],\n  \"code\" : \"090001\",\n  \"statementStatusUrl\" : \"/api/v2/statements/01c8f74b-0015-0a1b-0005-7bde0019425e?requestId=16a9fd30-4404-4528-877d-6e4681c4aaec\",\n  \"requestId\" : \"16a9fd30-4404-4528-877d-6e4681c4aaec\",\n  \"sqlState\" : \"00000\",\n  \"statementHandle\" : \"01c8f74b-0015-0a1b-0005-7bde0019425e\",\n  \"message\" : \"Statement executed successfully.\",\n  \"createdOn\" : 1796863414476\n}",
+      "link": "\u003c/api/v2/statements/01c8f74b-0015-0a1b-0005-7bde0019425e?requestId=3e11d273-2d84-4ad9-bc49-132def8ba844\u0026partition=0\u003e; rel=\"first\",\u003c/api/v2/statements/01c8f74b-0015-0a1b-0005-7bde0019425e?requestId=93f09740-a281-4ef5-b85d-403fcb1b9352\u0026partition=0\u003e; rel=\"last\""
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"ALTER USER \\\"{{NAME_}}\\\" SET NETWORK_POLICY = \\\"{{NAME_}}\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"resultSetMetaData\" : {\n    \"numRows\" : 1,\n    \"format\" : \"jsonv2\",\n    \"partitionInfo\" : [ {\n      \"rowCount\" : 1,\n      \"uncompressedSize\" : 36\n    } ],\n    \"rowType\" : [ {\n      \"name\" : \"status\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    } ]\n  },\n  \"data\" : [ [\"Statement executed successfully.\"] ],\n  \"code\" : \"090001\",\n  \"statementStatusUrl\" : \"/api/v2/statements/01c8f74b-0015-0a1b-0005-7bde00194262?requestId=cae9fa11-9f54-4cc8-9082-6b6b3940ae27\",\n  \"requestId\" : \"cae9fa11-9f54-4cc8-9082-6b6b3940ae27\",\n  \"sqlState\" : \"00000\",\n  \"statementHandle\" : \"01c8f74b-0015-0a1b-0005-7bde00194262\",\n  \"message\" : \"Statement executed successfully.\",\n  \"createdOn\" : 1796863414567\n}",
+      "link": "\u003c/api/v2/statements/01c8f74b-0015-0a1b-0005-7bde00194262?requestId=4472d817-efa7-4072-b64d-52e8e3ef1571\u0026partition=0\u003e; rel=\"first\",\u003c/api/v2/statements/01c8f74b-0015-0a1b-0005-7bde00194262?requestId=9c174081-1155-455b-ab7d-7ea3b4d2c7d0\u0026partition=0\u003e; rel=\"last\""
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW PARAMETERS LIKE 'NETWORK_POLICY' IN USER \\\"{{NAME_}}\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"resultSetMetaData\" : {\n    \"numRows\" : 1,\n    \"format\" : \"jsonv2\",\n    \"partitionInfo\" : [ {\n      \"rowCount\" : 1,\n      \"uncompressedSize\" : 115\n    } ],\n    \"rowType\" : [ {\n      \"name\" : \"key\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"value\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"default\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"level\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"description\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"type\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"precision\" : null,\n      \"byteLength\" : 16777216,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    } ]\n  },\n  \"data\" : [ [\"NETWORK_POLICY\",\"{{NAME_}}\",\"\",\"USER\",\"Network policy assigned for the given target.\",\"STRING\"] ],\n  \"code\" : \"090001\",\n  \"statementStatusUrl\" : \"/api/v2/statements/01c8f74b-0015-0a1b-0005-7bde00194266?requestId=b0fd2544-ddc6-4ca9-bc3b-d1539881fa6b\",\n  \"requestId\" : \"b0fd2544-ddc6-4ca9-bc3b-d1539881fa6b\",\n  \"sqlState\" : \"00000\",\n  \"statementHandle\" : \"01c8f74b-0015-0a1b-0005-7bde00194266\",\n  \"message\" : \"Statement executed successfully.\",\n  \"createdOn\" : 1796863414659\n}",
+      "link": "\u003c/api/v2/statements/01c8f74b-0015-0a1b-0005-7bde00194266?requestId=936ebf6f-60b6-483b-a45f-86c9a5b2d776\u0026partition=0\u003e; rel=\"first\",\u003c/api/v2/statements/01c8f74b-0015-0a1b-0005-7bde00194266?requestId=407f619a-7e2e-4abb-925e-1caea0ccc850\u0026partition=0\u003e; rel=\"last\""
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"ALTER USER \\\"{{NAME_}}\\\" UNSET NETWORK_POLICY\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"resultSetMetaData\" : {\n    \"numRows\" : 1,\n    \"format\" : \"jsonv2\",\n    \"partitionInfo\" : [ {\n      \"rowCount\" : 1,\n      \"uncompressedSize\" : 36\n    } ],\n    \"rowType\" : [ {\n      \"name\" : \"status\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"byteLength\" : 16777216,\n      \"precision\" : null,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    } ]\n  },\n  \"data\" : [ [\"Statement executed successfully.\"] ],\n  \"code\" : \"090001\",\n  \"statementStatusUrl\" : \"/api/v2/statements/01c8f74b-0015-0af9-0005-7bde0018c2a2?requestId=7453a488-c01b-40c7-a5c5-303fd129eff1\",\n  \"requestId\" : \"7453a488-c01b-40c7-a5c5-303fd129eff1\",\n  \"sqlState\" : \"00000\",\n  \"statementHandle\" : \"01c8f74b-0015-0af9-0005-7bde0018c2a2\",\n  \"message\" : \"Statement executed successfully.\",\n  \"createdOn\" : 1796863414741\n}",
+      "link": "\u003c/api/v2/statements/01c8f74b-0015-0af9-0005-7bde0018c2a2?requestId=d5017dae-91e4-4120-b492-c68518b1d79d\u0026partition=0\u003e; rel=\"first\",\u003c/api/v2/statements/01c8f74b-0015-0af9-0005-7bde0018c2a2?requestId=b5c8463d-3359-4399-a911-d6a3f4c0f7d9\u0026partition=0\u003e; rel=\"last\""
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW PARAMETERS LIKE 'NETWORK_POLICY' IN USER \\\"{{NAME_}}\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"resultSetMetaData\" : {\n    \"numRows\" : 1,\n    \"format\" : \"jsonv2\",\n    \"partitionInfo\" : [ {\n      \"rowCount\" : 1,\n      \"uncompressedSize\" : 84\n    } ],\n    \"rowType\" : [ {\n      \"name\" : \"key\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"byteLength\" : 16777216,\n      \"precision\" : null,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"value\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"byteLength\" : 16777216,\n      \"precision\" : null,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"default\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"byteLength\" : 16777216,\n      \"precision\" : null,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"level\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"byteLength\" : 16777216,\n      \"precision\" : null,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"description\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"byteLength\" : 16777216,\n      \"precision\" : null,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    }, {\n      \"name\" : \"type\",\n      \"database\" : \"\",\n      \"schema\" : \"\",\n      \"table\" : \"\",\n      \"nullable\" : true,\n      \"byteLength\" : 16777216,\n      \"precision\" : null,\n      \"collation\" : null,\n      \"scale\" : null,\n      \"length\" : 16777216,\n      \"type\" : \"text\"\n    } ]\n  },\n  \"data\" : [ [\"NETWORK_POLICY\",\"\",\"\",\"\",\"Network policy assigned for the given target.\",\"STRING\"] ],\n  \"code\" : \"090001\",\n  \"statementStatusUrl\" : \"/api/v2/statements/01c8f74b-0015-0af9-0005-7bde0018c2a6?requestId=2b9a57ad-7c65-489f-86bd-b5e0a68a5fe5\",\n  \"requestId\" : \"2b9a57ad-7c65-489f-86bd-b5e0a68a5fe5\",\n  \"sqlState\" : \"00000\",\n  \"statementHandle\" : \"01c8f74b-0015-0af9-0005-7bde0018c2a6\",\n  \"message\" : \"Statement executed successfully.\",\n  \"createdOn\" : 1796863414921\n}",
+      "link": "\u003c/api/v2/statements/01c8f74b-0015-0af9-0005-7bde0018c2a6?requestId=cb84f33a-bfb8-485f-88d8-3bab01cab174\u0026partition=0\u003e; rel=\"first\",\u003c/api/v2/statements/01c8f74b-0015-0af9-0005-7bde0018c2a6?requestId=a24831ba-5bf0-4b00-9fb2-128805c1bc67\u0026partition=0\u003e; rel=\"last\""
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/users/{{name_}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"status\" : \"{{NAME_}} successfully dropped.\"\n}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/network-policies/{{name_}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"status\" : \"{{NAME_}} successfully dropped.\"\n}"
+    }
+  ]
+}

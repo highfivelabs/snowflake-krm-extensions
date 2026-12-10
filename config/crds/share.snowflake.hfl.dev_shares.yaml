@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: snowflake_share
     hfl.dev/api-path: /api/v2/statements (CREATE SHARE SECURE_OBJECTS_ONLY)
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: share.snowflake.hfl.dev
   scope: Namespaced

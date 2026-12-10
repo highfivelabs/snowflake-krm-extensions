@@ -25,7 +25,6 @@ read:
 - statement: DESCRIBE SECURITY INTEGRATION {@id}
   properties: {name: property, value: property_value}
   columns:
-    external_oauth_type: EXTERNAL_OAUTH_TYPE
     external_oauth_issuer: EXTERNAL_OAUTH_ISSUER
     external_oauth_token_user_mapping_claim: EXTERNAL_OAUTH_TOKEN_USER_MAPPING_CLAIM
     external_oauth_snowflake_user_mapping_attribute: EXTERNAL_OAUTH_SNOWFLAKE_USER_MAPPING_ATTRIBUTE
@@ -38,7 +37,6 @@ read:
     external_oauth_scope_mapping_attribute: EXTERNAL_OAUTH_SCOPE_MAPPING_ATTRIBUTE
 alter:
   enabled: ALTER SECURITY INTEGRATION {@id} SET ENABLED = {enabled}
-  external_oauth_type: ALTER SECURITY INTEGRATION {@id} SET EXTERNAL_OAUTH_TYPE = {external_oauth_type}
   external_oauth_issuer: ALTER SECURITY INTEGRATION {@id} SET EXTERNAL_OAUTH_ISSUER = {external_oauth_issuer}
   external_oauth_token_user_mapping_claim: ALTER SECURITY INTEGRATION {@id} SET EXTERNAL_OAUTH_TOKEN_USER_MAPPING_CLAIM = ({external_oauth_token_user_mapping_claim})
   external_oauth_snowflake_user_mapping_attribute: ALTER SECURITY INTEGRATION {@id} SET EXTERNAL_OAUTH_SNOWFLAKE_USER_MAPPING_ATTRIBUTE = {external_oauth_snowflake_user_mapping_attribute}
