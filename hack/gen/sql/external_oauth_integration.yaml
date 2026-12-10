@@ -3,7 +3,7 @@ terraform: [snowflake_external_oauth_integration]
 scope: account
 fields:
   enabled: {required: true, type: boolean}
-  external_oauth_type: {enum: [OKTA, AZURE, PING_FEDERATE, CUSTOM], required: true, type: keyword}
+  external_oauth_type: {enum: [OKTA, AZURE, PING_FEDERATE, CUSTOM], required: true, type: keyword, immutable: true}
   external_oauth_issuer: {required: true, type: string}
   external_oauth_token_user_mapping_claim: {required: true, type: strings}
   external_oauth_snowflake_user_mapping_attribute: {enum: [LOGIN_NAME, EMAIL_ADDRESS], required: true, type: string}

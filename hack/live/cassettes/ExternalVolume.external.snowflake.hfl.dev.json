@@ -18,7 +18,7 @@
       "path": "/api/v2/external-volumes/{{name_}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\n  \"name\" : \"{{NAME_}}\",\n  \"storage_locations\" : [ {\n    \"storage_provider\" : \"S3\",\n    \"storage_aws_role_arn\" : \"arn:aws:iam::123456789012:role/hfl-live\",\n    \"storage_base_url\" : \"s3://hfl-live-nonexistent/\",\n    \"storage_aws_external_id\" : \"ACCOUNT_SFCRole=0_EXTERNAL-ID\",\n    \"encryption\" : {\n      \"type\" : \"NONE\",\n      \"kms_key_id\" : null\n    },\n    \"name\" : \"hfl-live\"\n  } ],\n  \"allow_writes\" : false,\n  \"comment\" : \"first\",\n  \"created_on\" : \"2026-11-20T23:57:13.448+00:00\",\n  \"owner\" : \"ACCOUNTADMIN\",\n  \"owner_role_type\" : \"ROLE\"\n}"
+      "response": "{\n  \"name\" : \"{{NAME_}}\",\n  \"storage_locations\" : [ {\n    \"storage_provider\" : \"S3\",\n    \"storage_aws_role_arn\" : \"arn:aws:iam::123456789012:role/hfl-live\",\n    \"storage_base_url\" : \"s3://hfl-live-nonexistent/\",\n    \"storage_aws_external_id\" : \"{{redacted}}\",\n    \"encryption\" : {\n      \"type\" : \"NONE\",\n      \"kms_key_id\" : null\n    },\n    \"name\" : \"hfl-live\"\n  } ],\n  \"allow_writes\" : false,\n  \"comment\" : \"first\",\n  \"created_on\" : \"2026-11-20T23:57:13.448+00:00\",\n  \"owner\" : \"ACCOUNTADMIN\",\n  \"owner_role_type\" : \"ROLE\"\n}"
     },
     {
       "method": "DELETE",

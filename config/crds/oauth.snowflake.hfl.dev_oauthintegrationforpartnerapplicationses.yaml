@@ -69,6 +69,9 @@ spec:
                 - LOOKER
                 - TABLEAU_DESKTOP
                 - TABLEAU_SERVER
+                x-kubernetes-validations:
+                - rule: self == oldSelf
+                  message: "oauth_client cannot be changed: Snowflake never returns it, so a change would not be applied"
               oauth_issue_refresh_tokens:
                 type: boolean
               oauth_redirect_uri:
