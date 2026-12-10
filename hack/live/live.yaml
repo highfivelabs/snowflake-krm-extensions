@@ -23,6 +23,7 @@
 #
 # Snowflake's PUT is CREATE OR ALTER: fields left out of the body go back to
 # their defaults, so the drift step sends the whole object (driftFull).
+# A run also needs KRM_LIVE_PROJECT, the Secret Manager project holding the secret.
 secret: krm-live-snowflake      # JSON: {"token": "<PAT>", "baseURL": "https://<org>-<account>.snowflakecomputing.com", "tokenType": "PROGRAMMATIC_ACCESS_TOKEN"}
 target: Snowflake trial
 
