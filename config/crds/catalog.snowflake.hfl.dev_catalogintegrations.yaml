@@ -49,13 +49,11 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the catalog integration.
                 type: string
               catalog:
                 type: object
                 properties:
                   catalog_source:
-                    description: Type of external catalog
                     type: string
                     enum:
                     - GLUE
@@ -64,15 +62,12 @@ spec:
                 required:
                 - catalog_source
               table_format:
-                description: Table format of the catalog.
                 type: string
                 enum:
                 - ICEBERG
               enabled:
-                description: 'whether this catalog integration is available to use for Iceberg tables. '
                 type: boolean
               comment:
-                description: Comment.
                 type: string
               connectionRef:
                 type: object

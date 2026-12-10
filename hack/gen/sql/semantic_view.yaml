@@ -34,7 +34,7 @@ fields:
             fields:
               table_name: {type: name}
               table_alias: {type: identifier}
-        relationship_columns: {type: identifiers, required: true, description: "Its columns."}
+        relationship_columns: {type: identifiers, required: true}
         referenced_table_name_or_alias:
           type: object
           required: true
@@ -43,7 +43,7 @@ fields:
             fields:
               table_name: {type: name}
               table_alias: {type: identifier}
-        referenced_relationship_columns: {type: identifiers, description: "The referenced columns."}
+        referenced_relationship_columns: {type: identifiers}
   facts:
     type: objects
     item:
@@ -52,8 +52,8 @@ fields:
         is_private: {type: boolean}
         qualified_expression_name: {type: name, required: true}
         sql_expression: {type: expression, required: true}
-        synonym: {type: strings, description: "Synonyms for it."}
-        comment: {type: string, description: "Its comment."}
+        synonym: {type: strings}
+        comment: {type: string}
   dimensions:
     type: objects
     item:
@@ -61,8 +61,8 @@ fields:
       fields:
         qualified_expression_name: {type: name, required: true}
         sql_expression: {type: expression, required: true}
-        synonym: {type: strings, description: "Synonyms for it."}
-        comment: {type: string, description: "Its comment."}
+        synonym: {type: strings}
+        comment: {type: string}
   metrics:
     type: objects
     item:
@@ -76,25 +76,24 @@ fields:
             fields:
               qualified_expression_name: {type: name, required: true}
               sql_expression: {type: expression, required: true}
-              synonym: {type: strings, description: "Synonyms for it."}
-              comment: {type: string, description: "Its comment."}
+              synonym: {type: strings}
+              comment: {type: string}
         window_function:
           type: object
           item:
             template: "{qualified_expression_name} AS {sql_expression} OVER ({over_clause})"
             fields:
               qualified_expression_name: {type: name, required: true}
-              sql_expression: {type: expression, required: true, description: "The window function."}
+              sql_expression: {type: expression, required: true}
               over_clause:
                 type: object
                 required: true
-                description: "Its OVER clause."
                 item:
                   template: "[PARTITION BY {partition_by}][ ORDER BY {order_by}][ {window_frame_clause}]"
                   fields:
-                    partition_by: {type: expression, description: "PARTITION BY's expressions."}
-                    order_by: {type: expression, description: "ORDER BY's expressions."}
-                    window_frame_clause: {type: expression, description: "The window frame (ROWS BETWEEN ...)."}
+                    partition_by: {type: expression}
+                    order_by: {type: expression}
+                    window_frame_clause: {type: expression}
   comment: {type: string}
 create: CREATE SEMANTIC VIEW {@id} TABLES ({tables})[ RELATIONSHIPS ({relationships})][ FACTS ({facts})][ DIMENSIONS ({dimensions})][ METRICS ({metrics})][ COMMENT = {comment}]
 read:

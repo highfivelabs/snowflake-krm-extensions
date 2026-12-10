@@ -55,10 +55,8 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/tables/{name}.
               name:
-                description: Specifies the name for the table, must be unique for the schema in which the table is created
                 type: string
               kind:
-                description: Table type - permanent, transient, or temporary
                 type: string
                 enum:
                 - PERMANENT
@@ -68,94 +66,70 @@ spec:
                 - transient
                 - temporary
               cluster_by:
-                description: Specifies one or more columns or column expressions in the table as the clustering key
                 type: array
                 items:
                   type: string
               enable_schema_evolution:
-                description: Table has schema evolution enabled or disabled
                 type: boolean
               change_tracking:
-                description: Change tracking is enabled or disabled
                 type: boolean
               data_retention_time_in_days:
-                description: Specifies the retention period for the table so that Time Travel actions SELECT, CLONE, UNDROP can be performed on historical data in the table
                 type: integer
               max_data_extension_time_in_days:
-                description: Specifies the retention period for the table so that Time Travel actions SELECT, CLONE, UNDROP can be performed on historical data in the table
                 type: integer
               default_ddl_collation:
-                description: Specifies a default collation specification for the columns in the table, including columns added to the table in the future
                 type: string
               data_metric_schedule:
-                description: Schedule on which data metric functions associated with an entity run. Polymorphic; the concrete subtype is selected by schedule_type.
                 type: object
                 properties:
                   schedule_type:
-                    description: Discriminator. One of MINUTES, CRON, TRIGGER_ON_CHANGES.
                     type: string
                 required:
                 - schedule_type
               columns:
                 type: array
                 items:
-                  description: A column in the table
                   type: object
                   properties:
                     name:
-                      description: Column name
                       type: string
                     datatype:
-                      description: The data type for the column
                       type: string
                     nullable:
-                      description: Specifies that the column does allow NULL values or not.
                       type: boolean
                     collate:
-                      description: Specifies the collation to use for column operations such as string comparison
                       type: string
                     default:
-                      description: Specifies whether a default value is automatically inserted in the column if a value is not explicitly specified via an INSERT or CREATE TABLE AS SELECT statement
                       type: string
                     autoincrement:
                       type: boolean
                     autoincrement_start:
-                      description: The default value for the column starts with the specified number
                       type: integer
                     autoincrement_increment:
-                      description: Each successive value for the column automatically increments by the specified amount
                       type: integer
                     autoincrement_order:
-                      description: Identity sequence ordering keyword. "ORDER" guarantees monotonically increasing values across concurrent sessions; "NOORDER" allows session-local allocation for higher concurrency.
                       nullable: true
                       type: string
                     constraints:
                       type: array
                       items:
-                        description: Constraints define integrity and consistency rules for data stored in tables.
                         type: object
                         properties:
                           name:
-                            description: Name of the Constraint
                             type: string
                           column_names:
                             type: array
                             items:
-                              description: Column name for the constraint
                               type: string
                           constraint_type:
-                            description: Type of the constraint
                             type: string
                           rely:
-                            description: Whether the optimizer can rely on the constraint.
                             nullable: true
                             type: boolean
                           comment:
-                            description: Comment associated with the constraint. Used only on out-of-line (table-level) constraints; ignored on inline (column-level) constraints.
                             nullable: true
                             type: string
                     comment:
-                      description: Specifies a comment for the column
                       type: string
                   required:
                   - datatype
@@ -163,37 +137,28 @@ spec:
               constraints:
                 type: array
                 items:
-                  description: Constraints define integrity and consistency rules for data stored in tables.
                   type: object
                   properties:
                     name:
-                      description: Name of the Constraint
                       type: string
                     column_names:
                       type: array
                       items:
-                        description: Column name for the constraint
                         type: string
                     constraint_type:
-                      description: Type of the constraint
                       type: string
                     rely:
-                      description: Whether the optimizer can rely on the constraint.
                       nullable: true
                       type: boolean
                     comment:
-                      description: Comment associated with the constraint. Used only on out-of-line (table-level) constraints; ignored on inline (column-level) constraints.
                       nullable: true
                       type: string
               comment:
-                description: Comment for the table
                 type: string
               row_timestamp:
-                description: Whether ROW_TIMESTAMP is enabled on this table.
                 nullable: true
                 type: boolean
               error_logging:
-                description: Whether ERROR_LOGGING is enabled on this table.
                 nullable: true
                 type: boolean
               connectionRef:

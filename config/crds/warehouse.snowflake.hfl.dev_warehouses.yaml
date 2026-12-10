@@ -49,81 +49,56 @@ spec:
             type: object
             properties:
               name:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               warehouse_type:
-                description: "Type of warehouse, possible types: STANDARD, SNOWPARK-OPTIMIZED"
                 type: string
               warehouse_size:
-                description: "Size of warehouse, possible sizes: XSMALL, SMALL, MEDIUM, LARGE, XLARGE, XXLARGE, XXXLARGE, X4LARGE, X5LARGE, X6LARGE"
                 type: string
               generation:
-                description: "Generation of a standard warehouse. Possible values: 1, 2"
                 nullable: true
                 type: string
               resource_constraint:
-                description: Resource constraint defining the memory/compute architecture of the warehouse
                 nullable: true
                 type: string
               wait_for_completion:
-                description: When resizing a warehouse, you can use this parameter to block the return of the ALTER WAREHOUSE command until the resize has finished provisioning all its compute resources
                 type: string
               max_cluster_count:
-                description: Specifies the maximum number of clusters for a multi-cluster warehouse
                 type: integer
               min_cluster_count:
-                description: Specifies the minimum number of clusters for a multi-cluster warehouse
                 type: integer
               scaling_policy:
-                description: "Scaling policy of warehouse, possible scaling policies: STANDARD, ECONOMY"
                 type: string
               auto_suspend:
-                description: time in seconds before auto suspend
                 type: integer
               auto_resume:
-                description: Specifies whether to automatically resume a warehouse when a SQL statement is submitted to it
                 type: string
               initially_suspended:
-                description: Specifies whether the warehouse is created initially in the Suspended state
                 type: string
               resource_monitor:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               comment:
-                description: Specifies a comment for the warehouse
                 type: string
               enable_query_acceleration:
-                description: Specifies whether to enable the query acceleration service for queries that rely on this warehouse for compute resources
                 type: string
               query_acceleration_max_scale_factor:
-                description: Specifies the maximum scale factor for leasing compute resources for query acceleration. The scale factor is used as a multiplier based on warehouse size
                 type: integer
               max_concurrency_level:
-                description: Object parameter that specifies the concurrency level for SQL statements executed by a warehouse cluster
                 type: integer
               statement_queued_timeout_in_seconds:
-                description: Object parameter that specifies the time, in seconds, a SQL statement can be queued on a warehouse before it is canceled by the system
                 type: integer
               statement_timeout_in_seconds:
-                description: Object parameter that specifies the time, in seconds, after which a running SQL statement  is canceled by the system
                 type: integer
               type:
-                description: "[Deprecated] Type of warehouse, possible types: STANDARD, SNOWPARK-OPTIMIZED"
                 type: string
               size:
-                description: "[Deprecated] names of size: X-Small, Small, Medium, Large, X-Large, 2X-Large, 3X-Large, 4X-Large, 5X-Large, 6X-Large"
                 type: string
               warehouse_credit_limit:
-                description: This property is deprecated and will be removed in a future major release.
                 type: integer
               target_statement_size:
-                description: This property is deprecated and will be removed in a future major release.
                 type: string
               query_throughput_multiplier:
-                description: Multiplier used to compute the maximum throughput at any given time, expressed as a non-negative integer scale factor over the system-computed minimum. This property can only be set on an adaptive warehouse.
                 type: integer
               max_query_performance_level:
-                description: "Upper bound on the performance level for a single statement. This property can only be set on an adaptive warehouse. Possible values: XSMALL, SMALL, MEDIUM, LARGE, XLARGE, XXLARGE, XXXLARGE, X4LARGE."
                 type: string
               connectionRef:
                 type: object

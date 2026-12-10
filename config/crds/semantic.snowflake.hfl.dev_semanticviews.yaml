@@ -60,7 +60,6 @@ spec:
                   properties:
                     comment:
                       type: string
-                      description: Its comment.
                     qualified_expression_name:
                       type: string
                     sql_expression:
@@ -69,7 +68,6 @@ spec:
                       type: array
                       items:
                         type: string
-                      description: Synonyms for it.
                   required:
                   - qualified_expression_name
                   - sql_expression
@@ -80,7 +78,6 @@ spec:
                   properties:
                     comment:
                       type: string
-                      description: Its comment.
                     is_private:
                       type: boolean
                     qualified_expression_name:
@@ -91,7 +88,6 @@ spec:
                       type: array
                       items:
                         type: string
-                      description: Synonyms for it.
                   required:
                   - qualified_expression_name
                   - sql_expression
@@ -107,7 +103,6 @@ spec:
                       properties:
                         comment:
                           type: string
-                          description: Its comment.
                         qualified_expression_name:
                           type: string
                         sql_expression:
@@ -116,7 +111,6 @@ spec:
                           type: array
                           items:
                             type: string
-                          description: Synonyms for it.
                       required:
                       - qualified_expression_name
                       - sql_expression
@@ -128,19 +122,14 @@ spec:
                           properties:
                             order_by:
                               type: string
-                              description: ORDER BY's expressions.
                             partition_by:
                               type: string
-                              description: PARTITION BY's expressions.
                             window_frame_clause:
                               type: string
-                              description: The window frame (ROWS BETWEEN ...).
-                          description: Its OVER clause.
                         qualified_expression_name:
                           type: string
                         sql_expression:
                           type: string
-                          description: The window function.
                       required:
                       - over_clause
                       - qualified_expression_name
@@ -157,7 +146,6 @@ spec:
                       type: array
                       items:
                         type: string
-                      description: The referenced columns.
                     referenced_table_name_or_alias:
                       type: object
                       properties:
@@ -169,7 +157,6 @@ spec:
                       type: array
                       items:
                         type: string
-                      description: Its columns.
                     relationship_identifier:
                       type: string
                     table_name_or_alias:

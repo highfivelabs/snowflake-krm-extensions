@@ -55,54 +55,39 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/notebooks/{name}.
               name:
-                description: Name of the Notebook
                 type: string
               version:
-                description: User specified version alias
                 type: string
               fromLocation:
-                description: Location to copy the file from. This must be a Snowflake stage location.
                 type: string
               main_file:
-                description: Name + path of the file for the Notebook
                 type: string
               comment:
-                description: user comment associated to an object in the dictionary
                 type: string
               default_version:
-                description: The default version name of a file based entity.
                 type: string
               query_warehouse:
-                description: Warehouse against which the queries issued by the Notebook app are run against
                 type: string
               title:
-                description: User facing title of the Notebook app
                 type: string
               runtime_name:
-                description: The runtime to run the Notebook on. If this is not set, the Warehouse Runtime is assumed
                 type: string
               compute_pool:
-                description: Compute pool name where the Notebook runs. Required when runtime_name is set to SYSTEM$BASIC_RUNTIME or SYSTEM$GPU_RUNTIME
                 type: string
               import_urls:
-                description: List of files to be imported from a stage.
                 type: array
                 items:
                   type: string
               external_access_integrations:
-                description: List of external access integrations attached to this Notebook
                 type: array
                 items:
                   type: string
               idle_auto_shutdown_time_seconds:
-                description: Sets the time in seconds for when to shutdown an idle Notebook.
                 type: integer
               default_version_details:
-                description: The version details of a file based entity
                 type: object
                 properties: {}
               last_version_details:
-                description: The version details of a file based entity
                 type: object
                 properties: {}
               connectionRef:

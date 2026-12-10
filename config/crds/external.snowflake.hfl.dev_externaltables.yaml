@@ -63,7 +63,6 @@ spec:
                       type: string
                     type:
                       type: string
-                      description: Its data type, VARIANT.
                   required:
                   - as
                   - name

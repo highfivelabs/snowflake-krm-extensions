@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the role.
                 type: string
               comment:
-                description: Comment of the role.
                 type: string
               connectionRef:
                 type: object

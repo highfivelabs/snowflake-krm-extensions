@@ -55,27 +55,20 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/pipes/{name}.
               name:
-                description: Name of the pipe
                 type: string
               comment:
-                description: user comment associated to an object in the dictionary
                 type: string
               auto_ingest:
-                description: TRUE if all files from stage need to be auto-ingested
                 nullable: true
                 type: boolean
               error_integration:
-                description: Link to integration object that point to a user provided Azure storage queue / SQS. When present,  errors (e.g. ingest failure for Snowpipe or a user task failure or replication failure) will be sent to this queue to notify customers
                 type: string
               aws_sns_topic:
-                description: Optional, if provided, auto_ingest pipe will only receive messages from this SNS topic.
                 nullable: true
                 type: string
               integration:
-                description: Link to integration object that ties a user provided storage queue to an auto_ingest enabled pipe. Required for auto_ingest to work on azure.
                 type: string
               copy_statement:
-                description: COPY INTO <table> statement used to load data from queued files into a Snowflake table. This statement serves as the text/definition for the pipe and is displayed in the SHOW PIPES output
                 type: string
               connectionRef:
                 type: object

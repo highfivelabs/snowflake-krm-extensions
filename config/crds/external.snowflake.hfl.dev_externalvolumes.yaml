@@ -49,10 +49,8 @@ spec:
             type: object
             properties:
               name:
-                description: String that specifies the identifier (the name) for the external volume; must be unique in your account.
                 type: string
               storage_locations:
-                description: Set of named cloud storage locations in different regions and, optionally, cloud platforms.
                 type: array
                 items:
                   type: object
@@ -60,7 +58,6 @@ spec:
                     name:
                       type: string
                     storage_provider:
-                      description: Specifies the cloud storage provider that stores your data files.
                       type: string
                       enum:
                       - S3
@@ -71,10 +68,8 @@ spec:
                   - name
                   - storage_provider
               allow_writes:
-                description: Specifies whether write operations are allowed for the external volume; must be set to TRUE for Iceberg tables that use Snowflake as the catalog.
                 type: boolean
               comment:
-                description: String (literal) that specifies a comment for the external volume.
                 type: string
               connectionRef:
                 type: object

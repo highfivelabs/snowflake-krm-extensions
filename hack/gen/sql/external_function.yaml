@@ -15,7 +15,7 @@ fields:
       template: "{name} = {value}"
       fields:
         name: {type: string, required: true}
-        value: {type: string, required: true, description: "Its value."}
+        value: {type: string, required: true}
   context_headers: {type: keywords}
   max_batch_rows: {type: integer}
   compression: {type: keyword, enum: [NONE, AUTO, GZIP, DEFLATE]}

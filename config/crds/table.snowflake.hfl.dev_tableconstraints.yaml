@@ -92,7 +92,6 @@ spec:
                         type: array
                         items:
                           type: string
-                        description: Its columns.
                       table_id:
                         type: string
                     required:
@@ -113,7 +112,6 @@ spec:
                 type: string
               table:
                 type: string
-                description: The table.
               type:
                 type: string
                 enum:

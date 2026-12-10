@@ -9,7 +9,7 @@ fields:
       template: "{name} {type} AS ({as})"
       fields:
         name: {type: identifier, required: true}
-        type: {type: datatype, required: true, description: "Its data type, VARIANT."}
+        type: {type: datatype, required: true}
         as: {type: expression, required: true}
   partition_by: {type: identifiers}
   location: {type: expression, required: true}

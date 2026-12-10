@@ -55,21 +55,16 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/network-rules/{name}.
               type:
-                description: Type of the network rule
                 type: string
               mode:
-                description: "Specifies what is restricted by the network rule. Possible values: INGRESS, INTERNAL_STAGE, EGRESS"
                 type: string
               value_list:
-                description: List of values in a network rule
                 type: array
                 items:
                   type: string
               comment:
-                description: Comment for the network rule
                 type: string
               name:
-                description: Name of the network rule
                 type: string
               connectionRef:
                 type: object

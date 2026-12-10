@@ -55,55 +55,39 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/services/{name}.
               name:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               status:
-                description: The current status of the service.
                 type: string
               compute_pool:
-                description: Specifies the name of the compute pool in your account on which to run the service.
                 type: string
               spec:
-                description: Specifies service specification.
                 type: object
                 properties:
                   spec_type:
-                    description: Type of the service specification, can be `from_file` or `from_inline`.
                     type: string
               external_access_integrations:
-                description: Specifies the names of the external access integrations that allow your service to access external sites.
                 type: array
                 items:
                   type: string
               query_warehouse:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               comment:
-                description: Specifies a comment for the service.
                 type: string
               is_async_job:
-                description: True if the service is an async job service; false otherwise.
                 type: boolean
               auto_resume:
-                description: Specifies whether to automatically resume a service when a service function or ingress is called.
                 type: boolean
               min_ready_instances:
-                description: The minimum number of ready service instances to declare the service as READY.
                 type: integer
               min_instances:
-                description: Specifies the minimum number of service instances to run.
                 type: integer
               max_instances:
-                description: Specifies the maximum number of service instances to run.
                 type: integer
               database_name:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               schema_name:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               auto_suspend_secs:
-                description: Number of seconds of inactivity after which the service will be automatically suspended. The default value is 0 which represents the service will not be automatically suspended.
                 type: integer
               connectionRef:
                 type: object

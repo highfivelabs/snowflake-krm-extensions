@@ -55,47 +55,35 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/views/{name}.
               name:
-                description: Name of the view
                 type: string
               secure:
-                description: Whether or not this view is secure
                 type: boolean
               kind:
-                description: Kind of the view, permanent (default) or temporary
                 type: string
                 enum:
                 - PERMANENT
                 - TEMPORARY
               recursive:
-                description: Whether or not this view can refer to itself using recursive syntax withot requiring a CTE (common table expression)
                 type: boolean
               columns:
-                description: The columns of the view
                 type: array
                 items:
-                  description: A column specifier in the view
                   type: object
                   properties:
                     name:
-                      description: Column name
                       type: string
                     comment:
-                      description: Specifies a comment for the column
                       type: string
                   required:
                   - name
               comment:
-                description: user comment associated to an object in the dictionary
                 type: string
               query:
-                description: Query used to create the view
                 type: string
               data_metric_schedule:
-                description: Schedule on which data metric functions associated with an entity run. Polymorphic; the concrete subtype is selected by schedule_type.
                 type: object
                 properties:
                   schedule_type:
-                    description: Discriminator. One of MINUTES, CRON, TRIGGER_ON_CHANGES.
                     type: string
                 required:
                 - schedule_type

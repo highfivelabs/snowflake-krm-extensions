@@ -55,34 +55,25 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/user-defined-functions/{nameWithArgs}.
               name:
-                description: The name of the UDF
                 type: string
               is_temporary:
-                description: Specifies whether the UDF is temporary or not
                 type: boolean
               is_aggregate:
-                description: Specifies whether the UDF is an aggregate function. Applicable only for Python language type
                 type: boolean
               is_memoizable:
-                description: Indicates whether the function is memoizable. Applicable only for Python language type.
                 type: boolean
               is_secure:
-                description: Specifies whether the function/procedure is secure or not
                 type: boolean
               arguments:
-                description: List of arguments for the function/procedure
                 type: array
                 items:
                   type: object
                   properties:
                     name:
-                      description: Argument name
                       type: string
                     datatype:
-                      description: Argument data type
                       type: string
                     default_value:
-                      description: Default value of the argument
                       type: string
                   required:
                   - datatype
@@ -91,7 +82,6 @@ spec:
                 type: object
                 properties:
                   type:
-                    description: Type of the return, can be either DATATYPE or TABLE
                     type: string
                 required:
                 - type
@@ -99,21 +89,16 @@ spec:
                 type: object
                 properties:
                   language:
-                    description: "Language that the function/procedure is written in. Possible values include: JAVA, JAVASCRIPT, PYTHON, SCALA, SQL"
                     type: string
                   called_on_null_input:
-                    description: Decide if the function/procedure can receive null input
                     type: boolean
                   is_volatile:
-                    description: " Specifies the behavior of the UDF when returning results. This Field is deprecated for Procedure.\n            \n            If true, UDF might return different values for different rows, even for the same input. \n            This field is deprecated for Procedure.\n\n            If false, UDF assumes that the function, when called with the same inputs, will always return the same result. \n          "
                     type: boolean
                 required:
                 - language
               comment:
-                description: Specifies a comment for the function/procedure
                 type: string
               body:
-                description: Function/procedure definition
                 type: string
               connectionRef:
                 type: object
