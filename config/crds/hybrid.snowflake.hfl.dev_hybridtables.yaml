@@ -65,7 +65,6 @@ spec:
                           description: A string, a number or a boolean.
                         expression:
                           type: string
-                          description: A SQL expression.
                         sequence:
                           type: string
                     name:
@@ -93,14 +92,12 @@ spec:
                       type: array
                       items:
                         type: string
-                      description: The local columns.
                     name:
                       type: string
                     ref_columns:
                       type: array
                       items:
                         type: string
-                      description: Its columns referenced.
                     table_name:
                       type: string
                   required:
@@ -120,7 +117,6 @@ spec:
                       type: array
                       items:
                         type: string
-                      description: Columns it carries (INCLUDE).
                     name:
                       type: string
                   required:

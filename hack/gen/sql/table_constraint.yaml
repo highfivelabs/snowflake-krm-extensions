@@ -6,7 +6,7 @@ warehouse: true
 fields:
   database: {type: identifier, required: true}
   schema: {type: identifier, required: true}
-  table: {type: identifier, required: true, description: "The table."}
+  table: {type: identifier, required: true}
   name: {type: identifier, required: true}
   type: {type: keyword, required: true, enum: [UNIQUE, PRIMARY KEY, FOREIGN KEY]}
   columns: {type: identifiers, required: true}
@@ -22,7 +22,7 @@ fields:
             template: "{table_id} ({columns})"
             fields:
               table_id: {type: name, required: true}
-              columns: {type: identifiers, required: true, description: "Its columns."}
+              columns: {type: identifiers, required: true}
         match: {type: keyword, enum: [FULL, SIMPLE, PARTIAL]}
         on_update: {type: keyword, enum: [CASCADE, SET NULL, SET DEFAULT, RESTRICT, NO ACTION]}
         on_delete: {type: keyword, enum: [CASCADE, SET NULL, SET DEFAULT, RESTRICT, NO ACTION]}

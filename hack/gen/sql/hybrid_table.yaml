@@ -20,7 +20,7 @@ fields:
             template: "[{constant}][{expression}][{sequence}.NEXTVAL]"
             fields:
               constant: {type: value}
-              expression: {type: expression, description: "A SQL expression."}
+              expression: {type: expression}
               sequence: {type: name}
         collate: {type: string}
         comment: {type: string}
@@ -45,9 +45,9 @@ fields:
       template: "[CONSTRAINT {name} ]FOREIGN KEY ({columns}) REFERENCES {table_name} ({ref_columns})"
       fields:
         name: {type: identifier}
-        columns: {type: identifiers, required: true, description: "The local columns."}
+        columns: {type: identifiers, required: true}
         table_name: {type: name, required: true}
-        ref_columns: {type: identifiers, required: true, description: "Its columns referenced."}
+        ref_columns: {type: identifiers, required: true}
   index:
     type: objects
     item:
@@ -55,7 +55,7 @@ fields:
       fields:
         name: {type: identifier, required: true}
         columns: {type: identifiers, required: true}
-        include_columns: {type: identifiers, description: "Columns it carries (INCLUDE)."}
+        include_columns: {type: identifiers}
 create: CREATE HYBRID TABLE {@id} ({column}, {primary_key_constraint}[, {unique_constraint}][, {foreign_key_constraint}][, {index}])[ DATA_RETENTION_TIME_IN_DAYS = {data_retention_time_in_days}][ MAX_DATA_EXTENSION_TIME_IN_DAYS = {max_data_extension_time_in_days}][ COMMENT = {comment}]
 read:
 - statement: SHOW HYBRID TABLES LIKE {@like} IN SCHEMA {@parent}

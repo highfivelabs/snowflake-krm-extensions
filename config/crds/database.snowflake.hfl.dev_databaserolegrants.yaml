@@ -58,16 +58,12 @@ spec:
                 type: object
                 properties:
                   database:
-                    description: Database name of the securable if applicable.
                     type: string
                   schema:
-                    description: Schema name of the securable if applicable.
                     type: string
                   service:
-                    description: Service name of the securable if applicable.
                     type: string
                   name:
-                    description: Name of the securable if applicable.
                     type: string
                 required:
                 - name
@@ -75,21 +71,16 @@ spec:
                 type: object
                 properties:
                   database:
-                    description: Database name of the securable scope if applicable.
                     type: string
                   schema:
-                    description: Schema name of the securable scope if applicable.
                     type: string
                 required:
                 - database
               securable_type:
-                description: Type of the securable to be granted.
                 type: string
               grant_option:
-                description: If true, allows the recipient role to grant the privileges to other roles.
                 type: boolean
               privileges:
-                description: List of privileges to be granted.
                 type: array
                 items:
                   type: string

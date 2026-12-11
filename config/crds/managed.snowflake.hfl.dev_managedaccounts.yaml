@@ -49,21 +49,16 @@ spec:
             type: object
             properties:
               name:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               comment:
-                description: Optional comment in which to store information related to the account.
                 type: string
               admin_name:
-                description: Name of the account administrator.
                 nullable: true
                 type: string
               admin_password:
-                description: Password for the account administrator.
                 nullable: true
                 type: string
               account_type:
-                description: Type of the account.
                 type: string
                 enum:
                 - READER

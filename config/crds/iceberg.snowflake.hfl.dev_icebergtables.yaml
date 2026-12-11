@@ -55,95 +55,70 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/iceberg-tables/{name}.
               name:
-                description: Name of the iceberg table
                 type: string
               comment:
-                description: user comment associated to an object in the dictionary
                 type: string
               change_tracking:
-                description: True if change tracking is enabled, allowing streams and CHANGES to be used on the entity.
                 type: boolean
               max_data_extension_time_in_days:
-                description: Maximum number of days to extend data retention beyond the retention period to prevent a stream becoming stale.
                 type: integer
               external_volume:
-                description: Name of an external volume that will be used for persisted Iceberg metadata and data files.
                 type: string
               data_retention_time_in_days:
-                description: number of days to retain the old version of deleted/updated data
                 type: integer
               catalog_sync:
-                description: Name of the catalog integration to sync this table
                 type: string
               catalog:
-                description: Name of the catalog integration to use for iceberg tables
                 type: string
               storage_serialization_policy:
-                description: Storage serialization policy used for managed Iceberg table. This include encodings and compressions
                 type: string
                 enum:
                 - COMPATIBLE
                 - OPTIMIZED
               catalog_table_name:
-                description: Name of the table as recognized by the catalog.
                 type: string
               catalog_namespace:
-                description: Catalog namespace for the table. The namespace defined when the table was created. Otherwise, the default namespace associated with the catalog integration used by the table. If you’re syncing the table to Snowflake Open Catalog, the default is null.
                 type: string
               cluster_by:
-                description: Specifies one or more columns or column expressions in the table as the clustering key.
                 type: array
                 items:
                   type: string
               columns:
                 type: array
                 items:
-                  description: A column in the snowflake catalog iceberg table
                   type: object
                   properties:
                     name:
-                      description: Column name
                       type: string
                     datatype:
-                      description: The data type for the column
                       type: string
                     comment:
-                      description: Specifies a comment for the column
                       type: string
                     nullable:
-                      description: Argument null return acceptance criteria
                       type: boolean
                     default_value:
-                      description: Default value for the column
                       type: string
                   required:
                   - datatype
                   - name
               base_location:
-                description: The path to a directory where Snowflake can write data and metadata files for the table.
                 type: string
               replace_invalid_characters:
-                description: Specifies whether to replace invalid characters in the column names
                 type: boolean
               metadata_file_path:
-                description: Specifies the relative path of the Iceberg metadata file to use for column definitions.
                 type: string
               constraints:
                 type: array
                 items:
-                  description: Constraints define integrity and consistency rules for data stored in tables.
                   type: object
                   properties:
                     name:
-                      description: Name of the Constraint
                       type: string
                     column_names:
                       type: array
                       items:
-                        description: Column name for the constraint
                         type: string
                     constraint_type:
-                      description: Type of the constraint
                       type: string
               connectionRef:
                 type: object

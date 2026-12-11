@@ -89,7 +89,6 @@ spec:
                       type: string
                     value:
                       type: string
-                      description: Its value.
                   required:
                   - name
                   - value

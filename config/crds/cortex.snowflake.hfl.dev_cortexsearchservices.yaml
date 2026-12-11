@@ -55,36 +55,27 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/cortex-search-services/{name}.
               name:
-                description: Specifies the name for the cortex search service, must be unique for the schema in which the cortex search service is created
                 type: string
               search_column:
-                description: Specifies the name of the search column for the cortex search service.
                 type: string
               columns:
-                description: Specifies all columns included in the cortex search service and that can be returned in search queries.
                 type: array
                 items:
                   type: string
               attribute_columns:
-                description: Specifies the attribute columns, which can be referenced in filters in search queries to the cortex search service.
                 type: array
                 items:
                   type: string
               target_lag:
-                description: Specifies the schedule for periodically refreshing the dynamic table.
                 type: object
                 properties:
                   type:
-                    description: Type of lag, can be either USER_DEFINED or DOWNSTREAM.
                     type: string
               warehouse:
-                description: Specifies the name of the warehouse that provides the compute resources for refreshing the cortex search service
                 type: string
               definition:
-                description: Specifies the definition (source query) used to create the cortex search service
                 type: string
               comment:
-                description: Specifies a comment for the cortex search service
                 type: string
               indexing_state:
                 type: string

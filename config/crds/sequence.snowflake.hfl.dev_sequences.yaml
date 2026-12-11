@@ -55,19 +55,14 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/sequences/{name}.
               start:
-                description: First value returned by the sequence
                 type: integer
               increment:
-                description: Step interval of the sequence
                 type: integer
               ordered:
-                description: Whether or not the values are generated in increasing or decreasing order
                 type: boolean
               comment:
-                description: Comment for the sequence
                 type: string
               name:
-                description: Name of the sequence
                 type: string
               connectionRef:
                 type: object

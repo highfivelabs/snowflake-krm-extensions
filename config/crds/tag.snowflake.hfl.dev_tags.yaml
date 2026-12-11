@@ -55,21 +55,16 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/tags/{name}.
               allowed_values:
-                description: Possible string values that can be assigned with the tag when the tag is set on an object
                 type: array
                 items:
                   type: string
               propagate:
-                description: Specifies that the tag will be automatically propagated from source objects to target objects
                 type: string
               on_conflict:
-                description: Specifies what happens when there is a conflict between the values of propagated tags
                 type: string
               comment:
-                description: Comment for the tag
                 type: string
               name:
-                description: Name of the tag
                 type: string
               connectionRef:
                 type: object
