@@ -209,14 +209,11 @@ hardBlocks:
     flag that is off by default).
 
 draftNotes:
-  snowflake_aggregation_policy: The pinned REST spec has no aggregation-policy endpoint. Confirm the SQL body and its drift read.
   snowflake_backup_set: The pinned REST spec has no backup-set endpoint. Confirm SQL lifecycle and retention behavior.
   snowflake_data_movement_policy: The pinned REST spec has no data-movement-policy endpoint. Confirm SQL lifecycle and rule references.
   snowflake_data_movement_rule: The pinned REST spec has no data-movement-rule endpoint. Confirm SQL argument types and observed state.
   snowflake_dbt_project: The pinned REST spec has no dbt-project endpoint. Confirm stage source, deployment and version behavior over SQL.
   snowflake_dcm_project: The pinned REST spec has no DCM-project endpoint. Confirm the SQL lifecycle and project parameters.
   snowflake_failover_group_secondary: The pinned REST spec has no secondary failover group endpoint. Observe the replica through SQL and keep promotion explicit.
-  snowflake_join_policy: The pinned REST spec has no join-policy endpoint. Confirm the SQL body and its drift read.
   snowflake_maintenance_policy: The pinned REST spec has no maintenance-policy endpoint. Confirm the SQL lifecycle and scheduled settings.
   snowflake_notification_integration_webhook: The destination URL is a sensitive provider field and needs secret input and status redaction before this variant can be offered.
-  snowflake_privacy_policy: The pinned REST spec has no privacy-policy endpoint. Confirm the SQL body and its drift read.

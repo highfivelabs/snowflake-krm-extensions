@@ -1927,6 +1927,58 @@ kinds:
     - statement: SHOW SESSION POLICIES ON ACCOUNT
       columns:
         session_policy_name: database_name.schema_name.name
+- kind: AggregationPolicy
+  group: aggregation.snowflake.hfl.dev
+  version: v1alpha1
+  plural: aggregationpolicies
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  terraform:
+  - snowflake_aggregation_policy
+  sample:
+    database: example_db
+    schema: example_schema
+    name: example_aggregation_policy
+    body: AGGREGATION_CONSTRAINT(MIN_GROUP_SIZE => 5)
+    comment: example-comment
+  readiness: fake
+  sql:
+    mode: object
+    id: &id003
+    - database
+    - schema
+    - name
+    fields:
+      body:
+        type: expression
+      comment:
+        type: string
+      database:
+        type: identifier
+      name:
+        type: identifier
+      schema:
+        type: identifier
+    create: CREATE AGGREGATION POLICY {@id} AS () RETURNS AGGREGATION_CONSTRAINT -> {body}[ COMMENT = {comment}]
+    delete: DROP AGGREGATION POLICY IF EXISTS {@id}
+    read:
+    - statement: SHOW AGGREGATION POLICIES LIKE {@like} IN SCHEMA {@parent}
+      match:
+        name: "{name}"
+        database_name: "{database}"
+        schema_name: "{schema}"
+      columns:
+        comment: comment
+    - statement: DESCRIBE AGGREGATION POLICY {@id}
+      columns:
+        body: body
+    alter:
+      body: ALTER AGGREGATION POLICY {@id} SET BODY -> {body}
+      comment: ALTER AGGREGATION POLICY {@id} SET COMMENT = {comment}
+    unset:
+      comment: ALTER AGGREGATION POLICY {@id} UNSET COMMENT
 - kind: ApiAuthenticationIntegration
   group: api.snowflake.hfl.dev
   version: v1alpha1
@@ -2403,10 +2455,7 @@ kinds:
   readiness: live
   sql:
     mode: object
-    id: &id003
-    - database
-    - schema
-    - name
+    id: *id003
     fields:
       authentication_methods:
         type: strings
@@ -5468,6 +5517,55 @@ kinds:
         schema_name: "{schema}"
       columns:
         comment: comment
+- kind: JoinPolicy
+  group: join.snowflake.hfl.dev
+  version: v1alpha1
+  plural: joinpolicies
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  terraform:
+  - snowflake_join_policy
+  sample:
+    database: example_db
+    schema: example_schema
+    name: example_join_policy
+    body: JOIN_CONSTRAINT(JOIN_REQUIRED => TRUE)
+    comment: example-comment
+  readiness: fake
+  sql:
+    mode: object
+    id: *id003
+    fields:
+      body:
+        type: expression
+      comment:
+        type: string
+      database:
+        type: identifier
+      name:
+        type: identifier
+      schema:
+        type: identifier
+    create: CREATE JOIN POLICY {@id} AS () RETURNS JOIN_CONSTRAINT -> {body}[ COMMENT = {comment}]
+    delete: DROP JOIN POLICY IF EXISTS {@id}
+    read:
+    - statement: SHOW JOIN POLICIES LIKE {@like} IN SCHEMA {@parent}
+      match:
+        name: "{name}"
+        database_name: "{database}"
+        schema_name: "{schema}"
+      columns:
+        comment: comment
+    - statement: DESCRIBE JOIN POLICY {@id}
+      columns:
+        body: body
+    alter:
+      body: ALTER JOIN POLICY {@id} SET BODY -> {body}
+      comment: ALTER JOIN POLICY {@id} SET COMMENT = {comment}
+    unset:
+      comment: ALTER JOIN POLICY {@id} UNSET COMMENT
 - kind: Listing
   group: listing.snowflake.hfl.dev
   version: v1alpha1
@@ -6606,6 +6704,55 @@ kinds:
       comment: ALTER CONNECTION {@id} SET COMMENT = {comment}
     unset:
       comment: ALTER CONNECTION {@id} UNSET COMMENT
+- kind: PrivacyPolicy
+  group: privacy.snowflake.hfl.dev
+  version: v1alpha1
+  plural: privacypolicies
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  terraform:
+  - snowflake_privacy_policy
+  sample:
+    database: example_db
+    schema: example_schema
+    name: example_privacy_policy
+    body: PRIVACY_BUDGET(BUDGET_NAME => 'analysts')
+    comment: example-comment
+  readiness: fake
+  sql:
+    mode: object
+    id: *id003
+    fields:
+      body:
+        type: expression
+      comment:
+        type: string
+      database:
+        type: identifier
+      name:
+        type: identifier
+      schema:
+        type: identifier
+    create: CREATE PRIVACY POLICY {@id} AS () RETURNS PRIVACY_BUDGET -> {body}[ COMMENT = {comment}]
+    delete: DROP PRIVACY POLICY IF EXISTS {@id}
+    read:
+    - statement: SHOW PRIVACY POLICIES LIKE {@like} IN SCHEMA {@parent}
+      match:
+        name: "{name}"
+        database_name: "{database}"
+        schema_name: "{schema}"
+      columns:
+        comment: comment
+    - statement: DESCRIBE PRIVACY POLICY {@id}
+      columns:
+        body: body
+    alter:
+      body: ALTER PRIVACY POLICY {@id} SET BODY -> {body}
+      comment: ALTER PRIVACY POLICY {@id} SET COMMENT = {comment}
+    unset:
+      comment: ALTER PRIVACY POLICY {@id} UNSET COMMENT
 - kind: ProjectionPolicy
   group: projection.snowflake.hfl.dev
   version: v1alpha1
@@ -8280,43 +8427,6 @@ kinds:
       tables: ALTER WAREHOUSE {@id} ADD TABLES ({tables})
     remove:
       tables: ALTER WAREHOUSE {@id} DROP TABLES ({tables})
-- kind: AggregationPolicy
-  group: aggregation.snowflake.hfl.dev
-  version: v1alpha1
-  plural: aggregationpolicies
-  shape: crud
-  create:
-    method: POST
-    path: /api/v2/network-policies
-  read:
-    method: GET
-    path: /api/v2/network-policies/{name}
-  delete:
-    method: DELETE
-    path: /api/v2/network-policies/{name}
-  params:
-  - name: name
-    field: name
-  terraform:
-  - snowflake_aggregation_policy
-  sample:
-    body: example-body
-    database: example-database
-    name: example-name
-    schema: example-schema
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no aggregation-policy endpoint. Confirm the SQL body and its drift read."
-    - "path: the best match /api/v2/network-policies lacks the words aggregation; confirm it is this resource"
-    - "update: no PUT or PATCH on /api/v2/network-policies/{name}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /api/v2/network-policies/{name} is NetworkPolicy's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: body, database, schema"
-    candidates:
-    - GET POST /api/v2/databases/{database}/schemas/{schema}/password-policies
-    - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
-    - GET /api/v2/network-policies/{name}:get-tags
-    - POST /api/v2/network-policies/{name}:set-tags
 - kind: BackupSet
   group: backup.snowflake.hfl.dev
   version: v1alpha1
@@ -8492,43 +8602,6 @@ kinds:
     candidates:
     - POST /api/v2/databases/{name}/failover:disable
     - POST /api/v2/databases/{name}/failover:primary
-- kind: JoinPolicy
-  group: join.snowflake.hfl.dev
-  version: v1alpha1
-  plural: joinpolicies
-  shape: crud
-  create:
-    method: POST
-    path: /api/v2/network-policies
-  read:
-    method: GET
-    path: /api/v2/network-policies/{name}
-  delete:
-    method: DELETE
-    path: /api/v2/network-policies/{name}
-  params:
-  - name: name
-    field: name
-  terraform:
-  - snowflake_join_policy
-  sample:
-    body: example-body
-    database: example-database
-    name: example-name
-    schema: example-schema
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no join-policy endpoint. Confirm the SQL body and its drift read."
-    - "path: the best match /api/v2/network-policies lacks the words join; confirm it is this resource"
-    - "update: no PUT or PATCH on /api/v2/network-policies/{name}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /api/v2/network-policies/{name} is NetworkPolicy's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: body, database, schema"
-    candidates:
-    - GET POST /api/v2/databases/{database}/schemas/{schema}/password-policies
-    - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
-    - GET /api/v2/network-policies/{name}:get-tags
-    - POST /api/v2/network-policies/{name}:set-tags
 - kind: MaintenancePolicy
   group: maintenance.snowflake.hfl.dev
   version: v1alpha1
@@ -8604,40 +8677,3 @@ kinds:
     - POST /api/v2/notification-integrations/{name}:set-tags
     - POST /api/v2/notification-integrations/{name}:unset-tags
     - GET POST /api/v2/api-integrations
-- kind: PrivacyPolicy
-  group: privacy.snowflake.hfl.dev
-  version: v1alpha1
-  plural: privacypolicies
-  shape: crud
-  create:
-    method: POST
-    path: /api/v2/network-policies
-  read:
-    method: GET
-    path: /api/v2/network-policies/{name}
-  delete:
-    method: DELETE
-    path: /api/v2/network-policies/{name}
-  params:
-  - name: name
-    field: name
-  terraform:
-  - snowflake_privacy_policy
-  sample:
-    body: example-body
-    database: example-database
-    name: example-name
-    schema: example-schema
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no privacy-policy endpoint. Confirm the SQL body and its drift read."
-    - "path: the best match /api/v2/network-policies lacks the words privacy; confirm it is this resource"
-    - "update: no PUT or PATCH on /api/v2/network-policies/{name}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /api/v2/network-policies/{name} is NetworkPolicy's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: body, database, schema"
-    candidates:
-    - GET POST /api/v2/databases/{database}/schemas/{schema}/password-policies
-    - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
-    - GET /api/v2/network-policies/{name}:get-tags
-    - POST /api/v2/network-policies/{name}:set-tags
