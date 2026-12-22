@@ -5720,6 +5720,90 @@ kinds:
         level: USER
       columns:
         network_policy_name: value
+- kind: NotificationIntegrationInboundMultiQueue
+  group: notification.snowflake.hfl.dev
+  version: v1alpha1
+  plural: notificationintegrationinboundmultiqueues
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  writeOnly:
+  - queues
+  terraform:
+  - snowflake_notification_integration_inbound_multi_queue
+  sample:
+    name: example_multi_queue
+    enabled: false
+    active: primary
+    queues:
+    - name: primary
+      notification_provider: GCP_PUBSUB
+      gcp_pubsub_subscription_name: projects/example-project/subscriptions/inbound-primary
+    - name: secondary
+      notification_provider: GCP_PUBSUB
+      gcp_pubsub_subscription_name: projects/example-project/subscriptions/inbound-secondary
+    comment: Ingestion notifications
+  readiness: fake
+  sql:
+    mode: object
+    id: *id002
+    fields:
+      active:
+        type: string
+      comment:
+        type: string
+      enabled:
+        type: boolean
+      name:
+        type: identifier
+      queue_details:
+        type: string
+        output: true
+      queues:
+        type: objects
+        item:
+          template: (NAME = {name} NOTIFICATION_PROVIDER = {notification_provider}[ AWS_SNS_TOPIC_ARN = {aws_sns_topic_arn}][ GCP_PUBSUB_SUBSCRIPTION_NAME = {gcp_pubsub_subscription_name}][ AZURE_STORAGE_QUEUE_PRIMARY_URI = {azure_storage_queue_primary_uri} AZURE_TENANT_ID = {azure_tenant_id}])
+          fields:
+            aws_sns_topic_arn:
+              type: string
+            azure_storage_queue_primary_uri:
+              type: string
+            azure_tenant_id:
+              type: string
+            gcp_pubsub_subscription_name:
+              type: string
+            name:
+              type: string
+            notification_provider:
+              type: keyword
+              enum:
+              - AWS_SNS
+              - GCP_PUBSUB
+              - AZURE_STORAGE_QUEUE
+    create: CREATE NOTIFICATION INTEGRATION {@id} ENABLED = {enabled} TYPE = MULTI_QUEUE DIRECTION = INBOUND QUEUES = ({queues}) ACTIVE = {active}[ COMMENT = {comment}]
+    delete: DROP NOTIFICATION INTEGRATION IF EXISTS {@id}
+    read:
+    - statement: DESCRIBE NOTIFICATION INTEGRATION {@id}
+      properties:
+        name: property
+        value: property_value
+        "null": "null"
+      columns:
+        active: ACTIVE
+        queue_details: QUEUES
+    - statement: SHOW NOTIFICATION INTEGRATIONS LIKE {@like}
+      match:
+        name: "{name}"
+      columns:
+        enabled: enabled
+        comment: comment
+    alter:
+      active: ALTER NOTIFICATION INTEGRATION {@id} SET ACTIVE = {active}
+      enabled: ALTER NOTIFICATION INTEGRATION {@id} SET ACTIVE = {active} ENABLED = {enabled}
+      comment: ALTER NOTIFICATION INTEGRATION {@id} SET ACTIVE = {active} COMMENT = {comment}
+    unset:
+      comment: ALTER NOTIFICATION INTEGRATION {@id} SET ACTIVE = {active} COMMENT = ''
 - kind: OauthIntegrationForCustomClients
   group: oauth.snowflake.hfl.dev
   version: v1alpha1
@@ -8482,45 +8566,6 @@ kinds:
     - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
     - GET /api/v2/network-policies/{name}:get-tags
     - POST /api/v2/network-policies/{name}:set-tags
-- kind: NotificationIntegrationInboundMultiQueue
-  group: notification.snowflake.hfl.dev
-  version: v1alpha1
-  plural: notificationintegrationinboundmultiqueues
-  shape: crud
-  create:
-    method: POST
-    path: /api/v2/notification-integrations
-  read:
-    method: GET
-    path: /api/v2/notification-integrations/{name}
-  delete:
-    method: DELETE
-    path: /api/v2/notification-integrations/{name}
-  params:
-  - name: name
-    field: name
-  terraform:
-  - snowflake_notification_integration_inbound_multi_queue
-  sample:
-    active: example-active
-    enabled: true
-    name: example-name
-    notification_hook:
-      type: EMAIL
-    queues: []
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no multi-queue hook. Confirm queue state and active-queue updates over SQL."
-    - "path: the best match /api/v2/notification-integrations lacks the words inbound, multi, queue; confirm it is this resource"
-    - "update: no PUT or PATCH on /api/v2/notification-integrations/{name}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /api/v2/notification-integrations/{name} is NotificationIntegration's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: active, queues"
-    candidates:
-    - GET /api/v2/notification-integrations/{name}:get-tags
-    - POST /api/v2/notification-integrations/{name}:set-tags
-    - POST /api/v2/notification-integrations/{name}:unset-tags
-    - GET POST /api/v2/api-integrations
 - kind: NotificationIntegrationWebhook
   group: notification.snowflake.hfl.dev
   version: v1alpha1

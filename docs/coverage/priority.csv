@@ -1,5 +1,4 @@
 resource,tier,category,rationale,source
-snowflake_notification_integration_inbound_multi_queue,1,notifications,Multi-cloud queues are used for automated ingestion.,https://docs.snowflake.com/en/sql-reference/sql/create-notification-integration-multi-queue
 snowflake_notification_integration_webhook,1,notifications,Webhook destinations are used for application and task notifications.,https://docs.snowflake.com/en/user-guide/notifications/about-notifications
 snowflake_aggregation_policy,2,governance,Controls aggregation of sensitive data in shared tables and views.,https://docs.snowflake.com/en/user-guide/aggregation-policies
 snowflake_join_policy,2,governance,Controls which joins are allowed on protected datasets.,https://docs.snowflake.com/en/sql-reference/sql/create-join-policy

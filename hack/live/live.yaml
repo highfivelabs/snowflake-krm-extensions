@@ -596,3 +596,10 @@ kinds:
     service: DEMO_SERVICE
     endpoint: demo
     path: /echo
+
+- kind: NotificationIntegrationInboundMultiQueue
+  skip: "needs configured Snowpipe queues in real cloud accounts"
+  spec:
+    name: "{{name_}}"
+  change: {active: secondary}
+  drift: primary

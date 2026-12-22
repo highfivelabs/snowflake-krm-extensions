@@ -7,11 +7,11 @@ publishes no Kubernetes operator for account objects such as databases,
 warehouses, roles and grants.
 
 The coverage inventory tracks 172 resource types from
-`snowflakedb/snowflake` 2.25.0. This repository adds **112 kinds** covering
-**159 Terraform types** and three more kinds from Snowflake's OpenAPI spec.
+`snowflakedb/snowflake` 2.25.0. This repository adds **113 kinds** covering
+**160 Terraform types** and three more kinds from Snowflake's OpenAPI spec.
 The [coverage priority](docs/coverage/priority.csv) lists the next gaps.
 
-**Limits.** Roles, accounts and managed (reader) accounts are read by listing (the REST API has no get-one for them) and grants are links: an AccountRoleGrant is applied with POST /roles/{name}/grants and removed with grants:revoke. Snowflake uppercases unquoted names, so case alone is not drift. Deleting an `Account` object drops the account with a 90-day grace period (`gracePeriodInDays=90`, the longest the API allows), in which an ORGADMIN can still restore it (`UNDROP ACCOUNT`). What the REST API has no resource for, 71 kinds manage with SQL instead (see "SQL kinds" below).
+**Limits.** Roles, accounts and managed (reader) accounts are read by listing (the REST API has no get-one for them) and grants are links: an AccountRoleGrant is applied with POST /roles/{name}/grants and removed with grants:revoke. Snowflake uppercases unquoted names, so case alone is not drift. Deleting an `Account` object drops the account with a 90-day grace period (`gracePeriodInDays=90`, the longest the API allows), in which an ORGADMIN can still restore it (`UNDROP ACCOUNT`). What the REST API has no resource for, 72 kinds manage with SQL instead (see "SQL kinds" below).
 
 **Kinds Snowflake cannot update.** 28 kinds have no update in the REST API (no `ALTER`). By default a changed spec is reported, not applied: the object goes `Ready=False` (`SyncFailed`, "cannot be updated in place") and nothing is sent until the spec matches again or you delete and recreate the object. Twelve kinds that hold definitions, not data, may opt in, per object, to applying a change with `CREATE OR REPLACE` (the create call again with `createMode=orReplace`):
 
@@ -137,6 +137,7 @@ and pass `--groups` to the manager.
 | `network.snowflake.hfl.dev/v1alpha1` `NetworkRule` | `snowflake_network_rule` | crud | `GET /api/v2/databases/{database}/schemas/{schema}/network-rules/{name}` |
 | `notebook.snowflake.hfl.dev/v1alpha1` `Notebook` | `snowflake_notebook` | crud | `GET /api/v2/databases/{database}/schemas/{schema}/notebooks/{name}` |
 | `notification.snowflake.hfl.dev/v1alpha1` `NotificationIntegration` | `snowflake_notification_integration`, `snowflake_email_notification_integration`, and the [email and queue variants below](#notification-integrations) | crud | `GET /api/v2/notification-integrations/{name}` |
+| `notification.snowflake.hfl.dev/v1alpha1` `NotificationIntegrationInboundMultiQueue` | `snowflake_notification_integration_inbound_multi_queue` | sql (object) | `SQL: DESCRIBE NOTIFICATION INTEGRATION` |
 | `oauth.snowflake.hfl.dev/v1alpha1` `OauthIntegrationForCustomClients` | `snowflake_oauth_integration_for_custom_clients` | sql (object) | `SQL: CREATE SECURITY INTEGRATION` |
 | `oauth.snowflake.hfl.dev/v1alpha1` `OauthIntegrationForPartnerApplications` | `snowflake_oauth_integration_for_partner_applications` | sql (object) | `SQL: CREATE SECURITY INTEGRATION` |
 | `object.snowflake.hfl.dev/v1alpha1` `ObjectParameter` | `snowflake_object_parameter` | sql (set) | `SQL: ALTER SET` |
@@ -216,6 +217,14 @@ The new hook fields are validated against the CRD and exercised against the
 fake API. The earlier live result for this kind used an email hook with no
 recipient configuration.
 
+`NotificationIntegrationInboundMultiQueue` uses Snowflake SQL. It creates
+the queue definitions once and changes `active`, `enabled` and `comment`
+without replacing the integration. Queue names and the active queue must
+match exactly. Pick the appropriate provider fields for each queue. The
+`status.atProvider.queue_details` value holds Snowflake's observed
+`QUEUES` property for configuring the external queue permissions.
+Deletion drops the integration and affects pipes that use it.
+
 ### Kinds from OpenAPI
 
 | Kind | Lifecycle |
@@ -226,7 +235,7 @@ recipient configuration.
 
 ### SQL kinds
 
-71 kinds stand in for Terraform types Snowflake's REST API has no resource
+72 kinds stand in for Terraform types Snowflake's REST API has no resource
 for (or, for a few, has one only on another call than its kind's). Like
 Terraform's provider, they use SQL: each statement goes to the SQL API
 (`POST /api/v2/statements`, the same host, token and token type as the REST
@@ -405,7 +414,7 @@ as SQL (Terraform passes them as written too); `MaterializedView`,
 ### Terraform resources not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-13 of the 172 Terraform gap types have no kind: 12 are drafts (generated, never reconciled; each open item in `zz_generated.report.md`), and 1 is not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+12 of the 172 Terraform gap types have no kind: 11 are drafts (generated, never reconciled; each open item in `zz_generated.report.md`), and 1 is not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
@@ -419,7 +428,6 @@ as SQL (Terraform passes them as written too); `MaterializedView`,
 | `snowflake_failover_group_secondary` | draft `FailoverGroupSecondary` | The pinned REST spec has no secondary failover group endpoint. Observe the replica through SQL and keep promotion explicit. |
 | `snowflake_join_policy` | draft `JoinPolicy` | The pinned REST spec has no join-policy endpoint. Confirm the SQL body and its drift read. |
 | `snowflake_maintenance_policy` | draft `MaintenancePolicy` | The pinned REST spec has no maintenance-policy endpoint. Confirm the SQL lifecycle and scheduled settings. |
-| `snowflake_notification_integration_inbound_multi_queue` | draft `NotificationIntegrationInboundMultiQueue` | The pinned REST spec has no multi-queue hook. Confirm queue state and active-queue updates over SQL. |
 | `snowflake_notification_integration_webhook` | draft `NotificationIntegrationWebhook` | The destination URL is a sensitive provider field and needs secret input and status redaction before this variant can be offered. |
 | `snowflake_privacy_policy` | draft `PrivacyPolicy` | The pinned REST spec has no privacy-policy endpoint. Confirm the SQL body and its drift read. |
 <!-- END generated: not covered -->

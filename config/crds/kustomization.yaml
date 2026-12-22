@@ -67,6 +67,7 @@ resources:
 - network.snowflake.hfl.dev_networkpolicyattachments.yaml
 - network.snowflake.hfl.dev_networkrules.yaml
 - notebook.snowflake.hfl.dev_notebooks.yaml
+- notification.snowflake.hfl.dev_notificationintegrationinboundmultiqueues.yaml
 - notification.snowflake.hfl.dev_notificationintegrations.yaml
 - oauth.snowflake.hfl.dev_oauthintegrationforcustomclientses.yaml
 - oauth.snowflake.hfl.dev_oauthintegrationforpartnerapplicationses.yaml
