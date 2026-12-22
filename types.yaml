@@ -643,6 +643,12 @@ kinds:
   terraform:
   - snowflake_email_notification_integration
   - snowflake_notification_integration
+  - snowflake_notification_integration_email
+  - snowflake_notification_integration_inbound_azure_storage_queue
+  - snowflake_notification_integration_inbound_gcp_pubsub
+  - snowflake_notification_integration_outbound_aws_sns
+  - snowflake_notification_integration_outbound_azure_event_grid
+  - snowflake_notification_integration_outbound_gcp_pubsub
   sample:
     name: example-name
     notification_hook:
@@ -8190,3 +8196,403 @@ kinds:
       tables: ALTER WAREHOUSE {@id} ADD TABLES ({tables})
     remove:
       tables: ALTER WAREHOUSE {@id} DROP TABLES ({tables})
+- kind: AggregationPolicy
+  group: aggregation.snowflake.hfl.dev
+  version: v1alpha1
+  plural: aggregationpolicies
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/network-policies
+  read:
+    method: GET
+    path: /api/v2/network-policies/{name}
+  delete:
+    method: DELETE
+    path: /api/v2/network-policies/{name}
+  params:
+  - name: name
+    field: name
+  terraform:
+  - snowflake_aggregation_policy
+  sample:
+    body: example-body
+    database: example-database
+    name: example-name
+    schema: example-schema
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no aggregation-policy endpoint. Confirm the SQL body and its drift read."
+    - "path: the best match /api/v2/network-policies lacks the words aggregation; confirm it is this resource"
+    - "update: no PUT or PATCH on /api/v2/network-policies/{name}: every field would be create-only (confirm, or overrides.updates)"
+    - "path: /api/v2/network-policies/{name} is NetworkPolicy's already; a second kind there needs overrides.map or creates"
+    - "fields from Terraform schema; confirm against API: body, database, schema"
+    candidates:
+    - GET POST /api/v2/databases/{database}/schemas/{schema}/password-policies
+    - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
+    - GET /api/v2/network-policies/{name}:get-tags
+    - POST /api/v2/network-policies/{name}:set-tags
+- kind: BackupSet
+  group: backup.snowflake.hfl.dev
+  version: v1alpha1
+  plural: backupsets
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/roles/{name}:set-tags
+  read: {}
+  params:
+  - name: name
+    field: name
+  terraform:
+  - snowflake_backup_set
+  sample:
+    database: example-database
+    name: example-name
+    schema: example-schema
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no backup-set endpoint. Confirm SQL lifecycle and retention behavior."
+    - "path: the best match /api/v2/roles/{name}:set-tags lacks the words backup; confirm it is this resource"
+    - "create: no POST on a collection; POST /api/v2/roles/{name}:set-tags is the item path's own (an action?)"
+    - "read: no GET on /api/v2/roles/{name}:set-tags"
+    - "update: no PUT or PATCH on /api/v2/roles/{name}:set-tags: every field would be create-only (confirm, or overrides.updates)"
+    - "delete: no DELETE on the item path /api/v2/roles/{name}:set-tags (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does)"
+    - "fields from Terraform schema; confirm against API: backupPolicy, comment, database, forDatabase, forDynamicTable, forSchema, forTable, schema"
+    candidates:
+    - POST /api/v2/users/{name}:set-tags
+    - POST /api/v2/databases/{name}:set-tags
+    - POST /api/v2/warehouses/{name}:set-tags
+    - POST /api/v2/api-integrations/{name}:set-tags
+    - POST /api/v2/compute-pools/{name}:set-tags
+- kind: DataMovementPolicy
+  group: data.snowflake.hfl.dev
+  version: v1alpha1
+  plural: datamovementpolicies
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/network-policies
+  read:
+    method: GET
+    path: /api/v2/network-policies/{name}
+  delete:
+    method: DELETE
+    path: /api/v2/network-policies/{name}
+  params:
+  - name: name
+    field: name
+  terraform:
+  - snowflake_data_movement_policy
+  sample:
+    database: example-database
+    name: example-name
+    schema: example-schema
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no data-movement-policy endpoint. Confirm SQL lifecycle and rule references."
+    - "path: the best match /api/v2/network-policies lacks the words data, movement; confirm it is this resource"
+    - "update: no PUT or PATCH on /api/v2/network-policies/{name}: every field would be create-only (confirm, or overrides.updates)"
+    - "path: /api/v2/network-policies/{name} is NetworkPolicy's already; a second kind there needs overrides.map or creates"
+    - "fields from Terraform schema; confirm against API: alertRules, database, enforceRules, schema"
+    candidates:
+    - GET POST /api/v2/databases/{database}/schemas/{schema}/password-policies
+    - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
+    - GET /api/v2/network-policies/{name}:get-tags
+    - POST /api/v2/network-policies/{name}:set-tags
+- kind: DataMovementRule
+  group: data.snowflake.hfl.dev
+  version: v1alpha1
+  plural: datamovementrules
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/databases/{database}/schemas/{schema}/network-rules
+  read:
+    method: GET
+    path: /api/v2/databases/{database}/schemas/{schema}/network-rules/{name}
+  delete:
+    method: DELETE
+    path: /api/v2/databases/{database}/schemas/{schema}/network-rules/{name}
+  params:
+  - name: database
+    field: database
+  - name: schema
+    field: schema
+  - name: name
+    field: name
+  terraform:
+  - snowflake_data_movement_rule
+  sample:
+    database: example-database
+    maxRows: example-maxRows
+    name: example-name
+    schema: example-schema
+    type: example-type
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no data-movement-rule endpoint. Confirm SQL argument types and observed state."
+    - "path: the best match /api/v2/databases/{database}/schemas/{schema}/network-rules lacks the words data, movement; confirm it is this resource"
+    - "update: no PUT or PATCH on /api/v2/databases/{database}/schemas/{schema}/network-rules/{name}: every field would be create-only (confirm, or overrides.updates)"
+    - "path: /api/v2/databases/{database}/schemas/{schema}/network-rules/{name} is NetworkRule's already; a second kind there needs overrides.map or creates"
+    - "fields from Terraform schema; confirm against API: maxRows"
+- kind: DbtProject
+  group: dbt.snowflake.hfl.dev
+  version: v1alpha1
+  plural: dbtprojects
+  shape: crud
+  read: {}
+  terraform:
+  - snowflake_dbt_project
+  sample:
+    database: example-database
+    from: []
+    name: example-name
+    schema: example-schema
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no dbt-project endpoint. Confirm stage source, deployment and version behavior over SQL."
+    - "no API in spec: no path has the words dbt, project"
+    - "fields from Terraform schema; confirm against API: autoCompile, comment, database, dbtVersion, defaultEnvironment, defaultTarget, defaultWriteback, externalAccessIntegrations, from, name, schema"
+- kind: DcmProject
+  group: dcm.snowflake.hfl.dev
+  version: v1alpha1
+  plural: dcmprojects
+  shape: crud
+  read: {}
+  terraform:
+  - snowflake_dcm_project
+  sample:
+    database: example-database
+    name: example-name
+    schema: example-schema
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no DCM-project endpoint. Confirm the SQL lifecycle and project parameters."
+    - "no API in spec: no path has the words dcm, project"
+    - "fields from Terraform schema; confirm against API: comment, database, logLevel, name, schema"
+- kind: FailoverGroupSecondary
+  group: failover.snowflake.hfl.dev
+  version: v1alpha1
+  plural: failovergroupsecondaries
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/databases/{name}/failover:enable
+  read: {}
+  params:
+  - name: name
+    field: name
+  terraform:
+  - snowflake_failover_group_secondary
+  sample:
+    accounts: []
+    name: example-name
+    primary: example-primary
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no secondary failover group endpoint. Observe the replica through SQL and keep promotion explicit."
+    - "path: the best match /api/v2/databases/{name}/failover:enable lacks the words group, secondary; confirm it is this resource"
+    - "create: no POST on a collection; POST /api/v2/databases/{name}/failover:enable is the item path's own (an action?)"
+    - "read: no GET on /api/v2/databases/{name}/failover:enable"
+    - "update: no PUT or PATCH on /api/v2/databases/{name}/failover:enable: every field would be create-only (confirm, or overrides.updates)"
+    - "delete: no DELETE on the item path /api/v2/databases/{name}/failover:enable (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does)"
+    - "fields from Terraform schema; confirm against API: primary"
+    candidates:
+    - POST /api/v2/databases/{name}/failover:disable
+    - POST /api/v2/databases/{name}/failover:primary
+- kind: JoinPolicy
+  group: join.snowflake.hfl.dev
+  version: v1alpha1
+  plural: joinpolicies
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/network-policies
+  read:
+    method: GET
+    path: /api/v2/network-policies/{name}
+  delete:
+    method: DELETE
+    path: /api/v2/network-policies/{name}
+  params:
+  - name: name
+    field: name
+  terraform:
+  - snowflake_join_policy
+  sample:
+    body: example-body
+    database: example-database
+    name: example-name
+    schema: example-schema
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no join-policy endpoint. Confirm the SQL body and its drift read."
+    - "path: the best match /api/v2/network-policies lacks the words join; confirm it is this resource"
+    - "update: no PUT or PATCH on /api/v2/network-policies/{name}: every field would be create-only (confirm, or overrides.updates)"
+    - "path: /api/v2/network-policies/{name} is NetworkPolicy's already; a second kind there needs overrides.map or creates"
+    - "fields from Terraform schema; confirm against API: body, database, schema"
+    candidates:
+    - GET POST /api/v2/databases/{database}/schemas/{schema}/password-policies
+    - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
+    - GET /api/v2/network-policies/{name}:get-tags
+    - POST /api/v2/network-policies/{name}:set-tags
+- kind: MaintenancePolicy
+  group: maintenance.snowflake.hfl.dev
+  version: v1alpha1
+  plural: maintenancepolicies
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/network-policies
+  read:
+    method: GET
+    path: /api/v2/network-policies/{name}
+  delete:
+    method: DELETE
+    path: /api/v2/network-policies/{name}
+  params:
+  - name: name
+    field: name
+  terraform:
+  - snowflake_maintenance_policy
+  sample:
+    database: example-database
+    name: example-name
+    schedule: example-schedule
+    schema: example-schema
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no maintenance-policy endpoint. Confirm the SQL lifecycle and scheduled settings."
+    - "path: the best match /api/v2/network-policies lacks the words maintenance; confirm it is this resource"
+    - "update: no PUT or PATCH on /api/v2/network-policies/{name}: every field would be create-only (confirm, or overrides.updates)"
+    - "path: /api/v2/network-policies/{name} is NetworkPolicy's already; a second kind there needs overrides.map or creates"
+    - "fields from Terraform schema; confirm against API: database, schedule, schema"
+    candidates:
+    - GET POST /api/v2/databases/{database}/schemas/{schema}/password-policies
+    - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
+    - GET /api/v2/network-policies/{name}:get-tags
+    - POST /api/v2/network-policies/{name}:set-tags
+- kind: NotificationIntegrationInboundMultiQueue
+  group: notification.snowflake.hfl.dev
+  version: v1alpha1
+  plural: notificationintegrationinboundmultiqueues
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/notification-integrations
+  read:
+    method: GET
+    path: /api/v2/notification-integrations/{name}
+  delete:
+    method: DELETE
+    path: /api/v2/notification-integrations/{name}
+  params:
+  - name: name
+    field: name
+  terraform:
+  - snowflake_notification_integration_inbound_multi_queue
+  sample:
+    active: example-active
+    enabled: true
+    name: example-name
+    notification_hook:
+      type: EMAIL
+    queues: []
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no multi-queue hook. Confirm queue state and active-queue updates over SQL."
+    - "path: the best match /api/v2/notification-integrations lacks the words inbound, multi, queue; confirm it is this resource"
+    - "update: no PUT or PATCH on /api/v2/notification-integrations/{name}: every field would be create-only (confirm, or overrides.updates)"
+    - "path: /api/v2/notification-integrations/{name} is NotificationIntegration's already; a second kind there needs overrides.map or creates"
+    - "fields from Terraform schema; confirm against API: active, queues"
+    candidates:
+    - GET /api/v2/notification-integrations/{name}:get-tags
+    - POST /api/v2/notification-integrations/{name}:set-tags
+    - POST /api/v2/notification-integrations/{name}:unset-tags
+    - GET POST /api/v2/api-integrations
+- kind: NotificationIntegrationWebhook
+  group: notification.snowflake.hfl.dev
+  version: v1alpha1
+  plural: notificationintegrationwebhooks
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/notification-integrations
+  read:
+    method: GET
+    path: /api/v2/notification-integrations/{name}
+  delete:
+    method: DELETE
+    path: /api/v2/notification-integrations/{name}
+  params:
+  - name: name
+    field: name
+  terraform:
+  - snowflake_notification_integration_webhook
+  sample:
+    enabled: true
+    name: example-name
+    notification_hook:
+      type: EMAIL
+    webhookUrl: example-webhookUrl
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The destination URL is a sensitive provider field and needs secret input and status redaction before this variant can be offered."
+    - "path: the best match /api/v2/notification-integrations lacks the words webhook; confirm it is this resource"
+    - "update: no PUT or PATCH on /api/v2/notification-integrations/{name}: every field would be create-only (confirm, or overrides.updates)"
+    - "path: /api/v2/notification-integrations/{name} is NotificationIntegration's already; a second kind there needs overrides.map or creates"
+    - "fields from Terraform schema; confirm against API: webhookBodyTemplate, webhookHeaders, webhookSecret, webhookUrl"
+    candidates:
+    - GET /api/v2/notification-integrations/{name}:get-tags
+    - POST /api/v2/notification-integrations/{name}:set-tags
+    - POST /api/v2/notification-integrations/{name}:unset-tags
+    - GET POST /api/v2/api-integrations
+- kind: PrivacyPolicy
+  group: privacy.snowflake.hfl.dev
+  version: v1alpha1
+  plural: privacypolicies
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/network-policies
+  read:
+    method: GET
+    path: /api/v2/network-policies/{name}
+  delete:
+    method: DELETE
+    path: /api/v2/network-policies/{name}
+  params:
+  - name: name
+    field: name
+  terraform:
+  - snowflake_privacy_policy
+  sample:
+    body: example-body
+    database: example-database
+    name: example-name
+    schema: example-schema
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: The pinned REST spec has no privacy-policy endpoint. Confirm the SQL body and its drift read."
+    - "path: the best match /api/v2/network-policies lacks the words privacy; confirm it is this resource"
+    - "update: no PUT or PATCH on /api/v2/network-policies/{name}: every field would be create-only (confirm, or overrides.updates)"
+    - "path: /api/v2/network-policies/{name} is NetworkPolicy's already; a second kind there needs overrides.map or creates"
+    - "fields from Terraform schema; confirm against API: body, database, schema"
+    candidates:
+    - GET POST /api/v2/databases/{database}/schemas/{schema}/password-policies
+    - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
+    - GET /api/v2/network-policies/{name}:get-tags
+    - POST /api/v2/network-policies/{name}:set-tags

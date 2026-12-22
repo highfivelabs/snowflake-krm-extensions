@@ -35,7 +35,7 @@ databases,/api/v2/databases/{name},crud,snowflake_database,,Database
 external-volumes,/api/v2/external-volumes/{name},crud,snowflake_external_volume,,ExternalVolume
 managed-accounts,/api/v2/managed-accounts/{name},crud,snowflake_managed_account,,ManagedAccount
 network-policies,/api/v2/network-policies/{name},crud,snowflake_network_policy,,NetworkPolicy
-notification-integrations,/api/v2/notification-integrations/{name},crud,snowflake_email_notification_integration;snowflake_notification_integration,,NotificationIntegration
+notification-integrations,/api/v2/notification-integrations/{name},crud,snowflake_email_notification_integration;snowflake_notification_integration;snowflake_notification_integration_email;snowflake_notification_integration_inbound_azure_storage_queue;snowflake_notification_integration_inbound_gcp_pubsub;snowflake_notification_integration_outbound_aws_sns;snowflake_notification_integration_outbound_azure_event_grid;snowflake_notification_integration_outbound_gcp_pubsub,,NotificationIntegration
 roles,/api/v2/roles/{name},crud,snowflake_account_role,,AccountRole
 roles,/api/v2/roles/{name}/grants,assoc,snowflake_grant_privileges_to_account_role,,AccountRoleGrant
 users,/api/v2/users/{name},crud,snowflake_legacy_service_user;snowflake_service_user;snowflake_user,,User

@@ -1,0 +1,12 @@
+apiVersion: notification.snowflake.hfl.dev/v1alpha1
+kind: NotificationIntegration
+metadata:
+  name: email-alerts
+spec:
+  name: EMAIL_ALERTS
+  enabled: false
+  notification_hook:
+    type: EMAIL
+    allowed_recipients: [alerts@example.invalid]
+    default_recipients: [alerts@example.invalid]
+    default_subject: Pipeline alerts

@@ -6,10 +6,10 @@ plus configuration exposed directly by Snowflake's REST API. Snowflake
 publishes no Kubernetes operator for account objects such as databases,
 warehouses, roles and grants.
 
-By the numbers: `snowflakedb/snowflake` is the #42 Terraform provider by downloads
-(88,504,671); version 2.23.0 has 154 resources. Operators
-cover 0. This repository adds **112 kinds** covering **153 Terraform types**
-and three more kinds for resources found in Snowflake's OpenAPI spec.
+The coverage inventory tracks 172 resource types from
+`snowflakedb/snowflake` 2.25.0. This repository adds **112 kinds** covering
+**159 Terraform types** and three more kinds from Snowflake's OpenAPI spec.
+The [coverage priority](docs/coverage/priority.csv) lists the next gaps.
 
 **Limits.** Roles, accounts and managed (reader) accounts are read by listing (the REST API has no get-one for them) and grants are links: an AccountRoleGrant is applied with POST /roles/{name}/grants and removed with grants:revoke. Snowflake uppercases unquoted names, so case alone is not drift. Deleting an `Account` object drops the account with a 90-day grace period (`gracePeriodInDays=90`, the longest the API allows), in which an ORGADMIN can still restore it (`UNDROP ACCOUNT`). What the REST API has no resource for, 71 kinds manage with SQL instead (see "SQL kinds" below).
 
@@ -136,7 +136,7 @@ and pass `--groups` to the manager.
 | `network.snowflake.hfl.dev/v1alpha1` `NetworkPolicyAttachment` | `snowflake_network_policy_attachment` | sql (set) | `SQL: ALTER USER SET` |
 | `network.snowflake.hfl.dev/v1alpha1` `NetworkRule` | `snowflake_network_rule` | crud | `GET /api/v2/databases/{database}/schemas/{schema}/network-rules/{name}` |
 | `notebook.snowflake.hfl.dev/v1alpha1` `Notebook` | `snowflake_notebook` | crud | `GET /api/v2/databases/{database}/schemas/{schema}/notebooks/{name}` |
-| `notification.snowflake.hfl.dev/v1alpha1` `NotificationIntegration` | `snowflake_email_notification_integration`, `snowflake_notification_integration` | crud | `GET /api/v2/notification-integrations/{name}` |
+| `notification.snowflake.hfl.dev/v1alpha1` `NotificationIntegration` | `snowflake_notification_integration`, `snowflake_email_notification_integration`, and the [email and queue variants below](#notification-integrations) | crud | `GET /api/v2/notification-integrations/{name}` |
 | `oauth.snowflake.hfl.dev/v1alpha1` `OauthIntegrationForCustomClients` | `snowflake_oauth_integration_for_custom_clients` | sql (object) | `SQL: CREATE SECURITY INTEGRATION` |
 | `oauth.snowflake.hfl.dev/v1alpha1` `OauthIntegrationForPartnerApplications` | `snowflake_oauth_integration_for_partner_applications` | sql (object) | `SQL: CREATE SECURITY INTEGRATION` |
 | `object.snowflake.hfl.dev/v1alpha1` `ObjectParameter` | `snowflake_object_parameter` | sql (set) | `SQL: ALTER SET` |
@@ -190,10 +190,31 @@ and pass `--groups` to the manager.
 Some kinds stand in for several Terraform types that Snowflake's REST API
 treats as one object, so a field one variant lacks is still in the CRD:
 `ApiIntegration` (`api_hook.type` AWS, AZURE, GC or GIT), `NotificationIntegration`
-(`notification_hook.type` EMAIL), `Stage` (internal or external by `url`,
+([email and queue variants](#notification-integrations)), `Stage` (internal or external by `url`,
 `storage_integration`, `credentials`, `endpoint`; the REST stage has no
 access-point ARN or private-link setting) and `User` (`type` SERVICE or
 LEGACY_SERVICE).
+
+### Notification integrations
+
+Set `spec.notification_hook.type` and use the matching fields under
+`spec.notification_hook`. Snowflake's pinned REST API exposes create, read
+and delete for these variants. Changes to an existing integration are
+reported as drift. The Terraform Azure inbound resource also has
+`use_privatelink_endpoint`, a setting absent from the REST request.
+
+| Terraform variant (after `snowflake_notification_integration_`) | Hook type | Fields |
+| --- | --- | --- |
+| `email` | `EMAIL` | `allowed_recipients`, `default_recipients`, `default_subject` |
+| `inbound_azure_storage_queue` | `QUEUE_AZURE_EVENT_GRID_INBOUND` | `azure_storage_queue_primary_uri`, `azure_tenant_id` |
+| `inbound_gcp_pubsub` | `QUEUE_GCP_PUBSUB_INBOUND` | `gcp_pubsub_subscription_name` |
+| `outbound_aws_sns` | `QUEUE_AWS_SNS_OUTBOUND` | `aws_sns_topic_arn`, `aws_sns_role_arn` |
+| `outbound_azure_event_grid` | `QUEUE_AZURE_EVENT_GRID_OUTBOUND` | `azure_event_grid_topic_endpoint`, `azure_tenant_id` |
+| `outbound_gcp_pubsub` | `QUEUE_GCP_PUBSUB_OUTBOUND` | `gcp_pubsub_topic_name` |
+
+The new hook fields are validated against the CRD and exercised against the
+fake API. The earlier live result for this kind used an email hook with no
+recipient configuration.
 
 ### Kinds from OpenAPI
 
@@ -384,11 +405,23 @@ as SQL (Terraform passes them as written too); `MaterializedView`,
 ### Terraform resources not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-1 of the 154 Terraform gap types have no kind: 1 is not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+13 of the 172 Terraform gap types have no kind: 12 are drafts (generated, never reconciled; each open item in `zz_generated.report.md`), and 1 is not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
+| `snowflake_aggregation_policy` | draft `AggregationPolicy` | The pinned REST spec has no aggregation-policy endpoint. Confirm the SQL body and its drift read. |
+| `snowflake_backup_set` | draft `BackupSet` | The pinned REST spec has no backup-set endpoint. Confirm SQL lifecycle and retention behavior. |
+| `snowflake_data_movement_policy` | draft `DataMovementPolicy` | The pinned REST spec has no data-movement-policy endpoint. Confirm SQL lifecycle and rule references. |
+| `snowflake_data_movement_rule` | draft `DataMovementRule` | The pinned REST spec has no data-movement-rule endpoint. Confirm SQL argument types and observed state. |
+| `snowflake_dbt_project` | draft `DbtProject` | The pinned REST spec has no dbt-project endpoint. Confirm stage source, deployment and version behavior over SQL. |
+| `snowflake_dcm_project` | draft `DcmProject` | The pinned REST spec has no DCM-project endpoint. Confirm the SQL lifecycle and project parameters. |
 | `snowflake_execute` | not built | Runs the `execute`, `revert` and `query` statements its configuration holds, as written. A kind for it would let anyone allowed to create the kind run any SQL with the role the manager connects as; no template can check SQL that is free text. Not built: the owner's call whether to offer it at all (for example only behind a manager flag that is off by default). |
+| `snowflake_failover_group_secondary` | draft `FailoverGroupSecondary` | The pinned REST spec has no secondary failover group endpoint. Observe the replica through SQL and keep promotion explicit. |
+| `snowflake_join_policy` | draft `JoinPolicy` | The pinned REST spec has no join-policy endpoint. Confirm the SQL body and its drift read. |
+| `snowflake_maintenance_policy` | draft `MaintenancePolicy` | The pinned REST spec has no maintenance-policy endpoint. Confirm the SQL lifecycle and scheduled settings. |
+| `snowflake_notification_integration_inbound_multi_queue` | draft `NotificationIntegrationInboundMultiQueue` | The pinned REST spec has no multi-queue hook. Confirm queue state and active-queue updates over SQL. |
+| `snowflake_notification_integration_webhook` | draft `NotificationIntegrationWebhook` | The destination URL is a sensitive provider field and needs secret input and status redaction before this variant can be offered. |
+| `snowflake_privacy_policy` | draft `PrivacyPolicy` | The pinned REST spec has no privacy-policy endpoint. Confirm the SQL body and its drift read. |
 <!-- END generated: not covered -->
 
 ## For agents (MCP)
