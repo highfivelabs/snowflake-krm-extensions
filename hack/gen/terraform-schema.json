@@ -1,69 +1,6 @@
 {
  "provider": "snowflakedb/snowflake",
  "resources": {
-  "snowflake_aggregation_policy": {
-   "attributes": {
-    "body": {
-     "required": true,
-     "type": "string"
-    },
-    "comment": {
-     "optional": true,
-     "type": "string"
-    },
-    "database": {
-     "required": true,
-     "type": "string"
-    },
-    "describe_output": {
-     "computed": true
-    },
-    "fully_qualified_name": {
-     "computed": true
-    },
-    "id": {
-     "computed": true,
-     "optional": true,
-     "type": "string"
-    },
-    "name": {
-     "required": true,
-     "type": "string"
-    },
-    "schema": {
-     "required": true,
-     "type": "string"
-    },
-    "show_output": {
-     "computed": true
-    }
-   },
-   "block_types": {
-    "timeouts": {
-     "block": {
-      "attributes": {
-       "create": {
-        "optional": true,
-        "type": "string"
-       },
-       "delete": {
-        "optional": true,
-        "type": "string"
-       },
-       "read": {
-        "optional": true,
-        "type": "string"
-       },
-       "update": {
-        "optional": true,
-        "type": "string"
-       }
-      }
-     },
-     "nesting_mode": "single"
-    }
-   }
-  },
   "snowflake_backup_set": {
    "attributes": {
     "backup_policy": {
@@ -568,69 +505,6 @@
     }
    }
   },
-  "snowflake_join_policy": {
-   "attributes": {
-    "body": {
-     "required": true,
-     "type": "string"
-    },
-    "comment": {
-     "optional": true,
-     "type": "string"
-    },
-    "database": {
-     "required": true,
-     "type": "string"
-    },
-    "describe_output": {
-     "computed": true
-    },
-    "fully_qualified_name": {
-     "computed": true
-    },
-    "id": {
-     "computed": true,
-     "optional": true,
-     "type": "string"
-    },
-    "name": {
-     "required": true,
-     "type": "string"
-    },
-    "schema": {
-     "required": true,
-     "type": "string"
-    },
-    "show_output": {
-     "computed": true
-    }
-   },
-   "block_types": {
-    "timeouts": {
-     "block": {
-      "attributes": {
-       "create": {
-        "optional": true,
-        "type": "string"
-       },
-       "delete": {
-        "optional": true,
-        "type": "string"
-       },
-       "read": {
-        "optional": true,
-        "type": "string"
-       },
-       "update": {
-        "optional": true,
-        "type": "string"
-       }
-      }
-     },
-     "nesting_mode": "single"
-    }
-   }
-  },
   "snowflake_maintenance_policy": {
    "attributes": {
     "comment": {
@@ -778,69 +652,6 @@
       }
      },
      "nesting_mode": "set"
-    }
-   }
-  },
-  "snowflake_privacy_policy": {
-   "attributes": {
-    "body": {
-     "required": true,
-     "type": "string"
-    },
-    "comment": {
-     "optional": true,
-     "type": "string"
-    },
-    "database": {
-     "required": true,
-     "type": "string"
-    },
-    "describe_output": {
-     "computed": true
-    },
-    "fully_qualified_name": {
-     "computed": true
-    },
-    "id": {
-     "computed": true,
-     "optional": true,
-     "type": "string"
-    },
-    "name": {
-     "required": true,
-     "type": "string"
-    },
-    "schema": {
-     "required": true,
-     "type": "string"
-    },
-    "show_output": {
-     "computed": true
-    }
-   },
-   "block_types": {
-    "timeouts": {
-     "block": {
-      "attributes": {
-       "create": {
-        "optional": true,
-        "type": "string"
-       },
-       "delete": {
-        "optional": true,
-        "type": "string"
-       },
-       "read": {
-        "optional": true,
-        "type": "string"
-       },
-       "update": {
-        "optional": true,
-        "type": "string"
-       }
-      }
-     },
-     "nesting_mode": "single"
     }
    }
   }
