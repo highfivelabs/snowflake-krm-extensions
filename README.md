@@ -1,16 +1,19 @@
 # snowflake-krm-extensions
 
 Kubernetes kinds for the Snowflake configuration that Terraform's
-`snowflakedb/snowflake` provider manages and Snowflake's operators do not. Snowflake publishes no Kubernetes operator for account objects (databases, warehouses, roles, grants).
+`snowflakedb/snowflake` provider manages and Snowflake's operators do not,
+plus configuration exposed directly by Snowflake's REST API. Snowflake
+publishes no Kubernetes operator for account objects such as databases,
+warehouses, roles and grants.
 
 By the numbers: `snowflakedb/snowflake` is the #42 Terraform provider by downloads
 (88,504,671); version 2.23.0 has 154 resources. Operators
-cover 0. This repository adds **112 kinds** standing in for
-**153 more**. Each gap kind is listed below with its Terraform equivalent.
+cover 0. This repository adds **112 kinds** covering **153 Terraform types**
+and three more kinds for resources found in Snowflake's OpenAPI spec.
 
 **Limits.** Roles, accounts and managed (reader) accounts are read by listing (the REST API has no get-one for them) and grants are links: an AccountRoleGrant is applied with POST /roles/{name}/grants and removed with grants:revoke. Snowflake uppercases unquoted names, so case alone is not drift. Deleting an `Account` object drops the account with a 90-day grace period (`gracePeriodInDays=90`, the longest the API allows), in which an ORGADMIN can still restore it (`UNDROP ACCOUNT`). What the REST API has no resource for, 71 kinds manage with SQL instead (see "SQL kinds" below).
 
-**Kinds Snowflake cannot update.** 26 kinds have no update in the REST API (no `ALTER`). By default a changed spec is reported, not applied: the object goes `Ready=False` (`SyncFailed`, "cannot be updated in place") and nothing is sent until the spec matches again or you delete and recreate the object. Twelve kinds that hold definitions, not data, may opt in, per object, to applying a change with `CREATE OR REPLACE` (the create call again with `createMode=orReplace`):
+**Kinds Snowflake cannot update.** 28 kinds have no update in the REST API (no `ALTER`). By default a changed spec is reported, not applied: the object goes `Ready=False` (`SyncFailed`, "cannot be updated in place") and nothing is sent until the spec matches again or you delete and recreate the object. Twelve kinds that hold definitions, not data, may opt in, per object, to applying a change with `CREATE OR REPLACE` (the create call again with `createMode=orReplace`):
 
 ```yaml
 spec:
@@ -19,16 +22,15 @@ spec:
 
 | May opt in | Never (holds data) | Report drift only (state or identity) |
 | --- | --- | --- |
-| `Alert`, `CodeBundle`, `Function`, `NetworkPolicy`, `NetworkRule`, `Notebook`, `PasswordPolicy`, `Pipe`, `Procedure`, `Stream`, `Streamlit`, `View` | `Table`, `DynamicTable`, `IcebergTable`, `Stage`, `ExternalVolume`, `Account`, `ManagedAccount` | `AccountRole`, `DatabaseRole`, `Secret`, `Sequence`, `CatalogIntegration`, `NotificationIntegration`, `ImageRepository`, `CortexSearchService` |
+| `Alert`, `CodeBundle`, `Function`, `NetworkPolicy`, `NetworkRule`, `Notebook`, `PasswordPolicy`, `Pipe`, `Procedure`, `Stream`, `Streamlit`, `View` | `Table`, `DynamicTable`, `EventTable`, `IcebergTable`, `Stage`, `ExternalVolume`, `Account`, `ManagedAccount` | `AccountRole`, `DatabaseRole`, `Secret`, `Sequence`, `CatalogIntegration`, `NotificationIntegration`, `ImageRepository`, `CortexSearchService`, `ServiceFunction` |
 
 The last column stays report-only because replacing would drop the role's grants, the secret's value, the sequence's position, the integration's trust or external IDs, the repository's images, or the search service's index (SFREPL-1, builder, 2026-11-15).
 
 The allowlist is `replaceOnChange` in `hack/gen/vendor.yaml`; only those kinds' CRDs have the field, so the API server does not accept it on any other kind, and the controller refuses it too. `Task` is stateless as well but is updated in place, so it needs no opt-in. Replacing is not free: a replaced object loses what Snowflake keeps on it. A stream starts again from the current table version (its offset is lost), an alert is created suspended again, a pipe loses its load history (files it loaded in the last 14 days can be loaded again), and grants on the object are dropped unless they are re-applied (an `AccountRoleGrant` or `DatabaseRoleGrant` object is, on its next resync). A change to the name, or to a function's or procedure's name or arguments, is never applied by replacing, since that would make a second object and leave the first: delete and recreate the object for that. The first create never replaces, so an existing object of the same name is not overwritten.
 
-**Readiness: proven against a fake Snowflake API only.** Every kind passes
-create, update, drift repair and delete against a fake built from the same
-descriptors (`TestEveryKindOnFake`). None has run against the real API yet;
-treat each as untested there until it has.
+**Readiness.** Every kind is exercised against a fake API built from the
+descriptors (`TestEveryKindOnFake`). See `zz_generated.report.md` for the
+kinds whose lifecycle also passed against the real Snowflake API.
 
 ## How it works
 
@@ -36,7 +38,8 @@ The kinds are generated, not hand-written. `hack/gen/vendor.yaml` pins
 Snowflake's OpenAPI spec; [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
 generator finds every resource the API exposes in a create/read/update/delete
 shape, keeps those that stand in for a Terraform resource in the gap list
-(`hack/gen/terraform-gaps.json`), and writes:
+(`hack/gen/terraform-gaps.json`) and the explicit `overrides.apiOnly` paths
+in `hack/gen/vendor.yaml`, and writes:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
@@ -191,6 +194,14 @@ treats as one object, so a field one variant lacks is still in the CRD:
 `storage_integration`, `credentials`, `endpoint`; the REST stage has no
 access-point ARN or private-link setting) and `User` (`type` SERVICE or
 LEGACY_SERVICE).
+
+### Kinds from OpenAPI
+
+| Kind | Lifecycle |
+| --- | --- |
+| `artifact.snowflake.hfl.dev/v1alpha1` `ArtifactRepository` | Creates, reads, updates and deletes a Python package repository. Set `type: PIP` and the name of its `api_integration`. |
+| `event.snowflake.hfl.dev/v1alpha1` `EventTable` | Creates, reads and deletes a telemetry table. Spec changes are reported as drift because the pinned REST spec has no update endpoint. |
+| `service.snowflake.hfl.dev/v1alpha1` `ServiceFunction` | Creates, reads and deletes a function backed by a Snowpark Container Services endpoint. The controller uses the function name and argument types for reads and deletes. |
 
 ### SQL kinds
 

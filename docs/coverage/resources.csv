@@ -7,12 +7,12 @@ databases,/api/v2/databases/{database}/database-roles/{name},crud,snowflake_data
 databases,/api/v2/databases/{database}/database-roles/{name}/grants,assoc,snowflake_grant_database_role;snowflake_grant_privileges_to_database_role,,DatabaseRoleGrant
 databases,/api/v2/databases/{database}/schemas/{name},crud,snowflake_schema,,Schema
 databases,/api/v2/databases/{database}/schemas/{schema}/alerts/{name},crud,snowflake_alert,,Alert
-databases,/api/v2/databases/{database}/schemas/{schema}/artifact-repositories/{name},crud,,,
+databases,/api/v2/databases/{database}/schemas/{schema}/artifact-repositories/{name},crud,,,ArtifactRepository
 databases,/api/v2/databases/{database}/schemas/{schema}/code-bundles/{name},crud,snowflake_code_bundle,,CodeBundle
 databases,/api/v2/databases/{database}/schemas/{schema}/cortex-search-services/{name},crud,snowflake_cortex_search_service,,CortexSearchService
 databases,/api/v2/databases/{database}/schemas/{schema}/dynamic-tables/{name},crud,snowflake_dynamic_table,,DynamicTable
-databases,/api/v2/databases/{database}/schemas/{schema}/event-tables/{name},crud,,,
-databases,/api/v2/databases/{database}/schemas/{schema}/functions/{nameWithArgs},crud,,,
+databases,/api/v2/databases/{database}/schemas/{schema}/event-tables/{name},crud,,,EventTable
+databases,/api/v2/databases/{database}/schemas/{schema}/functions/{nameWithArgs},crud,,,ServiceFunction
 databases,/api/v2/databases/{database}/schemas/{schema}/iceberg-tables/{name},crud,snowflake_iceberg_table,,IcebergTable
 databases,/api/v2/databases/{database}/schemas/{schema}/image-repositories/{name},crud,snowflake_image_repository,,ImageRepository
 databases,/api/v2/databases/{database}/schemas/{schema}/network-rules/{name},crud,snowflake_network_rule,,NetworkRule

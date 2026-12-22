@@ -23,6 +23,11 @@ caseInsensitive:
 - warehouse
 - query_warehouse
 overrides:
+  # These configuration resources have no corresponding Terraform type.
+  apiOnly:
+    /api/v2/databases/{database}/schemas/{schema}/artifact-repositories/{name}: ArtifactRepository
+    /api/v2/databases/{database}/schemas/{schema}/event-tables/{name}: EventTable
+    /api/v2/databases/{database}/schemas/{schema}/functions/{nameWithArgs}: ServiceFunction
   # Terraform's snowflake_function_* are user-defined functions; /functions is the
   # service-function API (Snowpark Container Services), not theirs (HFL-620).
   map:
@@ -99,6 +104,7 @@ overrides:
   # A function or procedure is named by its signature, NAME(TYPE, ...); the
   # create answers only a status message (HFL-620).
   idFrom:
+    /api/v2/databases/{database}/schemas/{schema}/functions/{nameWithArgs}: "{name}({arguments[].datatype})"
     /api/v2/databases/{database}/schemas/{schema}/user-defined-functions/{nameWithArgs}: "{name}({arguments[].datatype})"
     /api/v2/databases/{database}/schemas/{schema}/procedures/{nameWithArgs}: "{name}({arguments[].datatype})"
   # A view's query reads back as its whole CREATE VIEW statement (HFL-620).
