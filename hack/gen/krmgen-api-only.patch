@@ -1,0 +1,44 @@
+--- krmgen.py
++++ krmgen.py
+@@ -1269,0 +1270,8 @@
++    api_only = ov.get("apiOnly") or {}
++    excluded_paths = set(ov.get("excludePaths") or ())
++    for path, kind in api_only.items():
++        candidates = [r for r in found if r["item"] == path]
++        if (len(candidates) != 1 or candidates[0]["tf"] or path in excluded_paths
++                or not re.fullmatch(r"[A-Z][A-Za-z0-9]*", kind)):
++            sys.exit(f"overrides.apiOnly: {path}: expected one included API resource without a Terraform match and a kind name")
++        res.append(candidates[0])
+@@ -1365 +1373 @@
+-    for r in sorted(res, key=lambda r: r["tf"][0]):
++    for r in sorted(res, key=lambda r: r["tf"][0] if r["tf"] else r["item"]):
+@@ -1367,4 +1375,7 @@
+-        tf0 = max(r["tf"], key=lambda g: (len(toks(g)), -len(g)))
+-        words = tf0[len(prefix) + 1:].split("_")
+-        kind = camel(words)
+-        named = ((cfg.get("overrides") or {}).get("kindNames") or {}).get(r["item"]) if not (r.get("adopt") or r.get("element")) else None
++        if r["tf"]:
++            tf0 = max(r["tf"], key=lambda g: (len(toks(g)), -len(g)))
++            words = tf0[len(prefix) + 1:].split("_")
++            kind = camel(words)
++            named = (ov.get("kindNames") or {}).get(r["item"]) if not (r.get("adopt") or r.get("element")) else None
++        else:
++            named = api_only[r["item"]]
+@@ -1378,0 +1390,2 @@
++            if r["item"] in api_only or used[key] in api_only:
++                sys.exit(f"overrides.apiOnly: {r['item']}: kind {kind} in {group} is another's")
+@@ -1382 +1395 @@
+-        used[key] = True
++        used[key] = r["item"]
+@@ -2992,0 +3006 @@
++    tf_description = f" Terraform equivalent: {tfs}." if tfs else ""
+@@ -3005 +3019 @@
+-                                   "description": f"{kind}: {desc['shape']} resource at {item}. Terraform equivalent: {tfs}. Fields keep the API's own names.",
++                                   "description": f"{kind}: {desc['shape']} resource at {item}.{tf_description} Fields keep the API's own names.",
+@@ -3151,0 +3166,3 @@
++    scope = (f"standing in for Terraform resources {cfg['title']}'s own operators lack or managing resources from its OpenAPI."
++             if any(not k["terraform"] for k in kinds)
++             else f"each standing in for Terraform resources {cfg['title']}'s own operators lack.")
+@@ -3153 +3170 @@
+-             f"{len(kinds)} kinds, each standing in for Terraform resources {cfg['title']}'s own operators lack. "
++             f"{len(kinds)} kinds, {scope} "

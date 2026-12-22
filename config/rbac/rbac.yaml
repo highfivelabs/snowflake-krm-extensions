@@ -176,6 +176,33 @@ rules:
   - warehouses/finalizers
   verbs:
   - update
+- apiGroups: [artifact.snowflake.hfl.dev]
+  resources: [artifactrepositories]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [artifact.snowflake.hfl.dev]
+  resources: [artifactrepositories/status]
+  verbs: [get, update, patch]
+- apiGroups: [artifact.snowflake.hfl.dev]
+  resources: [artifactrepositories/finalizers]
+  verbs: [update]
+- apiGroups: [event.snowflake.hfl.dev]
+  resources: [eventtables]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [event.snowflake.hfl.dev]
+  resources: [eventtables/status]
+  verbs: [get, update, patch]
+- apiGroups: [event.snowflake.hfl.dev]
+  resources: [eventtables/finalizers]
+  verbs: [update]
+- apiGroups: [service.snowflake.hfl.dev]
+  resources: [servicefunctions]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [service.snowflake.hfl.dev]
+  resources: [servicefunctions/status]
+  verbs: [get, update, patch]
+- apiGroups: [service.snowflake.hfl.dev]
+  resources: [servicefunctions/finalizers]
+  verbs: [update]
 - apiGroups:
   - core.snowflake.hfl.dev
   resources:

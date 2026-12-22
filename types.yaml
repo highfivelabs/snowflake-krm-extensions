@@ -5,6 +5,135 @@ connection:
   version: v1alpha1
   kind: Connection
 kinds:
+- kind: ArtifactRepository
+  group: artifact.snowflake.hfl.dev
+  version: v1alpha1
+  plural: artifactrepositories
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/databases/{database}/schemas/{schema}/artifact-repositories
+  read:
+    method: GET
+    path: /api/v2/databases/{database}/schemas/{schema}/artifact-repositories/{name}
+  update:
+    method: PUT
+    path: /api/v2/databases/{database}/schemas/{schema}/artifact-repositories/{name}
+  delete:
+    method: DELETE
+    path: /api/v2/databases/{database}/schemas/{schema}/artifact-repositories/{name}
+  caseInsensitive: &id001
+  - name
+  - warehouse
+  - query_warehouse
+  params:
+  - name: database
+    field: database
+  - name: schema
+    field: schema
+  id:
+    param: name
+    from: name
+  terraform: []
+  sample:
+    database: example-database
+    schema: example-schema
+    name: example-name
+    type: PIP
+    api_integration: example-api-integration
+  serverFields:
+    created_on: '2000-01-01T00:00:00Z'
+    database_name: example-database-name
+    owner: example-owner
+    owner_role_type: example-owner-role-type
+    schema_name: example-schema-name
+  readiness: fake
+- kind: EventTable
+  group: event.snowflake.hfl.dev
+  version: v1alpha1
+  plural: eventtables
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/databases/{database}/schemas/{schema}/event-tables
+  read:
+    method: GET
+    path: /api/v2/databases/{database}/schemas/{schema}/event-tables/{name}
+  delete:
+    method: DELETE
+    path: /api/v2/databases/{database}/schemas/{schema}/event-tables/{name}
+  caseInsensitive: *id001
+  params:
+  - name: database
+    field: database
+  - name: schema
+    field: schema
+  id:
+    param: name
+    from: name
+  terraform: []
+  sample:
+    database: example-database
+    schema: example-schema
+    name: example-name
+  serverFields:
+    automatic_clustering: true
+    bytes: 1
+    columns: []
+    created_on: '2000-01-01T00:00:00Z'
+    database_name: example-database-name
+    owner: example-owner
+    owner_role_type: example-owner-role-type
+    rows: 1
+    schema_name: example-schema-name
+    search_optimization: true
+    search_optimization_bytes: 1
+    search_optimization_progress: 1
+  readiness: fake
+- kind: ServiceFunction
+  group: service.snowflake.hfl.dev
+  version: v1alpha1
+  plural: servicefunctions
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/databases/{database}/schemas/{schema}/functions
+  read:
+    method: GET
+    path: /api/v2/databases/{database}/schemas/{schema}/functions/{nameWithArgs}
+  delete:
+    method: DELETE
+    path: /api/v2/databases/{database}/schemas/{schema}/functions/{nameWithArgs}
+  caseInsensitive: *id001
+  params:
+  - name: database
+    field: database
+  - name: schema
+    field: schema
+  id:
+    param: nameWithArgs
+    from: "{name}({arguments[].datatype})"
+  writeOnly:
+  - endpoint
+  - path
+  - service
+  - service_database
+  - service_schema
+  terraform: []
+  sample:
+    database: example-database
+    schema: example-schema
+    arguments: []
+    endpoint: example-endpoint
+    name: example-name
+    path: example-path
+    service: TEST_NAME
+  serverFields:
+    body: example-body
+    created_on: '2000-01-01T00:00:00Z'
+    language: example-language
+    signature: example-signature
+  readiness: fake
 - kind: Account
   group: account.snowflake.hfl.dev
   version: v1alpha1
@@ -129,10 +258,7 @@ kinds:
       createMode: orReplace
     identity:
     - name
-  caseInsensitive: &id001
-  - name
-  - warehouse
-  - query_warehouse
+  caseInsensitive: *id001
   params:
   - name: database
     field: database

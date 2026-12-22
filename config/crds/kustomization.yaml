@@ -17,6 +17,7 @@ resources:
 - api.snowflake.hfl.dev_apiintegrationgitrepositoryoauth2s.yaml
 - api.snowflake.hfl.dev_apiintegrationgitrepositoryprivatelinks.yaml
 - api.snowflake.hfl.dev_apiintegrations.yaml
+- artifact.snowflake.hfl.dev_artifactrepositories.yaml
 - authentication.snowflake.hfl.dev_authenticationpolicies.yaml
 - backup.snowflake.hfl.dev_backuppolicies.yaml
 - catalog.snowflake.hfl.dev_catalogintegrations.yaml
@@ -35,6 +36,7 @@ resources:
 - database.snowflake.hfl.dev_secondarydatabases.yaml
 - database.snowflake.hfl.dev_shareddatabases.yaml
 - dynamic.snowflake.hfl.dev_dynamictables.yaml
+- event.snowflake.hfl.dev_eventtables.yaml
 - external.snowflake.hfl.dev_externalaccessintegrations.yaml
 - external.snowflake.hfl.dev_externalfunctions.yaml
 - external.snowflake.hfl.dev_externaloauthintegrations.yaml
@@ -89,6 +91,7 @@ resources:
 - secret.snowflake.hfl.dev_secrets.yaml
 - semantic.snowflake.hfl.dev_semanticviews.yaml
 - sequence.snowflake.hfl.dev_sequences.yaml
+- service.snowflake.hfl.dev_servicefunctions.yaml
 - service.snowflake.hfl.dev_services.yaml
 - session.snowflake.hfl.dev_sessionpolicies.yaml
 - share.snowflake.hfl.dev_shares.yaml
