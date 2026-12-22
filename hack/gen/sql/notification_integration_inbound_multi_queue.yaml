@@ -1,0 +1,43 @@
+kind: NotificationIntegrationInboundMultiQueue
+terraform: [snowflake_notification_integration_inbound_multi_queue]
+scope: account
+fields:
+  active: {type: string, required: true}
+  enabled: {type: boolean, required: true}
+  comment: {type: string}
+  queues:
+    type: objects
+    required: true
+    item:
+      template: "(NAME = {name} NOTIFICATION_PROVIDER = {notification_provider}[ AWS_SNS_TOPIC_ARN = {aws_sns_topic_arn}][ GCP_PUBSUB_SUBSCRIPTION_NAME = {gcp_pubsub_subscription_name}][ AZURE_STORAGE_QUEUE_PRIMARY_URI = {azure_storage_queue_primary_uri} AZURE_TENANT_ID = {azure_tenant_id}])"
+      fields:
+        name: {type: string, required: true}
+        notification_provider: {type: keyword, required: true, enum: [AWS_SNS, GCP_PUBSUB, AZURE_STORAGE_QUEUE]}
+        aws_sns_topic_arn: {type: string}
+        gcp_pubsub_subscription_name: {type: string}
+        azure_storage_queue_primary_uri: {type: string}
+        azure_tenant_id: {type: string}
+  queue_details: {type: string, output: true}
+create: CREATE NOTIFICATION INTEGRATION {@id} ENABLED = {enabled} TYPE = MULTI_QUEUE DIRECTION = INBOUND QUEUES = ({queues}) ACTIVE = {active}[ COMMENT = {comment}]
+read:
+- statement: DESCRIBE NOTIFICATION INTEGRATION {@id}
+  properties: {name: property, value: property_value, "null": "null"}
+  columns: {active: ACTIVE, queue_details: QUEUES}
+- statement: SHOW NOTIFICATION INTEGRATIONS LIKE {@like}
+  match: {name: "{name}"}
+  columns: {enabled: enabled, comment: comment}
+alter:
+  active: ALTER NOTIFICATION INTEGRATION {@id} SET ACTIVE = {active}
+  enabled: ALTER NOTIFICATION INTEGRATION {@id} SET ACTIVE = {active} ENABLED = {enabled}
+  comment: ALTER NOTIFICATION INTEGRATION {@id} SET ACTIVE = {active} COMMENT = {comment}
+unset:
+  comment: ALTER NOTIFICATION INTEGRATION {@id} SET ACTIVE = {active} COMMENT = ''
+delete: DROP NOTIFICATION INTEGRATION IF EXISTS {@id}
+sample:
+  name: example_multi_queue
+  enabled: false
+  active: primary
+  queues:
+  - {name: primary, notification_provider: GCP_PUBSUB, gcp_pubsub_subscription_name: projects/example-project/subscriptions/inbound-primary}
+  - {name: secondary, notification_provider: GCP_PUBSUB, gcp_pubsub_subscription_name: projects/example-project/subscriptions/inbound-secondary}
+  comment: Ingestion notifications

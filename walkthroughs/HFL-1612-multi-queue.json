@@ -1,0 +1,43 @@
+{
+  "summary": "Add a SQL-backed inbound multi-queue notification integration so Snowpipe users can manage queue definitions and switch their active queue through Kubernetes.",
+  "primer": {
+    "question": "How can an operator switch Snowpipe ingestion to a secondary location without dropping an integration?",
+    "use_cases": [
+      {
+        "name": "Switch active ingestion to the secondary subscription",
+        "teams": ["Data platform"],
+        "resources": ["NotificationIntegrationInboundMultiQueue/ingestion"],
+        "decided": ["Create the queue definitions with the integration. Switch the active queue with an in-place SQL update."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Keep queue definitions create-only",
+      "rationale": "Snowflake allows active queue changes but rejects changes to the queue list. Replacing an integration invalidates dependent pipes.",
+      "example": "The operator sets active to secondary. The manager sends ALTER for the same integration and reads the active queue back.",
+      "eli5": "Choose a different queue from the ones already configured. The integration keeps its name and its pipes.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Active queue field",
+          "code": "spec:\n  active: secondary"
+        }
+      ]
+    },
+    {
+      "title": "Grant Kubernetes reconciliation access for the new kind",
+      "rationale": "The manager needs access to watch the object, publish its status and finish deletion through its finalizer.",
+      "example": "The manager patches readiness after the active queue changes and clears the finalizer after an operator deletes the integration.",
+      "eli5": "The manager can do its usual work for this one new Kubernetes kind."
+    }
+  ],
+  "risks": [
+    "Dropping or disabling an integration affects pipes that depend on it.",
+    "Snowflake and cloud queue permissions use the existing Connection and vendor-side access. The new Kubernetes grant is limited to this kind.",
+    "The integration lifecycle is rehearsed against the fake API. The real path requires configured Snowpipe queues."
+  ],
+  "questions": []
+}

@@ -203,6 +203,15 @@ rules:
 - apiGroups: [service.snowflake.hfl.dev]
   resources: [servicefunctions/finalizers]
   verbs: [update]
+- apiGroups: [notification.snowflake.hfl.dev]
+  resources: [notificationintegrationinboundmultiqueues]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [notification.snowflake.hfl.dev]
+  resources: [notificationintegrationinboundmultiqueues/status]
+  verbs: [get, update, patch]
+- apiGroups: [notification.snowflake.hfl.dev]
+  resources: [notificationintegrationinboundmultiqueues/finalizers]
+  verbs: [update]
 - apiGroups:
   - core.snowflake.hfl.dev
   resources:

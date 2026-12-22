@@ -12,6 +12,5 @@ resources:
 - failover.snowflake.hfl.dev_failovergroupsecondaries.yaml
 - join.snowflake.hfl.dev_joinpolicies.yaml
 - maintenance.snowflake.hfl.dev_maintenancepolicies.yaml
-- notification.snowflake.hfl.dev_notificationintegrationinboundmultiqueues.yaml
 - notification.snowflake.hfl.dev_notificationintegrationwebhooks.yaml
 - privacy.snowflake.hfl.dev_privacypolicies.yaml
