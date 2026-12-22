@@ -4,7 +4,7 @@ kind: CustomResourceDefinition
 metadata:
   name: notificationintegrations.notification.snowflake.hfl.dev
   annotations:
-    hfl.dev/terraform: snowflake_email_notification_integration, snowflake_notification_integration
+    hfl.dev/terraform: snowflake_email_notification_integration, snowflake_notification_integration, snowflake_notification_integration_email, snowflake_notification_integration_inbound_azure_storage_queue, snowflake_notification_integration_inbound_gcp_pubsub, snowflake_notification_integration_outbound_aws_sns, snowflake_notification_integration_outbound_azure_event_grid, snowflake_notification_integration_outbound_gcp_pubsub
     hfl.dev/api-path: /api/v2/notification-integrations/{name}
     hfl.dev/readiness: live
 spec:
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "NotificationIntegration: crud resource at /api/v2/notification-integrations/{name}. Terraform equivalent: snowflake_email_notification_integration, snowflake_notification_integration. Fields keep the API's own names."
+        description: "NotificationIntegration: crud resource at /api/v2/notification-integrations/{name}. Terraform equivalent: snowflake_email_notification_integration, snowflake_notification_integration, snowflake_notification_integration_email, snowflake_notification_integration_inbound_azure_storage_queue, snowflake_notification_integration_inbound_gcp_pubsub, snowflake_notification_integration_outbound_aws_sns, snowflake_notification_integration_outbound_azure_event_grid, snowflake_notification_integration_outbound_gcp_pubsub. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -71,6 +71,30 @@ spec:
                     - QUEUE_GCP_PUBSUB_OUTBOUND
                     - QUEUE_AZURE_EVENT_GRID_INBOUND
                     - QUEUE_GCP_PUBSUB_INBOUND
+                  allowed_recipients:
+                    type: array
+                    items:
+                      type: string
+                  default_recipients:
+                    type: array
+                    items:
+                      type: string
+                  default_subject:
+                    type: string
+                  aws_sns_topic_arn:
+                    type: string
+                  aws_sns_role_arn:
+                    type: string
+                  azure_event_grid_topic_endpoint:
+                    type: string
+                  azure_tenant_id:
+                    type: string
+                  gcp_pubsub_topic_name:
+                    type: string
+                  azure_storage_queue_primary_uri:
+                    type: string
+                  gcp_pubsub_subscription_name:
+                    type: string
                 required:
                 - type
               connectionRef:

@@ -1,0 +1,10 @@
+apiVersion: notification.snowflake.hfl.dev/v1alpha1
+kind: NotificationIntegration
+metadata:
+  name: task-alerts
+spec:
+  name: TASK_ALERTS
+  enabled: false
+  notification_hook:
+    type: QUEUE_GCP_PUBSUB_OUTBOUND
+    gcp_pubsub_topic_name: projects/example-project/topics/task-alerts

@@ -1,0 +1,13 @@
+resource,tier,category,rationale,source
+snowflake_notification_integration_inbound_multi_queue,1,notifications,Multi-cloud queues are used for automated ingestion.,https://docs.snowflake.com/en/sql-reference/sql/create-notification-integration-multi-queue
+snowflake_notification_integration_webhook,1,notifications,Webhook destinations are used for application and task notifications.,https://docs.snowflake.com/en/user-guide/notifications/about-notifications
+snowflake_aggregation_policy,2,governance,Controls aggregation of sensitive data in shared tables and views.,https://docs.snowflake.com/en/user-guide/aggregation-policies
+snowflake_join_policy,2,governance,Controls which joins are allowed on protected datasets.,https://docs.snowflake.com/en/sql-reference/sql/create-join-policy
+snowflake_privacy_policy,2,governance,Supports differential privacy for queries on shared data.,https://docs.snowflake.com/en/sql-reference/sql/create-privacy-policy
+snowflake_failover_group_secondary,2,continuity,Replicates account objects for recovery in another account.,https://docs.snowflake.com/en/sql-reference/sql/create-failover-group
+snowflake_backup_set,2,continuity,Groups backups for recovery and retention.,https://docs.snowflake.com/en/sql-reference/sql/create-backup-set
+snowflake_data_movement_policy,3,data-movement,Defines policy for automated data movement.,provider 2.25.0 resource schema
+snowflake_data_movement_rule,3,data-movement,Defines a rule referenced by a data movement policy.,provider 2.25.0 resource schema
+snowflake_maintenance_policy,3,maintenance,Manages scheduled maintenance settings.,provider 2.25.0 resource schema
+snowflake_dbt_project,3,projects,Manages a dbt project inside Snowflake.,provider 2.25.0 resource schema
+snowflake_dcm_project,3,projects,Manages a declarative project inside Snowflake.,provider 2.25.0 resource schema

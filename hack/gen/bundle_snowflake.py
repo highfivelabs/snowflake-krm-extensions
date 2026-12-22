@@ -53,5 +53,16 @@ for field in ("created_on", "signature", "language", "body"):
 # types explicitly so a server default cannot change the identity template.
 schemas["function.FunctionArgument"]["required"] = ["name", "datatype"]
 
+# The notification hook lists its variants in a discriminator without a
+# union. Expose the email and queue fields through the shared hook. The
+# webhook URL can carry a credential and needs separate handling.
+notification_prefix = "notification-integration."
+hook = schemas[notification_prefix + "NotificationHook"]
+hook["oneOf"] = [
+    {"$ref": "#/components/schemas/" + notification_prefix + variant}
+    for kind, variant in hook["discriminator"]["mapping"].items()
+    if kind != "WEBHOOK"
+]
+
 json.dump(bundle, open(out, "w"), default=str)
 print(len(bundle["paths"]), "paths")

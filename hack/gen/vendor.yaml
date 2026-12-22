@@ -68,6 +68,12 @@ overrides:
     snowflake_api_integration_google_cloud_api_gateway: /api/v2/api-integrations/{name}
     snowflake_api_integration_git_repository_token: /api/v2/api-integrations/{name}
     snowflake_email_notification_integration: /api/v2/notification-integrations/{name}
+    snowflake_notification_integration_email: /api/v2/notification-integrations/{name}
+    snowflake_notification_integration_inbound_azure_storage_queue: /api/v2/notification-integrations/{name}
+    snowflake_notification_integration_inbound_gcp_pubsub: /api/v2/notification-integrations/{name}
+    snowflake_notification_integration_outbound_aws_sns: /api/v2/notification-integrations/{name}
+    snowflake_notification_integration_outbound_azure_event_grid: /api/v2/notification-integrations/{name}
+    snowflake_notification_integration_outbound_gcp_pubsub: /api/v2/notification-integrations/{name}
     snowflake_stage: /api/v2/databases/{database}/schemas/{schema}/stages/{name}
     snowflake_stage_internal: /api/v2/databases/{database}/schemas/{schema}/stages/{name}
     snowflake_stage_external_s3: /api/v2/databases/{database}/schemas/{schema}/stages/{name}
@@ -76,6 +82,20 @@ overrides:
     snowflake_stage_external_azure: /api/v2/databases/{database}/schemas/{schema}/stages/{name}
     snowflake_service_user: /api/v2/users/{name}
     snowflake_legacy_service_user: /api/v2/users/{name}
+  # These resources have no verified match in the pinned REST spec.
+  exclude:
+  - snowflake_aggregation_policy
+  - snowflake_backup_set
+  - snowflake_data_movement_policy
+  - snowflake_data_movement_rule
+  - snowflake_dbt_project
+  - snowflake_dcm_project
+  - snowflake_failover_group_secondary
+  - snowflake_join_policy
+  - snowflake_maintenance_policy
+  - snowflake_notification_integration_inbound_multi_queue
+  - snowflake_notification_integration_webhook
+  - snowflake_privacy_policy
   kindNames:
     /api/v2/databases/{database}/schemas/{schema}/secrets/{name}: Secret
     /api/v2/databases/{database}/schemas/{schema}/user-defined-functions/{nameWithArgs}: Function
@@ -187,3 +207,17 @@ hardBlocks:
     the role the manager connects as; no template can check SQL that is free text. Not
     built: the owner's call whether to offer it at all (for example only behind a manager
     flag that is off by default).
+
+draftNotes:
+  snowflake_aggregation_policy: The pinned REST spec has no aggregation-policy endpoint. Confirm the SQL body and its drift read.
+  snowflake_backup_set: The pinned REST spec has no backup-set endpoint. Confirm SQL lifecycle and retention behavior.
+  snowflake_data_movement_policy: The pinned REST spec has no data-movement-policy endpoint. Confirm SQL lifecycle and rule references.
+  snowflake_data_movement_rule: The pinned REST spec has no data-movement-rule endpoint. Confirm SQL argument types and observed state.
+  snowflake_dbt_project: The pinned REST spec has no dbt-project endpoint. Confirm stage source, deployment and version behavior over SQL.
+  snowflake_dcm_project: The pinned REST spec has no DCM-project endpoint. Confirm the SQL lifecycle and project parameters.
+  snowflake_failover_group_secondary: The pinned REST spec has no secondary failover group endpoint. Observe the replica through SQL and keep promotion explicit.
+  snowflake_join_policy: The pinned REST spec has no join-policy endpoint. Confirm the SQL body and its drift read.
+  snowflake_maintenance_policy: The pinned REST spec has no maintenance-policy endpoint. Confirm the SQL lifecycle and scheduled settings.
+  snowflake_notification_integration_inbound_multi_queue: The pinned REST spec has no multi-queue hook. Confirm queue state and active-queue updates over SQL.
+  snowflake_notification_integration_webhook: The destination URL is a sensitive provider field and needs secret input and status redaction before this variant can be offered.
+  snowflake_privacy_policy: The pinned REST spec has no privacy-policy endpoint. Confirm the SQL body and its drift read.
