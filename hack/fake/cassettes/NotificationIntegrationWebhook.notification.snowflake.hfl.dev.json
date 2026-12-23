@@ -11,14 +11,14 @@
       "body": "{\"statement\":\"CREATE NOTIFICATION INTEGRATION \\\"{{NAME_}}\\\" TYPE = WEBHOOK ENABLED = FALSE WEBHOOK_URL = 'https://events.pagerduty.com/v2/enqueue' WEBHOOK_SECRET = \\\"EXAMPLE_DB\\\".\\\"EXAMPLE_SCHEMA\\\".\\\"EXAMPLE_SECRET\\\" WEBHOOK_HEADERS = ('Content-Type' = 'application/json') COMMENT = 'example-comment'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 202,
       "contentType": "application/json",
-      "response": "{\"code\":\"333334\",\"message\":\"Asynchronous execution in progress. Use provided query id to perform query monitoring and management.\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001295\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001295\"}\n"
+      "response": "{\"code\":\"333334\",\"message\":\"Asynchronous execution in progress. Use provided query id to perform query monitoring and management.\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001290\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001290\"}\n"
     },
     {
       "method": "GET",
-      "path": "/api/v2/statements/01c0ffee-0000-4000-8000-000000001295",
+      "path": "/api/v2/statements/01c0ffee-0000-4000-8000-000000001290",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001295\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001295\"}\n"
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001290\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001290\"}\n"
     },
     {
       "method": "POST",
@@ -26,7 +26,7 @@
       "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"example-comment\",\"false\",\"{{NAME_}}\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001296\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001296\"}\n"
+      "response": "{\"code\":\"090001\",\"data\":[[\"example-comment\",\"false\",\"{{NAME_}}\",\"WEBHOOK\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"type\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001291\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001291\"}\n"
     },
     {
       "method": "POST",
@@ -34,7 +34,7 @@
       "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"example-comment\",\"false\",\"{{NAME_}}\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001297\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001297\"}\n"
+      "response": "{\"code\":\"090001\",\"data\":[[\"example-comment\",\"false\",\"{{NAME_}}\",\"WEBHOOK\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"type\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001292\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001292\"}\n"
     },
     {
       "method": "POST",
@@ -42,7 +42,7 @@
       "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"example-comment\",\"false\",\"{{NAME_}}\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001298\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001298\"}\n"
+      "response": "{\"code\":\"090001\",\"data\":[[\"example-comment\",\"false\",\"{{NAME_}}\",\"WEBHOOK\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"type\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001293\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001293\"}\n"
     },
     {
       "method": "POST",
@@ -50,7 +50,7 @@
       "body": "{\"statement\":\"ALTER NOTIFICATION INTEGRATION \\\"{{NAME_}}\\\" SET COMMENT = 'updated webhook'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001299\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001299\"}\n"
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001294\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001294\"}\n"
     },
     {
       "method": "POST",
@@ -58,7 +58,7 @@
       "body": "{\"statement\":\"ALTER NOTIFICATION INTEGRATION \\\"{{NAME_}}\\\" SET WEBHOOK_HEADERS = ('Content-Type' = 'application/json')\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001300\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001300\"}\n"
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001295\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001295\"}\n"
     },
     {
       "method": "POST",
@@ -66,12 +66,52 @@
       "body": "{\"statement\":\"ALTER NOTIFICATION INTEGRATION \\\"{{NAME_}}\\\" SET WEBHOOK_SECRET = \\\"EXAMPLE_DB\\\".\\\"EXAMPLE_SCHEMA\\\".\\\"EXAMPLE_SECRET\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001301\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001301\"}\n"
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001296\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001296\"}\n"
     },
     {
       "method": "POST",
       "path": "/api/v2/statements?nullable=true",
       "body": "{\"statement\":\"ALTER NOTIFICATION INTEGRATION \\\"{{NAME_}}\\\" SET WEBHOOK_URL = 'https://events.pagerduty.com/v2/enqueue'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001297\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001297\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"updated webhook\",\"false\",\"{{NAME_}}\",\"WEBHOOK\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"type\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001298\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001298\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"updated webhook\",\"false\",\"{{NAME_}}\",\"WEBHOOK\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"type\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001299\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001299\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"ALTER NOTIFICATION INTEGRATION \\\"{{NAME_}}\\\" SET COMMENT = 'out-of-band comment'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001300\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001300\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"out-of-band comment\",\"false\",\"{{NAME_}}\",\"WEBHOOK\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"type\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001301\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001301\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"ALTER NOTIFICATION INTEGRATION \\\"{{NAME_}}\\\" SET COMMENT = 'updated webhook'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001302\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001302\"}\n"
@@ -82,7 +122,7 @@
       "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"updated webhook\",\"false\",\"{{NAME_}}\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001303\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001303\"}\n"
+      "response": "{\"code\":\"090001\",\"data\":[[\"updated webhook\",\"false\",\"{{NAME_}}\",\"WEBHOOK\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"type\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001303\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001303\"}\n"
     },
     {
       "method": "POST",
@@ -90,12 +130,12 @@
       "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"updated webhook\",\"false\",\"{{NAME_}}\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001304\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001304\"}\n"
+      "response": "{\"code\":\"090001\",\"data\":[[\"updated webhook\",\"false\",\"{{NAME_}}\",\"WEBHOOK\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"type\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001304\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001304\"}\n"
     },
     {
       "method": "POST",
       "path": "/api/v2/statements?nullable=true",
-      "body": "{\"statement\":\"ALTER NOTIFICATION INTEGRATION \\\"{{NAME_}}\\\" SET COMMENT = 'out-of-band comment'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "body": "{\"statement\":\"DROP NOTIFICATION INTEGRATION IF EXISTS \\\"{{NAME_}}\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001305\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001305\"}\n"
@@ -106,47 +146,7 @@
       "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"out-of-band comment\",\"false\",\"{{NAME_}}\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001306\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001306\"}\n"
-    },
-    {
-      "method": "POST",
-      "path": "/api/v2/statements?nullable=true",
-      "body": "{\"statement\":\"ALTER NOTIFICATION INTEGRATION \\\"{{NAME_}}\\\" SET COMMENT = 'updated webhook'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001307\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001307\"}\n"
-    },
-    {
-      "method": "POST",
-      "path": "/api/v2/statements?nullable=true",
-      "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"updated webhook\",\"false\",\"{{NAME_}}\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001308\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001308\"}\n"
-    },
-    {
-      "method": "POST",
-      "path": "/api/v2/statements?nullable=true",
-      "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"updated webhook\",\"false\",\"{{NAME_}}\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001309\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001309\"}\n"
-    },
-    {
-      "method": "POST",
-      "path": "/api/v2/statements?nullable=true",
-      "body": "{\"statement\":\"DROP NOTIFICATION INTEGRATION IF EXISTS \\\"{{NAME_}}\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001310\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001310\"}\n"
-    },
-    {
-      "method": "POST",
-      "path": "/api/v2/statements?nullable=true",
-      "body": "{\"statement\":\"SHOW NOTIFICATION INTEGRATIONS LIKE '{{NAME_}}'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"code\":\"090001\",\"data\":[],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":0,\"partitionInfo\":[{\"rowCount\":0}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001311\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001311\"}\n"
+      "response": "{\"code\":\"090001\",\"data\":[],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":0,\"partitionInfo\":[{\"rowCount\":0}],\"rowType\":[{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"enabled\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001306\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001306\"}\n"
     }
   ]
 }

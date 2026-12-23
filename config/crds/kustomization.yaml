@@ -49,7 +49,6 @@ resources:
 - external.snowflake.hfl.dev_externaltables.yaml
 - external.snowflake.hfl.dev_externalvolumes.yaml
 - failover.snowflake.hfl.dev_failovergroups.yaml
-- failover.snowflake.hfl.dev_failovergroupsecondaries.yaml
 - file.snowflake.hfl.dev_fileformats.yaml
 - function.snowflake.hfl.dev_functions.yaml
 - git.snowflake.hfl.dev_gitrepositories.yaml

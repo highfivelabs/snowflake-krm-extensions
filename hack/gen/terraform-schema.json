@@ -1,6 +1,58 @@
 {
  "provider": "snowflakedb/snowflake",
- "resources": {},
+ "resources": {
+  "snowflake_failover_group_secondary": {
+   "attributes": {
+    "fully_qualified_name": {
+     "computed": true
+    },
+    "id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "is_primary": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "primary": {
+     "required": true,
+     "type": "string"
+    },
+    "show_output": {
+     "computed": true
+    }
+   },
+   "block_types": {
+    "timeouts": {
+     "block": {
+      "attributes": {
+       "create": {
+        "optional": true,
+        "type": "string"
+       },
+       "delete": {
+        "optional": true,
+        "type": "string"
+       },
+       "read": {
+        "optional": true,
+        "type": "string"
+       },
+       "update": {
+        "optional": true,
+        "type": "string"
+       }
+      }
+     },
+     "nesting_mode": "single"
+    }
+   }
+  }
+ },
  "source": "tofu providers schema -json; facts only",
  "version": "2.25.0"
 }

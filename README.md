@@ -7,12 +7,11 @@ publishes no Kubernetes operator for account objects such as databases,
 warehouses, roles and grants.
 
 The coverage inventory tracks 172 resource types from
-`snowflakedb/snowflake` 2.25.0. This repository adds **127 kinds** covering
-**171 Terraform types** and three more kinds from Snowflake's OpenAPI spec.
-The one type left, `snowflake_execute`, is not built on purpose (see
-"Terraform resources not covered").
+`snowflakedb/snowflake` 2.25.0. This repository adds **126 kinds** covering
+**170 Terraform types** and three more kinds from Snowflake's OpenAPI spec.
+"Terraform resources not covered" says why the last two are missing.
 
-**Limits.** Roles, accounts and managed (reader) accounts are read by listing (the REST API has no get-one for them) and grants are links: an AccountRoleGrant is applied with POST /roles/{name}/grants and removed with grants:revoke. Snowflake uppercases unquoted names, so case alone is not drift. Deleting an `Account` object drops the account with a 90-day grace period (`gracePeriodInDays=90`, the longest the API allows), in which an ORGADMIN can still restore it (`UNDROP ACCOUNT`). What the REST API has no resource for, 85 kinds manage with SQL instead (see "SQL kinds" below).
+**Limits.** Roles, accounts and managed (reader) accounts are read by listing (the REST API has no get-one for them) and grants are links: an AccountRoleGrant is applied with POST /roles/{name}/grants and removed with grants:revoke. Snowflake uppercases unquoted names, so case alone is not drift. Deleting an `Account` object drops the account with a 90-day grace period (`gracePeriodInDays=90`, the longest the API allows), in which an ORGADMIN can still restore it (`UNDROP ACCOUNT`). What the REST API has no resource for, 84 kinds manage with SQL instead (see "SQL kinds" below).
 
 **Kinds Snowflake cannot update.** 28 kinds have no update in the REST API (no `ALTER`). By default a changed spec is reported, not applied: the object goes `Ready=False` (`SyncFailed`, "cannot be updated in place") and nothing is sent until the spec matches again or you delete and recreate the object. Twelve kinds that hold definitions, not data, may opt in, per object, to applying a change with `CREATE OR REPLACE` (the create call again with `createMode=orReplace`):
 
@@ -118,7 +117,6 @@ and pass `--groups` to the manager.
 | `external.snowflake.hfl.dev/v1alpha1` `ExternalOauthIntegration` | `snowflake_external_oauth_integration` | sql (object) | `SQL: CREATE SECURITY INTEGRATION` |
 | `external.snowflake.hfl.dev/v1alpha1` `ExternalTable` | `snowflake_external_table` | sql (object) | `SQL: CREATE EXTERNAL TABLE` |
 | `external.snowflake.hfl.dev/v1alpha1` `ExternalVolume` | `snowflake_external_volume` | crud | `GET /api/v2/external-volumes/{name}` |
-| `failover.snowflake.hfl.dev/v1alpha1` `FailoverGroupSecondary` | `snowflake_failover_group_secondary` | sql (object) | `SQL: CREATE FAILOVER GROUP` |
 | `failover.snowflake.hfl.dev/v1alpha1` `FailoverGroup` | `snowflake_failover_group` | sql (object) | `SQL: CREATE FAILOVER GROUP` |
 | `file.snowflake.hfl.dev/v1alpha1` `FileFormat` | `snowflake_file_format`, `snowflake_file_format_avro`, `snowflake_file_format_csv`, `snowflake_file_format_json`, `snowflake_file_format_orc`, `snowflake_file_format_parquet`, `snowflake_file_format_xml` | sql (object) | `SQL: CREATE FILE FORMAT` |
 | `function.snowflake.hfl.dev/v1alpha1` `Function` | `snowflake_function_java`, `snowflake_function_javascript`, `snowflake_function_python`, `snowflake_function_scala`, `snowflake_function_sql` | crud | `GET /api/v2/databases/{database}/schemas/{schema}/user-defined-functions/{nameWithArgs}` |
@@ -247,7 +245,7 @@ Deletion drops the integration and affects pipes that use it.
 
 ### SQL kinds
 
-85 kinds stand in for Terraform types Snowflake's REST API has no resource
+84 kinds stand in for Terraform types Snowflake's REST API has no resource
 for (or, for a few, has one only on another call than its kind's). Like
 Terraform's provider, they use SQL: each statement goes to the SQL API
 (`POST /api/v2/statements`, the same host, token and token type as the REST
@@ -433,11 +431,8 @@ These SQL kinds ran on the fake only, never against a Snowflake account:
 
 - `BackupSet` backs up one table, dynamic table, schema or database, which
   cannot be changed. Applying a backup policy with a retention lock cannot be
-  undone, here or by Snowflake.
-- `FailoverGroupSecondary` does not promote its replica. If you promote it by
-  hand, set `krm.hfl.dev/deletion-policy: abandon` before you delete the
-  object: a delete otherwise runs `DROP FAILOVER GROUP` on that name, primary
-  or not.
+  undone, here or by Snowflake. Removing `backup_policy` from the spec does
+  not detach it: Snowflake has no statement for that.
 - `MaintenancePolicy` and `DcmProject` manage the definition only: attach the
   policy, and deploy the project, separately.
 - `DbtProject`'s `from` is one location string (Terraform splits it into
@@ -455,11 +450,12 @@ These SQL kinds ran on the fake only, never against a Snowflake account:
 ### Terraform resources not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-1 of the 172 Terraform gap types have no kind: 1 is not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+2 of the 172 Terraform gap types have no kind: 1 is a draft (generated, never reconciled; each open item in `zz_generated.report.md`), and 1 is not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
 | `snowflake_execute` | not built | Runs the `execute`, `revert` and `query` statements its configuration holds, as written. A kind for it would let anyone allowed to create the kind run any SQL with the role the manager connects as; no template can check SQL that is free text. Not built: the owner's call whether to offer it at all (for example only behind a manager flag that is off by default). |
+| `snowflake_failover_group_secondary` | draft `FailoverGroupSecondary` | SHOW FAILOVER GROUPS also lists the linked groups of other accounts, so a replica of the same name elsewhere would hide that this account's is gone. Needs a read that tells the connected account's row apart. |
 <!-- END generated: not covered -->
 
 ## For agents (MCP)

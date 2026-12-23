@@ -631,9 +631,6 @@ kinds:
   change: {comment: updated policy}
   drift: out-of-band policy comment
 
-- kind: FailoverGroupSecondary
-  skip: "needs a second account with a primary failover group (Business Critical)"
-
 - kind: BackupSet
   skip: "not run yet: needs a trial of backups and of what a policy leaves behind"
   spec:

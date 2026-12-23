@@ -85,6 +85,7 @@ overrides:
   # These resources have no verified match in the pinned REST spec.
   exclude:
   - snowflake_aggregation_policy
+  - snowflake_failover_group_secondary
   - snowflake_join_policy
   - snowflake_notification_integration_inbound_multi_queue
   - snowflake_privacy_policy
@@ -199,13 +200,14 @@ hardBlocks:
     the role the manager connects as; no template can check SQL that is free text. Not
     built: the owner's call whether to offer it at all (for example only behind a manager
     flag that is off by default).
+draftNotes:
+  snowflake_failover_group_secondary: SHOW FAILOVER GROUPS also lists the linked groups of other accounts, so a replica of the same name elsewhere would hide that this account's is gone. Needs a read that tells the connected account's row apart.
+
 # What a user needs to know and a schema cannot say, in our own words.
 describe:
   BackupSet:
     spec.for_table: The table to back up. Set exactly one of for_table, for_dynamic_table, for_schema and for_database; none can be changed later.
-    spec.backup_policy: The backup policy. One with a retention lock cannot be taken off or replaced once applied, and the set cannot be dropped until its backups expire.
-  FailoverGroupSecondary:
-    spec.primary: The primary group, ORG.ACCOUNT.GROUP. The replica is never promoted here. If you promote it by hand, set the annotation krm.hfl.dev/deletion-policy=abandon before deleting this object, or the delete drops the group.
+    spec.backup_policy: The backup policy. Removing this field does not detach it, as Snowflake has no statement for that; name another policy or drop the set. One with a retention lock cannot be replaced either, and the set cannot be dropped until its backups expire.
   DbtProject:
     spec.from: Where the files are, as one string (@db.schema.stage/path, or a snow:// location). Deployed again whenever the spec changes, any field of it; new files at the same location alone are not noticed.
   DataMovementRule:

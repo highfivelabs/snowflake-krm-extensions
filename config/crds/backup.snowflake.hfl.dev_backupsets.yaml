@@ -50,7 +50,7 @@ spec:
             properties:
               backup_policy:
                 type: string
-                description: The backup policy. One with a retention lock cannot be taken off or replaced once applied, and the set cannot be dropped until its backups expire.
+                description: The backup policy. Removing this field does not detach it, as Snowflake has no statement for that; name another policy or drop the set. One with a retention lock cannot be replaced either, and the set cannot be dropped until its backups expire.
               comment:
                 type: string
               database:

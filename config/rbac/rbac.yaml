@@ -334,17 +334,14 @@ rules:
 - apiGroups: [failover.snowflake.hfl.dev]
   resources:
   - failovergroups
-  - failovergroupsecondaries
   verbs: [get, list, watch, update, patch]
 - apiGroups: [failover.snowflake.hfl.dev]
   resources:
   - failovergroups/status
-  - failovergroupsecondaries/status
   verbs: [get, update, patch]
 - apiGroups: [failover.snowflake.hfl.dev]
   resources:
   - failovergroups/finalizers
-  - failovergroupsecondaries/finalizers
   verbs: [update]
 - apiGroups: [file.snowflake.hfl.dev]
   resources:

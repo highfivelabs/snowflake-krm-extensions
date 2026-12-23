@@ -4946,37 +4946,6 @@ kinds:
       allowed_databases: ALTER FAILOVER GROUP {@id} REMOVE {allowed_databases} FROM ALLOWED_DATABASES
       allowed_shares: ALTER FAILOVER GROUP {@id} REMOVE {allowed_shares} FROM ALLOWED_SHARES
       allowed_accounts: ALTER FAILOVER GROUP {@id} REMOVE {allowed_accounts} FROM ALLOWED_ACCOUNTS
-- kind: FailoverGroupSecondary
-  group: failover.snowflake.hfl.dev
-  version: v1alpha1
-  plural: failovergroupsecondaries
-  shape: sql
-  read:
-    method: POST
-    path: /api/v2/statements
-  writeOnly:
-  - primary
-  terraform:
-  - snowflake_failover_group_secondary
-  sample:
-    name: example_failover_group
-    primary: example_org.example_account.example_failover_group
-  readiness: fake
-  sql:
-    mode: object
-    id: *id002
-    fields:
-      name:
-        type: identifier
-      primary:
-        type: name
-    create: CREATE FAILOVER GROUP {@id} AS REPLICA OF {primary}
-    delete: DROP FAILOVER GROUP IF EXISTS {@id}
-    read:
-    - statement: SHOW FAILOVER GROUPS
-      match:
-        name: "{name}"
-        is_primary: "false"
 - kind: FileFormat
   group: file.snowflake.hfl.dev
   version: v1alpha1
@@ -6355,6 +6324,7 @@ kinds:
     - statement: SHOW NOTIFICATION INTEGRATIONS LIKE {@like}
       match:
         name: "{name}"
+        type: WEBHOOK
       columns:
         enabled: enabled
         comment: comment
@@ -8895,3 +8865,34 @@ kinds:
       tables: ALTER WAREHOUSE {@id} ADD TABLES ({tables})
     remove:
       tables: ALTER WAREHOUSE {@id} DROP TABLES ({tables})
+- kind: FailoverGroupSecondary
+  group: failover.snowflake.hfl.dev
+  version: v1alpha1
+  plural: failovergroupsecondaries
+  shape: crud
+  create:
+    method: POST
+    path: /api/v2/databases/{name}/failover:enable
+  read: {}
+  params:
+  - name: name
+    field: name
+  terraform:
+  - snowflake_failover_group_secondary
+  sample:
+    accounts: []
+    name: example-name
+    primary: example-primary
+  readiness: draft
+  draft:
+    open:
+    - "known blocker: SHOW FAILOVER GROUPS also lists the linked groups of other accounts, so a replica of the same name elsewhere would hide that this account's is gone. Needs a read that tells the connected account's row apart."
+    - "path: the best match /api/v2/databases/{name}/failover:enable lacks the words group, secondary; confirm it is this resource"
+    - "create: no POST on a collection; POST /api/v2/databases/{name}/failover:enable is the item path's own (an action?)"
+    - "read: no GET on /api/v2/databases/{name}/failover:enable"
+    - "update: no PUT or PATCH on /api/v2/databases/{name}/failover:enable: every field would be create-only (confirm, or overrides.updates)"
+    - "delete: no DELETE on the item path /api/v2/databases/{name}/failover:enable (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does)"
+    - "fields from Terraform schema; confirm against API: primary"
+    candidates:
+    - POST /api/v2/databases/{name}/failover:disable
+    - POST /api/v2/databases/{name}/failover:primary

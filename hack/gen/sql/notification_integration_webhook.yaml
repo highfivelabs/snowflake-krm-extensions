@@ -17,7 +17,7 @@ fields:
 create: CREATE NOTIFICATION INTEGRATION {@id} TYPE = WEBHOOK ENABLED = {enabled} WEBHOOK_URL = {webhook_url}[ WEBHOOK_SECRET = {webhook_secret}][ WEBHOOK_BODY_TEMPLATE = {webhook_body_template}][ WEBHOOK_HEADERS = ({webhook_headers})][ COMMENT = {comment}]
 read:
 - statement: SHOW NOTIFICATION INTEGRATIONS LIKE {@like}
-  match: {name: "{name}"}
+  match: {name: "{name}", type: WEBHOOK}
   columns: {enabled: enabled, comment: comment}
 alter:
   enabled: ALTER NOTIFICATION INTEGRATION {@id} SET ENABLED = {enabled}
