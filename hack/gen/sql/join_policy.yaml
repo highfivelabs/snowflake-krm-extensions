@@ -1,0 +1,25 @@
+kind: JoinPolicy
+terraform: [snowflake_join_policy]
+scope: schema
+fields:
+  body: {type: expression, required: true}
+  comment: {type: string}
+create: CREATE JOIN POLICY {@id} AS () RETURNS JOIN_CONSTRAINT -> {body}[ COMMENT = {comment}]
+read:
+- statement: SHOW JOIN POLICIES LIKE {@like} IN SCHEMA {@parent}
+  match: {name: "{name}", database_name: "{database}", schema_name: "{schema}"}
+  columns: {comment: comment}
+- statement: DESCRIBE JOIN POLICY {@id}
+  columns: {body: body}
+alter:
+  body: ALTER JOIN POLICY {@id} SET BODY -> {body}
+  comment: ALTER JOIN POLICY {@id} SET COMMENT = {comment}
+unset:
+  comment: ALTER JOIN POLICY {@id} UNSET COMMENT
+delete: DROP JOIN POLICY IF EXISTS {@id}
+sample:
+  database: example_db
+  schema: example_schema
+  name: example_join_policy
+  body: "JOIN_CONSTRAINT(JOIN_REQUIRED => TRUE)"
+  comment: example-comment

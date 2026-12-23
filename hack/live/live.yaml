@@ -603,3 +603,30 @@ kinds:
     name: "{{name_}}"
   change: {active: secondary}
   drift: primary
+
+- kind: AggregationPolicy
+  skip: "requires Snowflake Enterprise Edition and live validation of the policy lifecycle"
+  spec:
+    database: "{{run_}}"
+    schema: PUBLIC
+    name: "{{name_}}"
+  change: {comment: updated policy}
+  drift: out-of-band policy comment
+
+- kind: JoinPolicy
+  skip: "requires Snowflake Enterprise Edition and live validation of the policy lifecycle"
+  spec:
+    database: "{{run_}}"
+    schema: PUBLIC
+    name: "{{name_}}"
+  change: {comment: updated policy}
+  drift: out-of-band policy comment
+
+- kind: PrivacyPolicy
+  skip: "requires Snowflake Enterprise Edition and live validation of the policy lifecycle"
+  spec:
+    database: "{{run_}}"
+    schema: PUBLIC
+    name: "{{name_}}"
+  change: {comment: updated policy}
+  drift: out-of-band policy comment

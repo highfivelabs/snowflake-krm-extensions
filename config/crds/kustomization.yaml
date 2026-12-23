@@ -9,6 +9,7 @@ resources:
 - account.snowflake.hfl.dev_accountroles.yaml
 - account.snowflake.hfl.dev_accounts.yaml
 - account.snowflake.hfl.dev_accountsessionpolicyattachments.yaml
+- aggregation.snowflake.hfl.dev_aggregationpolicies.yaml
 - alert.snowflake.hfl.dev_alerts.yaml
 - api.snowflake.hfl.dev_apiauthenticationintegrations.yaml
 - api.snowflake.hfl.dev_apiintegrationexternalmcpdynamicclients.yaml
@@ -58,6 +59,7 @@ resources:
 - image.snowflake.hfl.dev_imagerepositories.yaml
 - intelligence.snowflake.hfl.dev_intelligencecortexagentattachments.yaml
 - job.snowflake.hfl.dev_jobservices.yaml
+- join.snowflake.hfl.dev_joinpolicies.yaml
 - listing.snowflake.hfl.dev_listings.yaml
 - managed.snowflake.hfl.dev_managedaccounts.yaml
 - masking.snowflake.hfl.dev_maskingpolicies.yaml
@@ -80,6 +82,7 @@ resources:
 - pipe.snowflake.hfl.dev_pipes.yaml
 - postgres.snowflake.hfl.dev_postgresinstances.yaml
 - postgres.snowflake.hfl.dev_postgresmirrors.yaml
+- privacy.snowflake.hfl.dev_privacypolicies.yaml
 - procedure.snowflake.hfl.dev_procedures.yaml
 - projection.snowflake.hfl.dev_projectionpolicies.yaml
 - replication.snowflake.hfl.dev_replicationgroups.yaml
