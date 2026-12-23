@@ -61,7 +61,6 @@ spec:
                     type: string
                     enum:
                     - EMAIL
-                    - WEBHOOK
                     - QUEUE_AWS_SNS_OUTBOUND
                     - QUEUE_AZURE_EVENT_GRID_OUTBOUND
                     - QUEUE_GCP_PUBSUB_OUTBOUND

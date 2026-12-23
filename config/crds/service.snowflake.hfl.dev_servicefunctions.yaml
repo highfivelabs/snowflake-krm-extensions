@@ -77,10 +77,10 @@ spec:
                       type: string
                     datatype:
                       type: string
-                      default: TEXT
                     value:
                       x-kubernetes-preserve-unknown-fields: true
                   required:
+                  - datatype
                   - name
               returns:
                 type: string
