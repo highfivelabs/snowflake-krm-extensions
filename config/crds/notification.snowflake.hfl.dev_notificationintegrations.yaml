@@ -49,19 +49,15 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the notification.
                 type: string
               enabled:
-                description: Whether the notification integration is enabled.
                 type: boolean
               comment:
-                description: Comment for the notification integration.
                 type: string
               notification_hook:
                 type: object
                 properties:
                   type:
-                    description: Type of NotificationHook, can be QUEUE, EMAIL or WEBHOOK
                     type: string
                     enum:
                     - EMAIL

@@ -55,20 +55,15 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/code-bundles/{name}.
               name:
-                description: Name of the code bundle.
                 type: string
               from_location:
-                description: Stage location to copy the code bundle files from. This must be a Snowflake stage location.
                 type: string
               comment:
-                description: User comment associated with the code bundle.
                 type: string
               default_version_details:
-                description: The version details of a code bundle (a file-based entity).
                 type: object
                 properties: {}
               last_version_details:
-                description: The version details of a code bundle (a file-based entity).
                 type: object
                 properties: {}
               connectionRef:
