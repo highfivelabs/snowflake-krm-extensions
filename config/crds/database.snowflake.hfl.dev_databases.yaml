@@ -49,89 +49,65 @@ spec:
             type: object
             properties:
               name:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               kind:
-                description: Database type, permanent (default) or transient.
                 type: string
                 enum:
                 - PERMANENT
                 - TRANSIENT
               comment:
-                description: Optional comment in which to store information related to the database.
                 type: string
               data_retention_time_in_days:
-                description: Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database.
                 type: integer
               default_ddl_collation:
-                description: Default collation specification for all schemas and tables added to the database. You an override the default at the schema and individual table levels.
                 type: string
               log_level:
-                description: Severity level of messages that should be ingested and made available in the active event table. Currently, Snowflake supports only `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, `FATAL` and `OFF`.
                 type: string
               max_data_extension_time_in_days:
-                description: Maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale.
                 type: integer
               suspend_task_after_num_failures:
-                description: Maximum number of consecutive failed task runs before the current task is suspended automatically.
                 type: integer
               trace_level:
-                description: How trace events are ingested into the event table. Currently, Snowflake supports only `ALWAYS`, `ON_EVENT`, and `OFF`.
                 type: string
               user_task_managed_initial_warehouse_size:
-                description: Size of the compute resources to provision for the first run of the serverless task, before a task history is available for Snowflake to determine an ideal size.
                 type: string
               user_task_timeout_ms:
-                description: Time limit, in milliseconds, for a single run of the task before it times out.
                 type: integer
               serverless_task_min_statement_size:
-                description: Specifies the minimum allowed warehouse size for the serverless task. Minimum XSMALL, Maximum XXLARGE.
                 type: string
               serverless_task_max_statement_size:
-                description: Specifies the maximum allowed warehouse size for the serverless task. Minimum XSMALL, Maximum XXLARGE.
                 type: string
               external_volume:
-                description: Default external volume for Iceberg tables in this database.
                 nullable: true
                 type: string
               catalog:
-                description: Default catalog integration for Iceberg tables in this database.
                 nullable: true
                 type: string
               iceberg_version_default:
-                description: Default Apache Iceberg specification version (2 or 3).
                 nullable: true
                 type: integer
               iceberg_merge_on_read_behavior:
-                description: Row-level update strategy for Iceberg tables (auto, enabled, disabled).
                 nullable: true
                 type: string
               storage_serialization_policy:
-                description: Storage serialization policy for Iceberg tables (COMPATIBLE or OPTIMIZED).
                 nullable: true
                 type: string
               catalog_sync:
-                description: Catalog integration to sync Snowflake-managed Iceberg tables with.
                 nullable: true
                 type: string
               enable_data_compaction:
-                description: Whether automatic data compaction is enabled for Iceberg tables.
                 nullable: true
                 type: boolean
               replace_invalid_characters:
-                description: Whether to replace invalid UTF-8 characters with the replacement character.
                 nullable: true
                 type: boolean
               catalog_sync_namespace_mode:
-                description: Namespace mode used when syncing this database to an external catalog (nest or flatten).
                 nullable: true
                 type: string
               catalog_sync_namespace_flatten_delimiter:
-                description: Delimiter used to flatten namespaces when catalog_sync_namespace_mode is flatten.
                 nullable: true
                 type: string
               object_visibility:
-                description: Object visibility configuration for this database, as set via OBJECT_VISIBILITY (e.g. privileged_visibility, organization_targets, set_domain).
                 nullable: true
                 type: object
                 x-kubernetes-preserve-unknown-fields: true

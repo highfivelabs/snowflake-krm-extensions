@@ -49,13 +49,11 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the API integration.
                 type: string
               api_hook:
                 type: object
                 properties:
                   type:
-                    description: Type of ApiHook, can be AWS, AZURE, GC or GIT.
                     type: string
                     enum:
                     - AWS
@@ -65,21 +63,17 @@ spec:
                 required:
                 - type
               api_allowed_prefixes:
-                description: A comma-separated list of endpoints and resources that Snowflake can access.
                 type: array
                 items:
                   type: string
               api_blocked_prefixes:
-                description: A comma-separated list of endpoints and resources that are not allowed to be called from Snowflake.
                 nullable: true
                 type: array
                 items:
                   type: string
               enabled:
-                description: Whether the API integration is enabled.
                 type: boolean
               comment:
-                description: Comment for the API integration.
                 nullable: true
                 type: string
               connectionRef:

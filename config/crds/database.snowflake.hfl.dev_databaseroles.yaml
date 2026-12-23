@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {database} in /api/v2/databases/{database}/database-roles/{name}.
               name:
-                description: Name of the database role
                 type: string
               comment:
-                description: User comment associated to an object in the dictionary
                 type: string
               connectionRef:
                 type: object

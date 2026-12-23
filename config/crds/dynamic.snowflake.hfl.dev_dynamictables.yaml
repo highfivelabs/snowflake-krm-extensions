@@ -55,10 +55,8 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/dynamic-tables/{name}.
               name:
-                description: Specifies the name for the dynamic table, must be unique for the schema in which the dynamic table is created
                 type: string
               kind:
-                description: Specifies the dynamic table type, permanent (default) or transient.
                 type: string
                 enum:
                 - PERMANENT
@@ -66,29 +64,22 @@ spec:
               columns:
                 type: array
                 items:
-                  description: A column in the dynamic table
                   type: object
                   properties:
                     name:
-                      description: Column name
                       type: string
                     datatype:
-                      description: The data type for the column
                       type: string
                     comment:
-                      description: Specifies a comment for the column
                       type: string
                   required:
                   - name
               target_lag:
-                description: Specifies the schedule for periodically refreshing the dynamic table.
                 type: object
                 properties:
                   type:
-                    description: Type of lag, can be either USER_DEFINED or DOWNSTREAM.
                     type: string
               refresh_mode:
-                description: Specifies the refresh type for the dynamic table
                 type: string
                 enum:
                 - AUTO
@@ -97,62 +88,47 @@ spec:
                 - ADAPTIVE
                 - CUSTOM_INCREMENTAL
               initialize:
-                description: Specifies the behavior of the initial refresh of the dynamic table
                 type: string
                 enum:
                 - ON_CREATE
                 - ON_SCHEDULE
               warehouse:
-                description: Specifies the name of the warehouse that provides the compute resources for refreshing the dynamic table
                 type: string
               initialization_warehouse:
-                description: Specifies the warehouse used for the initial (or re-initialization) refresh of the dynamic table. If unset, falls back to the regular warehouse.
                 nullable: true
                 type: string
               cluster_by:
-                description: Specifies one or more columns or column expressions in the dynamic table as the clustering key
                 type: array
                 items:
                   type: string
               query:
-                description: Specifies the query whose results the dynamic table should contain
                 type: string
               frozen_where:
-                description: The predicate of the dynamic table's frozen region — the expression inside the FROZEN WHERE ( ... ) clause (formerly IMMUTABLE WHERE). Rows matching this predicate are frozen and blocked from further changes. Null when the dynamic table has no frozen region.
                 nullable: true
                 type: string
               backfill_from:
-                description: The source table the dynamic table backfills its frozen region from (the BACKFILL FROM <table> clause). Null when the dynamic table has no backfill source.
                 nullable: true
                 type: string
               data_retention_time_in_days:
-                description: Specifies the retention period for the dynamic table so that Time Travel actions (SELECT, CLONE) can be performed on historical data in the dynamic table
                 type: integer
               max_data_extension_time_in_days:
-                description: Specifies the retention period for the dynamic table so that Time Travel actions (SELECT, CLONE) can be performed on historical data in the dynamic table
                 type: integer
               comment:
-                description: Specifies a comment for the dynamic table.
                 type: string
               default_ddl_collation:
-                description: Specifies a default collation specification for the columns in the dynamic table, including columns added in the future.
                 nullable: true
                 type: string
               data_metric_schedule:
-                description: Schedule on which data metric functions associated with an entity run. Polymorphic; the concrete subtype is selected by schedule_type.
                 type: object
                 properties:
                   schedule_type:
-                    description: Discriminator. One of MINUTES, CRON, TRIGGER_ON_CHANGES.
                     type: string
                 required:
                 - schedule_type
               log_level:
-                description: Severity level of messages emitted by the dynamic table that should be ingested and made available in the active event table.
                 nullable: true
                 type: string
               row_timestamp:
-                description: Whether ROW_TIMESTAMP is enabled on this dynamic table.
                 nullable: true
                 type: boolean
               connectionRef:

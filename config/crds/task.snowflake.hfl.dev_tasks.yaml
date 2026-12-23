@@ -55,98 +55,70 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/tasks/{name}.
               name:
-                description: String that specifies the identifier (i.e. name) for the task.
                 type: string
               warehouse:
-                description: Specifies the virtual warehouse that provides compute resources for task runs. Omit this parameter to use serverless compute resources for runs of this task.
                 type: string
               schedule:
-                description: Specifies the schedule for periodically running the task.
                 type: object
                 properties:
                   schedule_type:
-                    description: Type of the schedule, can be either CRON_TYPE or MINUTES_TYPE.
                     type: string
               comment:
-                description: Specifies a comment for the task.
                 type: string
               finalize:
-                description: Specifies the name of the root task that the finalizer task is associated with.
                 type: string
               task_auto_retry_attempts:
-                description: Root task settable only. Specifies the number of automatic task graph retry attempts. Valid range is 0 to 30. When not specified, no retry would happen.
                 type: integer
               config:
-                description: Task Config
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               session_parameters:
-                description: Session Parameters for the task at runtime.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               definition:
-                description: The SQL definition for the task. Any one of single SQL statement, call to stored procedure, or procedural logic using Snowflake scripting.
                 type: string
               predecessors:
-                description: Specifies one or more predecessor tasks for the current task
                 type: array
                 items:
-                  description: The identifier for the task.
                   type: string
               user_task_managed_initial_warehouse_size:
-                description: Specifies the size of the compute resources to provision for the first run of the task. This parameter only applies to serverless tasks.
                 type: string
               target_completion_interval:
-                description: A schedule for executing a task at specified intervals of minutes (with optional sub-minute remainder in seconds).
                 type: object
                 properties:
                   minutes:
-                    description: The number of whole minutes between each task run.
                     type: integer
                   seconds:
-                    description: Additional seconds past `minutes` between each task run. Combined with `minutes`, the total interval is `minutes * 60 + seconds` seconds. When omitted in a request, the server treats the remainder as 0.
                     type: integer
                   schedule_type:
-                    description: Type of the schedule, can be either CRON_TYPE or MINUTES_TYPE.
                     type: string
                 required:
                 - minutes
               serverless_task_min_statement_size:
-                description: Specifies the minimum allowed warehouse size for the serverless task. Minimum XSMALL, Maximum XXLARGE. This parameter only applies to serverless tasks.
                 type: string
               serverless_task_max_statement_size:
-                description: Specifies the maximum allowed warehouse size for the serverless task. Minimum XSMALL, Maximum XXLARGE. This parameter only applies to serverless tasks.
                 type: string
               user_task_timeout_ms:
-                description: Specifies the time limit on a single run of the task before it times out (in milliseconds).
                 type: integer
               suspend_task_after_num_failures:
-                description: Specifies the number of consecutive failed task runs after which the current task is suspended automatically.
                 type: integer
               user_task_minimum_trigger_interval_in_seconds:
-                description: Specifies the minimum number of seconds between triggered runs of this task. Only applies to triggered tasks. Valid range 10 to 604800.
                 type: integer
               condition:
-                description: Specifies a Boolean SQL expression condition; multiple conditions joined with AND/OR are supported
                 type: string
               allow_overlapping_execution:
-                description: Specifies whether to allow multiple instances of the DAG to run concurrently.
                 type: boolean
               error_integration:
-                description: Specifies the name of the notification integration used to communicate with Amazon SNS, MS Azure Event Grid, or Google Pub/Sub.
                 type: string
               success_integration:
-                description: Specifies the name of the notification integration used for success notifications when the task graph completes successfully.
                 type: string
               overlap_policy:
-                description: Specifies the overlap policy for the task graph. Only applicable to root tasks.
                 type: string
                 enum:
                 - NO_OVERLAP
                 - ALLOW_CHILD_OVERLAP
                 - ALLOW_ALL_OVERLAP
               execute_as_user:
-                description: Specifies the name of the user whose privileges are used to run the task.
                 type: string
               connectionRef:
                 type: object
