@@ -55,39 +55,29 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/stages/{name}.
               name:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               kind:
-                description: Specifies whether the stage is permanent or temporary.
                 type: string
                 enum:
                 - PERMANENT
                 - TEMPORARY
               url:
-                description: URL for the external stage; blank for an internal stage.
                 type: string
               endpoint:
-                description: The S3-compatible API endpoint associated with the stage; always NULL for stages that are not S3-compatible.
                 type: string
               storage_integration:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               comment:
-                description: Specifies a comment for the stage.
                 type: string
               credentials:
-                description: Specifies the credentials of the stage.
                 type: object
                 properties:
                   credential_type:
-                    description: Type of the credential, can be either AWS or AZURE.
                     type: string
               encryption:
-                description: Encryption parameters of the stage.
                 type: object
                 properties:
                   type:
-                    description: Specifies the encryption type used.
                     type: string
                     enum:
                     - SNOWFLAKE_FULL
@@ -99,62 +89,44 @@ spec:
                     - AZURE_CSE
                     - NONE
                   master_key:
-                    description: Specifies the client-side master key used to encrypt the files in the bucket. The master key must be a 128-bit or 256-bit key in Base64-encoded form.
                     type: string
                   kms_key_id:
-                    description: Optionally specifies the ID for the KMS-managed key used to encrypt files unloaded into the bucket.
                     type: string
               directory_table:
-                description: Directory table parameters of the stage.
                 type: object
                 properties:
                   enable:
-                    description: Specifies whether to add a directory table to the stage. When the value is TRUE, a directory table is created with the stage.
                     type: boolean
                   refresh_on_create:
-                    description: Specifies whether to automatically refresh the directory table metadata once, immediately after the stage is created.
                     type: boolean
                   auto_refresh:
-                    description: Specifies whether Snowflake should enable triggering automatic refreshes of the directory table metadata when new or updated data files are available in the named external stage specified in the URL value.
                     type: boolean
                   notification_integration:
-                    description: Specifies the name of the notification integration used to automatically refresh the directory table metadata.
                     type: string
                   aws_sns_topic:
-                    description: Specifies the Amazon SNS topic used to automatically refresh the directory table metadata for stages on Amazon S3. Mutually exclusive with notification_integration, which is used for Azure/GCP stages instead.
                     type: string
               file_format:
-                description: Stage file format discriminated by type. type is always required. Use type=FORMAT_REF with format_name for a named file format reference; use type=CSV/JSON/AVRO/ORC/PARQUET/XML for inline format options.
                 nullable: true
                 type: object
                 properties:
                   type:
-                    description: Discriminator field — always required.
                     type: string
               copy_options:
-                description: Copy options controlling how data files are loaded from a stage.
                 type: object
                 properties:
                   on_error:
-                    description: "Action to take when a data loading error occurs. Values: CONTINUE, SKIP_FILE, SKIP_FILE_<num>, SKIP_FILE_<num>%, or ABORT_STATEMENT."
                     type: string
                   size_limit:
-                    description: Maximum size (in bytes) of data loaded for a given COPY statement.
                     type: integer
                   purge:
-                    description: Whether to remove data files from the stage after loading.
                     type: boolean
                   return_failed_only:
-                    description: Whether to return only files that have failed to load in the query result.
                     type: boolean
                   enforce_length:
-                    description: Whether to truncate text strings that exceed the target column length or raise an error. When true (ENFORCE_LENGTH), an error is raised; when false (TRUNCATECOLUMNS overrides).
                     type: boolean
                   truncatecolumns:
-                    description: Whether to truncate text strings that exceed the target column length.
                     type: boolean
                   force:
-                    description: Whether to load all files, regardless of whether they have been loaded before.
                     type: boolean
               connectionRef:
                 type: object

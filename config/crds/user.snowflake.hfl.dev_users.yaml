@@ -49,76 +49,53 @@ spec:
             type: object
             properties:
               name:
-                description: User name
                 type: string
               password:
-                description: Password
                 type: string
               login_name:
-                description: Login name
                 type: string
               display_name:
-                description: Display name
                 type: string
               first_name:
-                description: First name
                 type: string
               middle_name:
-                description: Middle name
                 type: string
               last_name:
-                description: Last name
                 type: string
               email:
-                description: Email address
                 type: string
               must_change_password:
-                description: Does this user need to change their password (e.g., after assigning a temp password)
                 type: boolean
               disabled:
-                description: Has this user been disabled from the system
                 type: boolean
               days_to_expiry:
-                description: How many days until this user expires
                 type: integer
               mins_to_unlock:
-                description: How many minutes until the account is unlocked after multiple failed logins
                 type: integer
               default_warehouse:
-                description: The default warehouse to use when this user starts a session
                 type: string
               default_namespace:
-                description: The default namespace to use when this user starts a session
                 type: string
               default_role:
-                description: The default role to use when this user starts a session
                 type: string
               default_secondary_roles:
-                description: The default secondary roles of this user to use when starting a session. Only valid set values are ALL or NONE. Default is ALL after 2024-07 BCR.
                 type: string
                 enum:
                 - ALL
                 - NONE
               mins_to_bypass_mfa:
-                description: How many minutes until MFA is required again
                 type: integer
               rsa_public_key:
-                description: RSA public key of the user
                 type: string
               rsa_public_key_2:
-                description: Second RSA public key of the user
                 type: string
               comment:
-                description: Comment about the user.
                 type: string
               type:
-                description: Indicates the type of user (PERSON | SERVICE | LEGACY_SERVICE)
                 type: string
               enable_unredacted_query_syntax_error:
-                description: Whether to show unredacted query syntax errors in the query history.
                 type: boolean
               network_policy:
-                description: Specifies an existing network policy is active for the user. Otherwise, use account default.
                 type: string
               connectionRef:
                 type: object

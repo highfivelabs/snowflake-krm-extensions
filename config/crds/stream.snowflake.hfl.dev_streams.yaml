@@ -55,28 +55,22 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/streams/{name}.
               name:
-                description: Name of the stream
                 type: string
               stream_source:
                 type: object
                 properties:
                   src_type:
-                    description: "Type of the source. Possible values include: stream, table, view"
                     type: string
                   name:
-                    description: Name of the source whose changes are tracked by the stream
                     type: string
                   database_name:
-                    description: Database name to which stream source type belongs. If not provided, database  name provided in the path param will be used.
                     type: string
                   schema_name:
-                    description: Schema name to which stream source type belongs. If not provided, schema name provided in the path param will be used.
                     type: string
                 required:
                 - name
                 - src_type
               comment:
-                description: user comment associated to an object in the dictionary
                 type: string
               connectionRef:
                 type: object

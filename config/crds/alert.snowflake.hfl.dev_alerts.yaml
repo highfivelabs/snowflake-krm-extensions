@@ -55,52 +55,39 @@ spec:
                 type: string
                 description: Fills {schema} in /api/v2/databases/{database}/schemas/{schema}/alerts/{name}.
               name:
-                description: Name of the alert
                 type: string
               comment:
-                description: user comment associated to an object in the dictionary
                 type: string
               schedule:
                 type: object
                 properties:
                   schedule_type:
-                    description: Type of the schedule, can be either CRON_TYPE or MINUTES_TYPE
                     type: string
                 required:
                 - schedule_type
               warehouse:
-                description: The warehouse the alert runs in
                 type: string
               config:
-                description: Alert Config
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               condition:
-                description: The SQL statement that must be evaluated to determine whether to trigger the alert
                 type: string
               action:
-                description: The SQL statement to execute when the alert is triggered
                 type: string
               runbook:
-                description: Optional runbook (URL or text) associated with the alert.
                 nullable: true
                 type: string
               suspend_alert_after_num_failures:
-                description: Number of consecutive failures after which the alert is auto-suspended.
                 nullable: true
                 type: integer
               template:
-                description: The template an alert was created from
                 type: object
                 properties:
                   name:
-                    description: Name of the template
                     type: string
                   version:
-                    description: Version of the template
                     type: string
                   category:
-                    description: Category of the template
                     type: string
               connectionRef:
                 type: object

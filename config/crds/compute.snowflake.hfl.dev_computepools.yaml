@@ -49,25 +49,18 @@ spec:
             type: object
             properties:
               name:
-                description: A Snowflake object identifier. If the identifier contains spaces or special characters, the entire string must be enclosed in double quotes. Identifiers enclosed in double quotes are also case-sensitive.
                 type: string
               min_nodes:
-                description: Minimum number of nodes for the compute pool.
                 type: integer
               max_nodes:
-                description: Maximum number of nodes for the compute pool.
                 type: integer
               instance_family:
-                description: Instance family for the compute pool. Use the /api/v2/compute-pools/instance-families endpoint to retrieve available values.
                 type: string
               auto_resume:
-                description: Whether Snowflake automatically resumes the compute pool when any statement that requires the compute pool is submitted.
                 type: boolean
               comment:
-                description: Comment describing the compute pool.
                 type: string
               auto_suspend_secs:
-                description: Number of seconds until the compute pool automatically suspends.
                 type: integer
               connectionRef:
                 type: object
