@@ -2562,6 +2562,67 @@ kinds:
       schedule: ALTER BACKUP POLICY {@id} UNSET SCHEDULE
       expire_after_days: ALTER BACKUP POLICY {@id} UNSET EXPIRE_AFTER_DAYS
       comment: ALTER BACKUP POLICY {@id} UNSET COMMENT
+- kind: BackupSet
+  group: backup.snowflake.hfl.dev
+  version: v1alpha1
+  plural: backupsets
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  writeOnly:
+  - for_database
+  - for_dynamic_table
+  - for_schema
+  - for_table
+  terraform:
+  - snowflake_backup_set
+  sample:
+    database: example_db
+    schema: example_schema
+    name: example_backup_set
+    for_schema: example_db.example_schema
+    backup_policy: example_db.example_schema.example_policy
+    comment: example-comment
+  readiness: fake
+  sql:
+    mode: object
+    id: *id003
+    fields:
+      backup_policy:
+        type: name
+      comment:
+        type: string
+      database:
+        type: identifier
+      for_database:
+        type: identifier
+      for_dynamic_table:
+        type: name
+      for_schema:
+        type: name
+      for_table:
+        type: name
+      name:
+        type: identifier
+      schema:
+        type: identifier
+    create: CREATE BACKUP SET {@id}[ FOR TABLE {for_table}][ FOR DYNAMIC TABLE {for_dynamic_table}][ FOR SCHEMA {for_schema}][ FOR DATABASE {for_database}][ WITH BACKUP POLICY {backup_policy}][ COMMENT = {comment}]
+    delete: DROP BACKUP SET IF EXISTS {@id}
+    read:
+    - statement: SHOW BACKUP SETS LIKE {@like} IN SCHEMA {@parent}
+      match:
+        name: "{name}"
+        database_name: "{database}"
+        schema_name: "{schema}"
+      columns:
+        backup_policy: backup_policy_database_name.backup_policy_schema_name.backup_policy_name
+        comment: comment
+    alter:
+      backup_policy: ALTER BACKUP SET {@id} APPLY BACKUP POLICY {backup_policy} FORCE
+      comment: ALTER BACKUP SET {@id} SET COMMENT = {comment}
+    unset:
+      comment: ALTER BACKUP SET {@id} UNSET COMMENT
 - kind: CortexAgent
   group: cortex.snowflake.hfl.dev
   version: v1alpha1
@@ -4157,6 +4218,259 @@ kinds:
     - password_policy
     - session_policy
     warehouse: warehouse
+- kind: DataMovementPolicy
+  group: data.snowflake.hfl.dev
+  version: v1alpha1
+  plural: datamovementpolicies
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  writeOnly:
+  - alert_rules
+  - enforce_rules
+  terraform:
+  - snowflake_data_movement_policy
+  sample:
+    database: example_db
+    schema: example_schema
+    name: example_policy
+    enforce_rules:
+    - example_db.example_schema.example_rule
+    comment: example-comment
+  readiness: fake
+  sql:
+    mode: object
+    id: *id003
+    fields:
+      alert_rules:
+        type: names
+      comment:
+        type: string
+      database:
+        type: identifier
+      enforce_rules:
+        type: names
+      name:
+        type: identifier
+      schema:
+        type: identifier
+    create: CREATE DATA MOVEMENT POLICY {@id}[ ENFORCE_RULES = ({enforce_rules})][ ALERT_RULES = ({alert_rules})][ COMMENT = {comment}]
+    delete: DROP DATA MOVEMENT POLICY IF EXISTS {@id}
+    read:
+    - statement: SHOW DATA MOVEMENT POLICIES LIKE {@like} IN SCHEMA {@parent}
+      match:
+        name: "{name}"
+        database_name: "{database}"
+        schema_name: "{schema}"
+      columns:
+        comment: comment
+    alter:
+      enforce_rules: ALTER DATA MOVEMENT POLICY {@id} SET ENFORCE_RULES = ({enforce_rules})
+      alert_rules: ALTER DATA MOVEMENT POLICY {@id} SET ALERT_RULES = ({alert_rules})
+      comment: ALTER DATA MOVEMENT POLICY {@id} SET COMMENT = {comment}
+    unset:
+      enforce_rules: ALTER DATA MOVEMENT POLICY {@id} UNSET ENFORCE_RULES
+      alert_rules: ALTER DATA MOVEMENT POLICY {@id} UNSET ALERT_RULES
+      comment: ALTER DATA MOVEMENT POLICY {@id} UNSET COMMENT
+- kind: DataMovementRule
+  group: data.snowflake.hfl.dev
+  version: v1alpha1
+  plural: datamovementrules
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  terraform:
+  - snowflake_data_movement_rule
+  sample:
+    database: example_db
+    schema: example_schema
+    name: example_rule
+    type: COPY_INTO_EXTERNAL_STAGE
+    max_rows: (1000)
+    comment: example-comment
+  readiness: fake
+  sql:
+    mode: object
+    id: *id003
+    fields:
+      comment:
+        type: string
+      database:
+        type: identifier
+      max_rows:
+        type: expression
+      name:
+        type: identifier
+      schema:
+        type: identifier
+      type:
+        type: string
+    create: CREATE DATA MOVEMENT RULE {@id} TYPE = {type} MAX_ROWS AS () RETURNS INTEGER -> {max_rows}[ COMMENT = {comment}]
+    delete: DROP DATA MOVEMENT RULE IF EXISTS {@id}
+    read:
+    - statement: SHOW DATA MOVEMENT RULES LIKE {@like} IN SCHEMA {@parent}
+      match:
+        name: "{name}"
+        database_name: "{database}"
+        schema_name: "{schema}"
+      columns:
+        type: type
+        comment: comment
+    - statement: DESCRIBE DATA MOVEMENT RULE {@id}
+      columns:
+        max_rows: max_rows_body
+    alter:
+      max_rows: ALTER DATA MOVEMENT RULE {@id} SET MAX_ROWS AS () RETURNS INTEGER -> {max_rows}
+      comment: ALTER DATA MOVEMENT RULE {@id} SET COMMENT = {comment}
+    unset:
+      comment: ALTER DATA MOVEMENT RULE {@id} UNSET COMMENT
+- kind: DbtProject
+  group: dbt.snowflake.hfl.dev
+  version: v1alpha1
+  plural: dbtprojects
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  writeOnly:
+  - from
+  terraform:
+  - snowflake_dbt_project
+  sample:
+    database: example_db
+    schema: example_schema
+    name: example_project
+    from: "@example_db.example_schema.example_stage/project"
+    default_target: prod
+    external_access_integrations:
+    - example_integration
+    comment: example-comment
+  readiness: fake
+  sql:
+    mode: object
+    id: *id003
+    fields:
+      auto_compile:
+        type: boolean
+      comment:
+        type: string
+      database:
+        type: identifier
+      dbt_version:
+        type: string
+      default_environment:
+        type: string
+      default_target:
+        type: string
+      default_writeback:
+        type: boolean
+      external_access_integrations:
+        type: identifiers
+      from:
+        type: string
+      name:
+        type: identifier
+      schema:
+        type: identifier
+      source_location:
+        type: string
+        output: true
+    create: CREATE DBT PROJECT {@id} FROM {from}[ DBT_VERSION = {dbt_version}][ DEFAULT_TARGET = {default_target}][ DEFAULT_ENVIRONMENT = {default_environment}][ EXTERNAL_ACCESS_INTEGRATIONS = ({external_access_integrations})][ AUTO_COMPILE = {auto_compile}][ DEFAULT_WRITEBACK = {default_writeback}][ COMMENT = {comment}]
+    delete: DROP DBT PROJECT IF EXISTS {@id}
+    read:
+    - statement: SHOW DBT PROJECTS LIKE {@like} IN SCHEMA {@parent}
+      match:
+        name: "{name}"
+        database_name: "{database}"
+        schema_name: "{schema}"
+      columns:
+        dbt_version: dbt_version
+        default_target: default_target
+        default_environment: default_environment
+        external_access_integrations: external_access_integrations
+        auto_compile: auto_compile
+        default_writeback: default_writeback
+        comment: comment
+        source_location: default_version_source_location_uri
+    alter:
+      from: ALTER DBT PROJECT {@id} DEPLOY FROM {from}
+      dbt_version: ALTER DBT PROJECT {@id} SET DBT_VERSION = {dbt_version}
+      default_target: ALTER DBT PROJECT {@id} SET DEFAULT_TARGET = {default_target}
+      default_environment: ALTER DBT PROJECT {@id} SET DEFAULT_ENVIRONMENT = {default_environment}
+      external_access_integrations: ALTER DBT PROJECT {@id} SET EXTERNAL_ACCESS_INTEGRATIONS = ({external_access_integrations})
+      auto_compile: ALTER DBT PROJECT {@id} SET AUTO_COMPILE = {auto_compile}
+      default_writeback: ALTER DBT PROJECT {@id} SET DEFAULT_WRITEBACK = {default_writeback}
+      comment: ALTER DBT PROJECT {@id} SET COMMENT = {comment}
+    unset:
+      dbt_version: ALTER DBT PROJECT {@id} UNSET DBT_VERSION
+      default_target: ALTER DBT PROJECT {@id} UNSET DEFAULT_TARGET
+      default_environment: ALTER DBT PROJECT {@id} UNSET DEFAULT_ENVIRONMENT
+      external_access_integrations: ALTER DBT PROJECT {@id} UNSET EXTERNAL_ACCESS_INTEGRATIONS
+      auto_compile: ALTER DBT PROJECT {@id} UNSET AUTO_COMPILE
+      default_writeback: ALTER DBT PROJECT {@id} UNSET DEFAULT_WRITEBACK
+      comment: ALTER DBT PROJECT {@id} UNSET COMMENT
+- kind: DcmProject
+  group: dcm.snowflake.hfl.dev
+  version: v1alpha1
+  plural: dcmprojects
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  terraform:
+  - snowflake_dcm_project
+  sample:
+    database: example_db
+    schema: example_schema
+    name: example_project
+    log_level: INFO
+    comment: example-comment
+  readiness: fake
+  sql:
+    mode: object
+    id: *id003
+    fields:
+      comment:
+        type: string
+      database:
+        type: identifier
+      log_level:
+        type: keyword
+        enum:
+        - TRACE
+        - DEBUG
+        - INFO
+        - WARN
+        - ERROR
+        - FATAL
+        - 'OFF'
+      name:
+        type: identifier
+      schema:
+        type: identifier
+    create: CREATE DCM PROJECT {@id}[ LOG_LEVEL = {log_level}][ COMMENT = {comment}]
+    delete: DROP DCM PROJECT IF EXISTS {@id}
+    read:
+    - statement: SHOW DCM PROJECTS LIKE {@like} IN SCHEMA {@parent}
+      match:
+        name: "{name}"
+        database_name: "{database}"
+        schema_name: "{schema}"
+      columns:
+        comment: comment
+    - statement: SHOW PARAMETERS LIKE 'LOG_LEVEL' IN DCM PROJECT {@id}
+      match:
+        key: LOG_LEVEL
+      columns:
+        log_level: value
+    alter:
+      log_level: ALTER DCM PROJECT {@id} SET LOG_LEVEL = {log_level}
+      comment: ALTER DCM PROJECT {@id} SET COMMENT = {comment}
+    unset:
+      log_level: ALTER DCM PROJECT {@id} UNSET LOG_LEVEL
+      comment: ALTER DCM PROJECT {@id} UNSET COMMENT
 - kind: ExternalAccessIntegration
   group: external.snowflake.hfl.dev
   version: v1alpha1
@@ -4632,6 +4946,37 @@ kinds:
       allowed_databases: ALTER FAILOVER GROUP {@id} REMOVE {allowed_databases} FROM ALLOWED_DATABASES
       allowed_shares: ALTER FAILOVER GROUP {@id} REMOVE {allowed_shares} FROM ALLOWED_SHARES
       allowed_accounts: ALTER FAILOVER GROUP {@id} REMOVE {allowed_accounts} FROM ALLOWED_ACCOUNTS
+- kind: FailoverGroupSecondary
+  group: failover.snowflake.hfl.dev
+  version: v1alpha1
+  plural: failovergroupsecondaries
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  writeOnly:
+  - primary
+  terraform:
+  - snowflake_failover_group_secondary
+  sample:
+    name: example_failover_group
+    primary: example_org.example_account.example_failover_group
+  readiness: fake
+  sql:
+    mode: object
+    id: *id002
+    fields:
+      name:
+        type: identifier
+      primary:
+        type: name
+    create: CREATE FAILOVER GROUP {@id} AS REPLICA OF {primary}
+    delete: DROP FAILOVER GROUP IF EXISTS {@id}
+    read:
+    - statement: SHOW FAILOVER GROUPS
+      match:
+        name: "{name}"
+        is_primary: "false"
 - kind: FileFormat
   group: file.snowflake.hfl.dev
   version: v1alpha1
@@ -5625,6 +5970,58 @@ kinds:
       comment: ALTER LISTING {@id} SET COMMENT = {comment}
     unset:
       comment: ALTER LISTING {@id} UNSET COMMENT
+- kind: MaintenancePolicy
+  group: maintenance.snowflake.hfl.dev
+  version: v1alpha1
+  plural: maintenancepolicies
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  terraform:
+  - snowflake_maintenance_policy
+  sample:
+    database: example_db
+    schema: example_schema
+    name: example_policy
+    schedule: USING CRON 0 3 * * SUN America/Chicago
+    comment: example-comment
+  readiness: fake
+  sql:
+    mode: object
+    id: *id003
+    fields:
+      comment:
+        type: string
+      database:
+        type: identifier
+      name:
+        type: identifier
+      schedule:
+        type: string
+      schema:
+        type: identifier
+    create: CREATE MAINTENANCE POLICY {@id} SCHEDULE = {schedule}[ COMMENT = {comment}]
+    delete: DROP MAINTENANCE POLICY IF EXISTS {@id}
+    read:
+    - statement: SHOW MAINTENANCE POLICIES LIKE {@like} IN SCHEMA {@parent}
+      match:
+        name: "{name}"
+        database_name: "{database}"
+        schema_name: "{schema}"
+      columns:
+        comment: comment
+    - statement: DESCRIBE MAINTENANCE POLICY {@id}
+      properties:
+        name: property
+        value: value
+      columns:
+        schedule: schedule
+    alter:
+      schedule: ALTER MAINTENANCE POLICY {@id} SET SCHEDULE = {schedule}
+      comment: ALTER MAINTENANCE POLICY {@id} SET COMMENT = {comment}
+    unset:
+      comment: ALTER MAINTENANCE POLICY {@id} UNSET COMMENT
 - kind: MaskingPolicy
   group: masking.snowflake.hfl.dev
   version: v1alpha1
@@ -5902,6 +6299,77 @@ kinds:
       comment: ALTER NOTIFICATION INTEGRATION {@id} SET ACTIVE = {active} COMMENT = {comment}
     unset:
       comment: ALTER NOTIFICATION INTEGRATION {@id} SET ACTIVE = {active} COMMENT = ''
+- kind: NotificationIntegrationWebhook
+  group: notification.snowflake.hfl.dev
+  version: v1alpha1
+  plural: notificationintegrationwebhooks
+  shape: sql
+  read:
+    method: POST
+    path: /api/v2/statements
+  writeOnly:
+  - webhook_body_template
+  - webhook_headers
+  - webhook_secret
+  - webhook_url
+  terraform:
+  - snowflake_notification_integration_webhook
+  sample:
+    name: example_webhook
+    enabled: true
+    webhook_url: https://hooks.slack.com/services/SNOWFLAKE_WEBHOOK_SECRET
+    webhook_secret: example_db.example_schema.example_secret
+    webhook_headers:
+    - header: Content-Type
+      value: application/json
+    comment: example-comment
+  readiness: fake
+  sql:
+    mode: object
+    id: *id002
+    fields:
+      comment:
+        type: string
+      enabled:
+        type: boolean
+      name:
+        type: identifier
+      webhook_body_template:
+        type: string
+      webhook_headers:
+        type: objects
+        item:
+          template: "{header} = {value}"
+          fields:
+            header:
+              type: string
+            value:
+              type: string
+      webhook_secret:
+        type: name
+      webhook_url:
+        type: string
+    create: CREATE NOTIFICATION INTEGRATION {@id} TYPE = WEBHOOK ENABLED = {enabled} WEBHOOK_URL = {webhook_url}[ WEBHOOK_SECRET = {webhook_secret}][ WEBHOOK_BODY_TEMPLATE = {webhook_body_template}][ WEBHOOK_HEADERS = ({webhook_headers})][ COMMENT = {comment}]
+    delete: DROP NOTIFICATION INTEGRATION IF EXISTS {@id}
+    read:
+    - statement: SHOW NOTIFICATION INTEGRATIONS LIKE {@like}
+      match:
+        name: "{name}"
+      columns:
+        enabled: enabled
+        comment: comment
+    alter:
+      enabled: ALTER NOTIFICATION INTEGRATION {@id} SET ENABLED = {enabled}
+      webhook_url: ALTER NOTIFICATION INTEGRATION {@id} SET WEBHOOK_URL = {webhook_url}
+      webhook_secret: ALTER NOTIFICATION INTEGRATION {@id} SET WEBHOOK_SECRET = {webhook_secret}
+      webhook_body_template: ALTER NOTIFICATION INTEGRATION {@id} SET WEBHOOK_BODY_TEMPLATE = {webhook_body_template}
+      webhook_headers: ALTER NOTIFICATION INTEGRATION {@id} SET WEBHOOK_HEADERS = ({webhook_headers})
+      comment: ALTER NOTIFICATION INTEGRATION {@id} SET COMMENT = {comment}
+    unset:
+      webhook_secret: ALTER NOTIFICATION INTEGRATION {@id} UNSET WEBHOOK_SECRET
+      webhook_body_template: ALTER NOTIFICATION INTEGRATION {@id} UNSET WEBHOOK_BODY_TEMPLATE
+      webhook_headers: ALTER NOTIFICATION INTEGRATION {@id} UNSET WEBHOOK_HEADERS
+      comment: ALTER NOTIFICATION INTEGRATION {@id} UNSET COMMENT
 - kind: OauthIntegrationForCustomClients
   group: oauth.snowflake.hfl.dev
   version: v1alpha1
@@ -8427,253 +8895,3 @@ kinds:
       tables: ALTER WAREHOUSE {@id} ADD TABLES ({tables})
     remove:
       tables: ALTER WAREHOUSE {@id} DROP TABLES ({tables})
-- kind: BackupSet
-  group: backup.snowflake.hfl.dev
-  version: v1alpha1
-  plural: backupsets
-  shape: crud
-  create:
-    method: POST
-    path: /api/v2/roles/{name}:set-tags
-  read: {}
-  params:
-  - name: name
-    field: name
-  terraform:
-  - snowflake_backup_set
-  sample:
-    database: example-database
-    name: example-name
-    schema: example-schema
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no backup-set endpoint. Confirm SQL lifecycle and retention behavior."
-    - "path: the best match /api/v2/roles/{name}:set-tags lacks the words backup; confirm it is this resource"
-    - "create: no POST on a collection; POST /api/v2/roles/{name}:set-tags is the item path's own (an action?)"
-    - "read: no GET on /api/v2/roles/{name}:set-tags"
-    - "update: no PUT or PATCH on /api/v2/roles/{name}:set-tags: every field would be create-only (confirm, or overrides.updates)"
-    - "delete: no DELETE on the item path /api/v2/roles/{name}:set-tags (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does)"
-    - "fields from Terraform schema; confirm against API: backupPolicy, comment, database, forDatabase, forDynamicTable, forSchema, forTable, schema"
-    candidates:
-    - POST /api/v2/users/{name}:set-tags
-    - POST /api/v2/databases/{name}:set-tags
-    - POST /api/v2/warehouses/{name}:set-tags
-    - POST /api/v2/api-integrations/{name}:set-tags
-    - POST /api/v2/compute-pools/{name}:set-tags
-- kind: DataMovementPolicy
-  group: data.snowflake.hfl.dev
-  version: v1alpha1
-  plural: datamovementpolicies
-  shape: crud
-  create:
-    method: POST
-    path: /api/v2/network-policies
-  read:
-    method: GET
-    path: /api/v2/network-policies/{name}
-  delete:
-    method: DELETE
-    path: /api/v2/network-policies/{name}
-  params:
-  - name: name
-    field: name
-  terraform:
-  - snowflake_data_movement_policy
-  sample:
-    database: example-database
-    name: example-name
-    schema: example-schema
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no data-movement-policy endpoint. Confirm SQL lifecycle and rule references."
-    - "path: the best match /api/v2/network-policies lacks the words data, movement; confirm it is this resource"
-    - "update: no PUT or PATCH on /api/v2/network-policies/{name}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /api/v2/network-policies/{name} is NetworkPolicy's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: alertRules, database, enforceRules, schema"
-    candidates:
-    - GET POST /api/v2/databases/{database}/schemas/{schema}/password-policies
-    - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
-    - GET /api/v2/network-policies/{name}:get-tags
-    - POST /api/v2/network-policies/{name}:set-tags
-- kind: DataMovementRule
-  group: data.snowflake.hfl.dev
-  version: v1alpha1
-  plural: datamovementrules
-  shape: crud
-  create:
-    method: POST
-    path: /api/v2/databases/{database}/schemas/{schema}/network-rules
-  read:
-    method: GET
-    path: /api/v2/databases/{database}/schemas/{schema}/network-rules/{name}
-  delete:
-    method: DELETE
-    path: /api/v2/databases/{database}/schemas/{schema}/network-rules/{name}
-  params:
-  - name: database
-    field: database
-  - name: schema
-    field: schema
-  - name: name
-    field: name
-  terraform:
-  - snowflake_data_movement_rule
-  sample:
-    database: example-database
-    maxRows: example-maxRows
-    name: example-name
-    schema: example-schema
-    type: example-type
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no data-movement-rule endpoint. Confirm SQL argument types and observed state."
-    - "path: the best match /api/v2/databases/{database}/schemas/{schema}/network-rules lacks the words data, movement; confirm it is this resource"
-    - "update: no PUT or PATCH on /api/v2/databases/{database}/schemas/{schema}/network-rules/{name}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /api/v2/databases/{database}/schemas/{schema}/network-rules/{name} is NetworkRule's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: maxRows"
-- kind: DbtProject
-  group: dbt.snowflake.hfl.dev
-  version: v1alpha1
-  plural: dbtprojects
-  shape: crud
-  read: {}
-  terraform:
-  - snowflake_dbt_project
-  sample:
-    database: example-database
-    from: []
-    name: example-name
-    schema: example-schema
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no dbt-project endpoint. Confirm stage source, deployment and version behavior over SQL."
-    - "no API in spec: no path has the words dbt, project"
-    - "fields from Terraform schema; confirm against API: autoCompile, comment, database, dbtVersion, defaultEnvironment, defaultTarget, defaultWriteback, externalAccessIntegrations, from, name, schema"
-- kind: DcmProject
-  group: dcm.snowflake.hfl.dev
-  version: v1alpha1
-  plural: dcmprojects
-  shape: crud
-  read: {}
-  terraform:
-  - snowflake_dcm_project
-  sample:
-    database: example-database
-    name: example-name
-    schema: example-schema
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no DCM-project endpoint. Confirm the SQL lifecycle and project parameters."
-    - "no API in spec: no path has the words dcm, project"
-    - "fields from Terraform schema; confirm against API: comment, database, logLevel, name, schema"
-- kind: FailoverGroupSecondary
-  group: failover.snowflake.hfl.dev
-  version: v1alpha1
-  plural: failovergroupsecondaries
-  shape: crud
-  create:
-    method: POST
-    path: /api/v2/databases/{name}/failover:enable
-  read: {}
-  params:
-  - name: name
-    field: name
-  terraform:
-  - snowflake_failover_group_secondary
-  sample:
-    accounts: []
-    name: example-name
-    primary: example-primary
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no secondary failover group endpoint. Observe the replica through SQL and keep promotion explicit."
-    - "path: the best match /api/v2/databases/{name}/failover:enable lacks the words group, secondary; confirm it is this resource"
-    - "create: no POST on a collection; POST /api/v2/databases/{name}/failover:enable is the item path's own (an action?)"
-    - "read: no GET on /api/v2/databases/{name}/failover:enable"
-    - "update: no PUT or PATCH on /api/v2/databases/{name}/failover:enable: every field would be create-only (confirm, or overrides.updates)"
-    - "delete: no DELETE on the item path /api/v2/databases/{name}/failover:enable (overrides.forget if the API cannot delete it, deleteBody or deletes if another call does)"
-    - "fields from Terraform schema; confirm against API: primary"
-    candidates:
-    - POST /api/v2/databases/{name}/failover:disable
-    - POST /api/v2/databases/{name}/failover:primary
-- kind: MaintenancePolicy
-  group: maintenance.snowflake.hfl.dev
-  version: v1alpha1
-  plural: maintenancepolicies
-  shape: crud
-  create:
-    method: POST
-    path: /api/v2/network-policies
-  read:
-    method: GET
-    path: /api/v2/network-policies/{name}
-  delete:
-    method: DELETE
-    path: /api/v2/network-policies/{name}
-  params:
-  - name: name
-    field: name
-  terraform:
-  - snowflake_maintenance_policy
-  sample:
-    database: example-database
-    name: example-name
-    schedule: example-schedule
-    schema: example-schema
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The pinned REST spec has no maintenance-policy endpoint. Confirm the SQL lifecycle and scheduled settings."
-    - "path: the best match /api/v2/network-policies lacks the words maintenance; confirm it is this resource"
-    - "update: no PUT or PATCH on /api/v2/network-policies/{name}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /api/v2/network-policies/{name} is NetworkPolicy's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: database, schedule, schema"
-    candidates:
-    - GET POST /api/v2/databases/{database}/schemas/{schema}/password-policies
-    - GET DELETE /api/v2/databases/{database}/schemas/{schema}/password-policies/{name}
-    - GET /api/v2/network-policies/{name}:get-tags
-    - POST /api/v2/network-policies/{name}:set-tags
-- kind: NotificationIntegrationWebhook
-  group: notification.snowflake.hfl.dev
-  version: v1alpha1
-  plural: notificationintegrationwebhooks
-  shape: crud
-  create:
-    method: POST
-    path: /api/v2/notification-integrations
-  read:
-    method: GET
-    path: /api/v2/notification-integrations/{name}
-  delete:
-    method: DELETE
-    path: /api/v2/notification-integrations/{name}
-  params:
-  - name: name
-    field: name
-  terraform:
-  - snowflake_notification_integration_webhook
-  sample:
-    enabled: true
-    name: example-name
-    notification_hook:
-      type: EMAIL
-    webhookUrl: example-webhookUrl
-  readiness: draft
-  draft:
-    open:
-    - "known blocker: The destination URL is a sensitive provider field and needs secret input and status redaction before this variant can be offered."
-    - "path: the best match /api/v2/notification-integrations lacks the words webhook; confirm it is this resource"
-    - "update: no PUT or PATCH on /api/v2/notification-integrations/{name}: every field would be create-only (confirm, or overrides.updates)"
-    - "path: /api/v2/notification-integrations/{name} is NotificationIntegration's already; a second kind there needs overrides.map or creates"
-    - "fields from Terraform schema; confirm against API: webhookBodyTemplate, webhookHeaders, webhookSecret, webhookUrl"
-    candidates:
-    - GET /api/v2/notification-integrations/{name}:get-tags
-    - POST /api/v2/notification-integrations/{name}:set-tags
-    - POST /api/v2/notification-integrations/{name}:unset-tags
-    - GET POST /api/v2/api-integrations

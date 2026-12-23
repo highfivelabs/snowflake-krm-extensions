@@ -85,16 +85,8 @@ overrides:
   # These resources have no verified match in the pinned REST spec.
   exclude:
   - snowflake_aggregation_policy
-  - snowflake_backup_set
-  - snowflake_data_movement_policy
-  - snowflake_data_movement_rule
-  - snowflake_dbt_project
-  - snowflake_dcm_project
-  - snowflake_failover_group_secondary
   - snowflake_join_policy
-  - snowflake_maintenance_policy
   - snowflake_notification_integration_inbound_multi_queue
-  - snowflake_notification_integration_webhook
   - snowflake_privacy_policy
   kindNames:
     /api/v2/databases/{database}/schemas/{schema}/secrets/{name}: Secret
@@ -207,13 +199,21 @@ hardBlocks:
     the role the manager connects as; no template can check SQL that is free text. Not
     built: the owner's call whether to offer it at all (for example only behind a manager
     flag that is off by default).
-
-draftNotes:
-  snowflake_backup_set: The pinned REST spec has no backup-set endpoint. Confirm SQL lifecycle and retention behavior.
-  snowflake_data_movement_policy: The pinned REST spec has no data-movement-policy endpoint. Confirm SQL lifecycle and rule references.
-  snowflake_data_movement_rule: The pinned REST spec has no data-movement-rule endpoint. Confirm SQL argument types and observed state.
-  snowflake_dbt_project: The pinned REST spec has no dbt-project endpoint. Confirm stage source, deployment and version behavior over SQL.
-  snowflake_dcm_project: The pinned REST spec has no DCM-project endpoint. Confirm the SQL lifecycle and project parameters.
-  snowflake_failover_group_secondary: The pinned REST spec has no secondary failover group endpoint. Observe the replica through SQL and keep promotion explicit.
-  snowflake_maintenance_policy: The pinned REST spec has no maintenance-policy endpoint. Confirm the SQL lifecycle and scheduled settings.
-  snowflake_notification_integration_webhook: The destination URL is a sensitive provider field and needs secret input and status redaction before this variant can be offered.
+# What a user needs to know and a schema cannot say, in our own words.
+describe:
+  BackupSet:
+    spec.for_table: The table to back up. Set exactly one of for_table, for_dynamic_table, for_schema and for_database; none can be changed later.
+    spec.backup_policy: The backup policy. One with a retention lock cannot be taken off or replaced once applied, and the set cannot be dropped until its backups expire.
+  FailoverGroupSecondary:
+    spec.primary: The primary group, ORG.ACCOUNT.GROUP. The replica is never promoted here. If you promote it by hand, set the annotation krm.hfl.dev/deletion-policy=abandon before deleting this object, or the delete drops the group.
+  DbtProject:
+    spec.from: Where the files are, as one string (@db.schema.stage/path, or a snow:// location). Deployed again whenever the spec changes, any field of it; new files at the same location alone are not noticed.
+  DataMovementRule:
+    spec.max_rows: An SQL expression for the most rows one movement may take (NULL for no limit), kept as written, parentheses included.
+  DataMovementPolicy:
+    spec.enforce_rules: Rules that block a movement they match, DB.SCHEMA.RULE. A change made in Snowflake itself is not noticed.
+    spec.alert_rules: Rules that let a movement through and raise an alert, DB.SCHEMA.RULE. A change made in Snowflake itself is not noticed.
+  NotificationIntegrationWebhook:
+    spec.webhook_url: The https URL to call. If it holds a secret, fill it from spec.secretRefs.webhook_url, or write SNOWFLAKE_WEBHOOK_SECRET in its place and set webhook_secret. Never read back.
+    spec.webhook_secret: The Snowflake secret, DB.SCHEMA.SECRET, put in place of SNOWFLAKE_WEBHOOK_SECRET when a notification is sent.
+    spec.webhook_headers: HTTP headers to send. Never write a secret in a value, use SNOWFLAKE_WEBHOOK_SECRET. Never read back.

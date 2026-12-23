@@ -1,0 +1,13 @@
+kind: FailoverGroupSecondary
+terraform: [snowflake_failover_group_secondary]
+scope: account
+fields:
+  primary: {type: name, required: true}
+create: CREATE FAILOVER GROUP {@id} AS REPLICA OF {primary}
+read:
+- statement: SHOW FAILOVER GROUPS
+  match: {name: "{name}", is_primary: "false"}
+delete: DROP FAILOVER GROUP IF EXISTS {@id}
+sample:
+  name: example_failover_group
+  primary: example_org.example_account.example_failover_group

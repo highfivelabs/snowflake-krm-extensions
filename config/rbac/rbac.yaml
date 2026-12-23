@@ -15,230 +15,1028 @@ kind: ClusterRole
 metadata:
   name: snowflake-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - account.snowflake.hfl.dev
-  - alert.snowflake.hfl.dev
-  - api.snowflake.hfl.dev
-  - catalog.snowflake.hfl.dev
-  - code.snowflake.hfl.dev
-  - compute.snowflake.hfl.dev
-  - cortex.snowflake.hfl.dev
-  - database.snowflake.hfl.dev
-  - dynamic.snowflake.hfl.dev
-  - external.snowflake.hfl.dev
-  - function.snowflake.hfl.dev
-  - iceberg.snowflake.hfl.dev
-  - image.snowflake.hfl.dev
-  - network.snowflake.hfl.dev
-  - notebook.snowflake.hfl.dev
-  - notification.snowflake.hfl.dev
-  - password.snowflake.hfl.dev
-  - pipe.snowflake.hfl.dev
-  - procedure.snowflake.hfl.dev
-  - schema.snowflake.hfl.dev
-  - secret.snowflake.hfl.dev
-  - sequence.snowflake.hfl.dev
-  - service.snowflake.hfl.dev
-  - stage.snowflake.hfl.dev
-  - stream.snowflake.hfl.dev
-  - streamlit.snowflake.hfl.dev
-  - table.snowflake.hfl.dev
-  - tag.snowflake.hfl.dev
-  - task.snowflake.hfl.dev
-  - user.snowflake.hfl.dev
-  - view.snowflake.hfl.dev
-  - warehouse.snowflake.hfl.dev
+# BEGIN generated: kinds (hack/gen/rbac.py, from config/crds)
+- apiGroups: [account.snowflake.hfl.dev]
   resources:
+  - accountauthenticationpolicyattachments
+  - accountparameters
+  - accountpasswordpolicyattachments
   - accountrolegrants
   - accountroles
+  - accounts
+  - accountsessionpolicyattachments
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [account.snowflake.hfl.dev]
+  resources:
+  - accountauthenticationpolicyattachments/status
+  - accountparameters/status
+  - accountpasswordpolicyattachments/status
+  - accountrolegrants/status
+  - accountroles/status
+  - accounts/status
+  - accountsessionpolicyattachments/status
+  verbs: [get, update, patch]
+- apiGroups: [account.snowflake.hfl.dev]
+  resources:
+  - accountauthenticationpolicyattachments/finalizers
+  - accountparameters/finalizers
+  - accountpasswordpolicyattachments/finalizers
+  - accountrolegrants/finalizers
+  - accountroles/finalizers
+  - accounts/finalizers
+  - accountsessionpolicyattachments/finalizers
+  verbs: [update]
+- apiGroups: [aggregation.snowflake.hfl.dev]
+  resources:
+  - aggregationpolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [aggregation.snowflake.hfl.dev]
+  resources:
+  - aggregationpolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [aggregation.snowflake.hfl.dev]
+  resources:
+  - aggregationpolicies/finalizers
+  verbs: [update]
+- apiGroups: [alert.snowflake.hfl.dev]
+  resources:
   - alerts
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [alert.snowflake.hfl.dev]
+  resources:
+  - alerts/status
+  verbs: [get, update, patch]
+- apiGroups: [alert.snowflake.hfl.dev]
+  resources:
+  - alerts/finalizers
+  verbs: [update]
+- apiGroups: [api.snowflake.hfl.dev]
+  resources:
+  - apiauthenticationintegrations
+  - apiintegrationexternalmcpdynamicclients
+  - apiintegrationexternalmcpoauth2s
+  - apiintegrationgitrepositorygithubapps
+  - apiintegrationgitrepositoryoauth2s
+  - apiintegrationgitrepositoryprivatelinks
   - apiintegrations
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [api.snowflake.hfl.dev]
+  resources:
+  - apiauthenticationintegrations/status
+  - apiintegrationexternalmcpdynamicclients/status
+  - apiintegrationexternalmcpoauth2s/status
+  - apiintegrationgitrepositorygithubapps/status
+  - apiintegrationgitrepositoryoauth2s/status
+  - apiintegrationgitrepositoryprivatelinks/status
+  - apiintegrations/status
+  verbs: [get, update, patch]
+- apiGroups: [api.snowflake.hfl.dev]
+  resources:
+  - apiauthenticationintegrations/finalizers
+  - apiintegrationexternalmcpdynamicclients/finalizers
+  - apiintegrationexternalmcpoauth2s/finalizers
+  - apiintegrationgitrepositorygithubapps/finalizers
+  - apiintegrationgitrepositoryoauth2s/finalizers
+  - apiintegrationgitrepositoryprivatelinks/finalizers
+  - apiintegrations/finalizers
+  verbs: [update]
+- apiGroups: [artifact.snowflake.hfl.dev]
+  resources:
+  - artifactrepositories
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [artifact.snowflake.hfl.dev]
+  resources:
+  - artifactrepositories/status
+  verbs: [get, update, patch]
+- apiGroups: [artifact.snowflake.hfl.dev]
+  resources:
+  - artifactrepositories/finalizers
+  verbs: [update]
+- apiGroups: [authentication.snowflake.hfl.dev]
+  resources:
+  - authenticationpolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [authentication.snowflake.hfl.dev]
+  resources:
+  - authenticationpolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [authentication.snowflake.hfl.dev]
+  resources:
+  - authenticationpolicies/finalizers
+  verbs: [update]
+- apiGroups: [backup.snowflake.hfl.dev]
+  resources:
+  - backuppolicies
+  - backupsets
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [backup.snowflake.hfl.dev]
+  resources:
+  - backuppolicies/status
+  - backupsets/status
+  verbs: [get, update, patch]
+- apiGroups: [backup.snowflake.hfl.dev]
+  resources:
+  - backuppolicies/finalizers
+  - backupsets/finalizers
+  verbs: [update]
+- apiGroups: [catalog.snowflake.hfl.dev]
+  resources:
   - catalogintegrations
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [catalog.snowflake.hfl.dev]
+  resources:
+  - catalogintegrations/status
+  verbs: [get, update, patch]
+- apiGroups: [catalog.snowflake.hfl.dev]
+  resources:
+  - catalogintegrations/finalizers
+  verbs: [update]
+- apiGroups: [code.snowflake.hfl.dev]
+  resources:
   - codebundles
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [code.snowflake.hfl.dev]
+  resources:
+  - codebundles/status
+  verbs: [get, update, patch]
+- apiGroups: [code.snowflake.hfl.dev]
+  resources:
+  - codebundles/finalizers
+  verbs: [update]
+- apiGroups: [compute.snowflake.hfl.dev]
+  resources:
   - computepools
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [compute.snowflake.hfl.dev]
+  resources:
+  - computepools/status
+  verbs: [get, update, patch]
+- apiGroups: [compute.snowflake.hfl.dev]
+  resources:
+  - computepools/finalizers
+  verbs: [update]
+- apiGroups: [connection.snowflake.hfl.dev]
+  resources:
+  - primaryconnections
+  - secondaryconnections
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [connection.snowflake.hfl.dev]
+  resources:
+  - primaryconnections/status
+  - secondaryconnections/status
+  verbs: [get, update, patch]
+- apiGroups: [connection.snowflake.hfl.dev]
+  resources:
+  - primaryconnections/finalizers
+  - secondaryconnections/finalizers
+  verbs: [update]
+- apiGroups: [cortex.snowflake.hfl.dev]
+  resources:
+  - cortexagents
   - cortexsearchservices
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [cortex.snowflake.hfl.dev]
+  resources:
+  - cortexagents/status
+  - cortexsearchservices/status
+  verbs: [get, update, patch]
+- apiGroups: [cortex.snowflake.hfl.dev]
+  resources:
+  - cortexagents/finalizers
+  - cortexsearchservices/finalizers
+  verbs: [update]
+- apiGroups: [current.snowflake.hfl.dev]
+  resources:
+  - currentaccounts
+  - currentorganizationaccounts
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [current.snowflake.hfl.dev]
+  resources:
+  - currentaccounts/status
+  - currentorganizationaccounts/status
+  verbs: [get, update, patch]
+- apiGroups: [current.snowflake.hfl.dev]
+  resources:
+  - currentaccounts/finalizers
+  - currentorganizationaccounts/finalizers
+  verbs: [update]
+- apiGroups: [data.snowflake.hfl.dev]
+  resources:
+  - datamovementpolicies
+  - datamovementrules
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [data.snowflake.hfl.dev]
+  resources:
+  - datamovementpolicies/status
+  - datamovementrules/status
+  verbs: [get, update, patch]
+- apiGroups: [data.snowflake.hfl.dev]
+  resources:
+  - datamovementpolicies/finalizers
+  - datamovementrules/finalizers
+  verbs: [update]
+- apiGroups: [database.snowflake.hfl.dev]
+  resources:
   - databaserolegrants
   - databaseroles
   - databases
-  - dynamictables
-  - externalvolumes
-  - functions
-  - icebergtables
-  - imagerepositories
-  - networkpolicies
-  - networkrules
-  - notebooks
-  - notificationintegrations
-  - passwordpolicies
-  - pipes
-  - procedures
-  - schemas
-  - secrets
-  - sequences
-  - services
-  - stages
-  - streamlits
-  - streams
-  - tables
-  - tags
-  - tasks
-  - userrolegrants
-  - users
-  - views
-  - warehouses
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups: *id001
+  - secondarydatabases
+  - shareddatabases
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [database.snowflake.hfl.dev]
   resources:
-  - accountrolegrants/status
-  - accountroles/status
-  - alerts/status
-  - apiintegrations/status
-  - catalogintegrations/status
-  - codebundles/status
-  - computepools/status
-  - cortexsearchservices/status
   - databaserolegrants/status
   - databaseroles/status
   - databases/status
-  - dynamictables/status
-  - externalvolumes/status
-  - functions/status
-  - icebergtables/status
-  - imagerepositories/status
-  - networkpolicies/status
-  - networkrules/status
-  - notebooks/status
-  - notificationintegrations/status
-  - passwordpolicies/status
-  - pipes/status
-  - procedures/status
-  - schemas/status
-  - secrets/status
-  - sequences/status
-  - services/status
-  - stages/status
-  - streamlits/status
-  - streams/status
-  - tables/status
-  - tags/status
-  - tasks/status
-  - userrolegrants/status
-  - users/status
-  - views/status
-  - warehouses/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
+  - secondarydatabases/status
+  - shareddatabases/status
+  verbs: [get, update, patch]
+- apiGroups: [database.snowflake.hfl.dev]
   resources:
-  - accountrolegrants/finalizers
-  - accountroles/finalizers
-  - alerts/finalizers
-  - apiintegrations/finalizers
-  - catalogintegrations/finalizers
-  - codebundles/finalizers
-  - computepools/finalizers
-  - cortexsearchservices/finalizers
   - databaserolegrants/finalizers
   - databaseroles/finalizers
   - databases/finalizers
+  - secondarydatabases/finalizers
+  - shareddatabases/finalizers
+  verbs: [update]
+- apiGroups: [dbt.snowflake.hfl.dev]
+  resources:
+  - dbtprojects
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [dbt.snowflake.hfl.dev]
+  resources:
+  - dbtprojects/status
+  verbs: [get, update, patch]
+- apiGroups: [dbt.snowflake.hfl.dev]
+  resources:
+  - dbtprojects/finalizers
+  verbs: [update]
+- apiGroups: [dcm.snowflake.hfl.dev]
+  resources:
+  - dcmprojects
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [dcm.snowflake.hfl.dev]
+  resources:
+  - dcmprojects/status
+  verbs: [get, update, patch]
+- apiGroups: [dcm.snowflake.hfl.dev]
+  resources:
+  - dcmprojects/finalizers
+  verbs: [update]
+- apiGroups: [dynamic.snowflake.hfl.dev]
+  resources:
+  - dynamictables
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [dynamic.snowflake.hfl.dev]
+  resources:
+  - dynamictables/status
+  verbs: [get, update, patch]
+- apiGroups: [dynamic.snowflake.hfl.dev]
+  resources:
   - dynamictables/finalizers
+  verbs: [update]
+- apiGroups: [event.snowflake.hfl.dev]
+  resources:
+  - eventtables
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [event.snowflake.hfl.dev]
+  resources:
+  - eventtables/status
+  verbs: [get, update, patch]
+- apiGroups: [event.snowflake.hfl.dev]
+  resources:
+  - eventtables/finalizers
+  verbs: [update]
+- apiGroups: [external.snowflake.hfl.dev]
+  resources:
+  - externalaccessintegrations
+  - externalfunctions
+  - externaloauthintegrations
+  - externaltables
+  - externalvolumes
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [external.snowflake.hfl.dev]
+  resources:
+  - externalaccessintegrations/status
+  - externalfunctions/status
+  - externaloauthintegrations/status
+  - externaltables/status
+  - externalvolumes/status
+  verbs: [get, update, patch]
+- apiGroups: [external.snowflake.hfl.dev]
+  resources:
+  - externalaccessintegrations/finalizers
+  - externalfunctions/finalizers
+  - externaloauthintegrations/finalizers
+  - externaltables/finalizers
   - externalvolumes/finalizers
+  verbs: [update]
+- apiGroups: [failover.snowflake.hfl.dev]
+  resources:
+  - failovergroups
+  - failovergroupsecondaries
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [failover.snowflake.hfl.dev]
+  resources:
+  - failovergroups/status
+  - failovergroupsecondaries/status
+  verbs: [get, update, patch]
+- apiGroups: [failover.snowflake.hfl.dev]
+  resources:
+  - failovergroups/finalizers
+  - failovergroupsecondaries/finalizers
+  verbs: [update]
+- apiGroups: [file.snowflake.hfl.dev]
+  resources:
+  - fileformats
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [file.snowflake.hfl.dev]
+  resources:
+  - fileformats/status
+  verbs: [get, update, patch]
+- apiGroups: [file.snowflake.hfl.dev]
+  resources:
+  - fileformats/finalizers
+  verbs: [update]
+- apiGroups: [function.snowflake.hfl.dev]
+  resources:
+  - functions
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [function.snowflake.hfl.dev]
+  resources:
+  - functions/status
+  verbs: [get, update, patch]
+- apiGroups: [function.snowflake.hfl.dev]
+  resources:
   - functions/finalizers
+  verbs: [update]
+- apiGroups: [git.snowflake.hfl.dev]
+  resources:
+  - gitrepositories
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [git.snowflake.hfl.dev]
+  resources:
+  - gitrepositories/status
+  verbs: [get, update, patch]
+- apiGroups: [git.snowflake.hfl.dev]
+  resources:
+  - gitrepositories/finalizers
+  verbs: [update]
+- apiGroups: [grant.snowflake.hfl.dev]
+  resources:
+  - grantapplicationroles
+  - grantownerships
+  - grantprivilegestoshares
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [grant.snowflake.hfl.dev]
+  resources:
+  - grantapplicationroles/status
+  - grantownerships/status
+  - grantprivilegestoshares/status
+  verbs: [get, update, patch]
+- apiGroups: [grant.snowflake.hfl.dev]
+  resources:
+  - grantapplicationroles/finalizers
+  - grantownerships/finalizers
+  - grantprivilegestoshares/finalizers
+  verbs: [update]
+- apiGroups: [hybrid.snowflake.hfl.dev]
+  resources:
+  - hybridtables
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [hybrid.snowflake.hfl.dev]
+  resources:
+  - hybridtables/status
+  verbs: [get, update, patch]
+- apiGroups: [hybrid.snowflake.hfl.dev]
+  resources:
+  - hybridtables/finalizers
+  verbs: [update]
+- apiGroups: [iceberg.snowflake.hfl.dev]
+  resources:
+  - icebergtablefromawsglues
+  - icebergtablefromdeltafileses
+  - icebergtablefromfileses
+  - icebergtablefromrests
+  - icebergtables
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [iceberg.snowflake.hfl.dev]
+  resources:
+  - icebergtablefromawsglues/status
+  - icebergtablefromdeltafileses/status
+  - icebergtablefromfileses/status
+  - icebergtablefromrests/status
+  - icebergtables/status
+  verbs: [get, update, patch]
+- apiGroups: [iceberg.snowflake.hfl.dev]
+  resources:
+  - icebergtablefromawsglues/finalizers
+  - icebergtablefromdeltafileses/finalizers
+  - icebergtablefromfileses/finalizers
+  - icebergtablefromrests/finalizers
   - icebergtables/finalizers
+  verbs: [update]
+- apiGroups: [image.snowflake.hfl.dev]
+  resources:
+  - imagerepositories
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [image.snowflake.hfl.dev]
+  resources:
+  - imagerepositories/status
+  verbs: [get, update, patch]
+- apiGroups: [image.snowflake.hfl.dev]
+  resources:
   - imagerepositories/finalizers
+  verbs: [update]
+- apiGroups: [intelligence.snowflake.hfl.dev]
+  resources:
+  - intelligencecortexagentattachments
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [intelligence.snowflake.hfl.dev]
+  resources:
+  - intelligencecortexagentattachments/status
+  verbs: [get, update, patch]
+- apiGroups: [intelligence.snowflake.hfl.dev]
+  resources:
+  - intelligencecortexagentattachments/finalizers
+  verbs: [update]
+- apiGroups: [job.snowflake.hfl.dev]
+  resources:
+  - jobservices
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [job.snowflake.hfl.dev]
+  resources:
+  - jobservices/status
+  verbs: [get, update, patch]
+- apiGroups: [job.snowflake.hfl.dev]
+  resources:
+  - jobservices/finalizers
+  verbs: [update]
+- apiGroups: [join.snowflake.hfl.dev]
+  resources:
+  - joinpolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [join.snowflake.hfl.dev]
+  resources:
+  - joinpolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [join.snowflake.hfl.dev]
+  resources:
+  - joinpolicies/finalizers
+  verbs: [update]
+- apiGroups: [listing.snowflake.hfl.dev]
+  resources:
+  - listings
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [listing.snowflake.hfl.dev]
+  resources:
+  - listings/status
+  verbs: [get, update, patch]
+- apiGroups: [listing.snowflake.hfl.dev]
+  resources:
+  - listings/finalizers
+  verbs: [update]
+- apiGroups: [maintenance.snowflake.hfl.dev]
+  resources:
+  - maintenancepolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [maintenance.snowflake.hfl.dev]
+  resources:
+  - maintenancepolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [maintenance.snowflake.hfl.dev]
+  resources:
+  - maintenancepolicies/finalizers
+  verbs: [update]
+- apiGroups: [managed.snowflake.hfl.dev]
+  resources:
+  - managedaccounts
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [managed.snowflake.hfl.dev]
+  resources:
+  - managedaccounts/status
+  verbs: [get, update, patch]
+- apiGroups: [managed.snowflake.hfl.dev]
+  resources:
+  - managedaccounts/finalizers
+  verbs: [update]
+- apiGroups: [masking.snowflake.hfl.dev]
+  resources:
+  - maskingpolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [masking.snowflake.hfl.dev]
+  resources:
+  - maskingpolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [masking.snowflake.hfl.dev]
+  resources:
+  - maskingpolicies/finalizers
+  verbs: [update]
+- apiGroups: [materialized.snowflake.hfl.dev]
+  resources:
+  - materializedviews
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [materialized.snowflake.hfl.dev]
+  resources:
+  - materializedviews/status
+  verbs: [get, update, patch]
+- apiGroups: [materialized.snowflake.hfl.dev]
+  resources:
+  - materializedviews/finalizers
+  verbs: [update]
+- apiGroups: [mcp.snowflake.hfl.dev]
+  resources:
+  - mcpservers
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [mcp.snowflake.hfl.dev]
+  resources:
+  - mcpservers/status
+  verbs: [get, update, patch]
+- apiGroups: [mcp.snowflake.hfl.dev]
+  resources:
+  - mcpservers/finalizers
+  verbs: [update]
+- apiGroups: [network.snowflake.hfl.dev]
+  resources:
+  - networkpolicies
+  - networkpolicyattachments
+  - networkrules
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [network.snowflake.hfl.dev]
+  resources:
+  - networkpolicies/status
+  - networkpolicyattachments/status
+  - networkrules/status
+  verbs: [get, update, patch]
+- apiGroups: [network.snowflake.hfl.dev]
+  resources:
   - networkpolicies/finalizers
+  - networkpolicyattachments/finalizers
   - networkrules/finalizers
+  verbs: [update]
+- apiGroups: [notebook.snowflake.hfl.dev]
+  resources:
+  - notebooks
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [notebook.snowflake.hfl.dev]
+  resources:
+  - notebooks/status
+  verbs: [get, update, patch]
+- apiGroups: [notebook.snowflake.hfl.dev]
+  resources:
   - notebooks/finalizers
+  verbs: [update]
+- apiGroups: [notification.snowflake.hfl.dev]
+  resources:
+  - notificationintegrationinboundmultiqueues
+  - notificationintegrations
+  - notificationintegrationwebhooks
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [notification.snowflake.hfl.dev]
+  resources:
+  - notificationintegrationinboundmultiqueues/status
+  - notificationintegrations/status
+  - notificationintegrationwebhooks/status
+  verbs: [get, update, patch]
+- apiGroups: [notification.snowflake.hfl.dev]
+  resources:
+  - notificationintegrationinboundmultiqueues/finalizers
   - notificationintegrations/finalizers
+  - notificationintegrationwebhooks/finalizers
+  verbs: [update]
+- apiGroups: [oauth.snowflake.hfl.dev]
+  resources:
+  - oauthintegrationforcustomclientses
+  - oauthintegrationforpartnerapplicationses
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [oauth.snowflake.hfl.dev]
+  resources:
+  - oauthintegrationforcustomclientses/status
+  - oauthintegrationforpartnerapplicationses/status
+  verbs: [get, update, patch]
+- apiGroups: [oauth.snowflake.hfl.dev]
+  resources:
+  - oauthintegrationforcustomclientses/finalizers
+  - oauthintegrationforpartnerapplicationses/finalizers
+  verbs: [update]
+- apiGroups: [object.snowflake.hfl.dev]
+  resources:
+  - objectparameters
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [object.snowflake.hfl.dev]
+  resources:
+  - objectparameters/status
+  verbs: [get, update, patch]
+- apiGroups: [object.snowflake.hfl.dev]
+  resources:
+  - objectparameters/finalizers
+  verbs: [update]
+- apiGroups: [openflow.snowflake.hfl.dev]
+  resources:
+  - openflowconnectors
+  - openflowdeploymentbyocs
+  - openflowdeploymentsnowflakemanageds
+  - openflowruntimes
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [openflow.snowflake.hfl.dev]
+  resources:
+  - openflowconnectors/status
+  - openflowdeploymentbyocs/status
+  - openflowdeploymentsnowflakemanageds/status
+  - openflowruntimes/status
+  verbs: [get, update, patch]
+- apiGroups: [openflow.snowflake.hfl.dev]
+  resources:
+  - openflowconnectors/finalizers
+  - openflowdeploymentbyocs/finalizers
+  - openflowdeploymentsnowflakemanageds/finalizers
+  - openflowruntimes/finalizers
+  verbs: [update]
+- apiGroups: [password.snowflake.hfl.dev]
+  resources:
+  - passwordpolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [password.snowflake.hfl.dev]
+  resources:
+  - passwordpolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [password.snowflake.hfl.dev]
+  resources:
   - passwordpolicies/finalizers
+  verbs: [update]
+- apiGroups: [pipe.snowflake.hfl.dev]
+  resources:
+  - pipes
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [pipe.snowflake.hfl.dev]
+  resources:
+  - pipes/status
+  verbs: [get, update, patch]
+- apiGroups: [pipe.snowflake.hfl.dev]
+  resources:
   - pipes/finalizers
+  verbs: [update]
+- apiGroups: [postgres.snowflake.hfl.dev]
+  resources:
+  - postgresinstances
+  - postgresmirrors
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [postgres.snowflake.hfl.dev]
+  resources:
+  - postgresinstances/status
+  - postgresmirrors/status
+  verbs: [get, update, patch]
+- apiGroups: [postgres.snowflake.hfl.dev]
+  resources:
+  - postgresinstances/finalizers
+  - postgresmirrors/finalizers
+  verbs: [update]
+- apiGroups: [privacy.snowflake.hfl.dev]
+  resources:
+  - privacypolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [privacy.snowflake.hfl.dev]
+  resources:
+  - privacypolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [privacy.snowflake.hfl.dev]
+  resources:
+  - privacypolicies/finalizers
+  verbs: [update]
+- apiGroups: [procedure.snowflake.hfl.dev]
+  resources:
+  - procedures
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [procedure.snowflake.hfl.dev]
+  resources:
+  - procedures/status
+  verbs: [get, update, patch]
+- apiGroups: [procedure.snowflake.hfl.dev]
+  resources:
   - procedures/finalizers
+  verbs: [update]
+- apiGroups: [projection.snowflake.hfl.dev]
+  resources:
+  - projectionpolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [projection.snowflake.hfl.dev]
+  resources:
+  - projectionpolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [projection.snowflake.hfl.dev]
+  resources:
+  - projectionpolicies/finalizers
+  verbs: [update]
+- apiGroups: [replication.snowflake.hfl.dev]
+  resources:
+  - replicationgroups
+  - replicationgroupsecondaries
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [replication.snowflake.hfl.dev]
+  resources:
+  - replicationgroups/status
+  - replicationgroupsecondaries/status
+  verbs: [get, update, patch]
+- apiGroups: [replication.snowflake.hfl.dev]
+  resources:
+  - replicationgroups/finalizers
+  - replicationgroupsecondaries/finalizers
+  verbs: [update]
+- apiGroups: [resource.snowflake.hfl.dev]
+  resources:
+  - resourcemonitors
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [resource.snowflake.hfl.dev]
+  resources:
+  - resourcemonitors/status
+  verbs: [get, update, patch]
+- apiGroups: [resource.snowflake.hfl.dev]
+  resources:
+  - resourcemonitors/finalizers
+  verbs: [update]
+- apiGroups: [row.snowflake.hfl.dev]
+  resources:
+  - rowaccesspolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [row.snowflake.hfl.dev]
+  resources:
+  - rowaccesspolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [row.snowflake.hfl.dev]
+  resources:
+  - rowaccesspolicies/finalizers
+  verbs: [update]
+- apiGroups: [saml2.snowflake.hfl.dev]
+  resources:
+  - saml2integrations
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [saml2.snowflake.hfl.dev]
+  resources:
+  - saml2integrations/status
+  verbs: [get, update, patch]
+- apiGroups: [saml2.snowflake.hfl.dev]
+  resources:
+  - saml2integrations/finalizers
+  verbs: [update]
+- apiGroups: [schema.snowflake.hfl.dev]
+  resources:
+  - schemas
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [schema.snowflake.hfl.dev]
+  resources:
+  - schemas/status
+  verbs: [get, update, patch]
+- apiGroups: [schema.snowflake.hfl.dev]
+  resources:
   - schemas/finalizers
+  verbs: [update]
+- apiGroups: [scim.snowflake.hfl.dev]
+  resources:
+  - scimintegrations
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [scim.snowflake.hfl.dev]
+  resources:
+  - scimintegrations/status
+  verbs: [get, update, patch]
+- apiGroups: [scim.snowflake.hfl.dev]
+  resources:
+  - scimintegrations/finalizers
+  verbs: [update]
+- apiGroups: [secret.snowflake.hfl.dev]
+  resources:
+  - secrets
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [secret.snowflake.hfl.dev]
+  resources:
+  - secrets/status
+  verbs: [get, update, patch]
+- apiGroups: [secret.snowflake.hfl.dev]
+  resources:
   - secrets/finalizers
+  verbs: [update]
+- apiGroups: [semantic.snowflake.hfl.dev]
+  resources:
+  - semanticviews
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [semantic.snowflake.hfl.dev]
+  resources:
+  - semanticviews/status
+  verbs: [get, update, patch]
+- apiGroups: [semantic.snowflake.hfl.dev]
+  resources:
+  - semanticviews/finalizers
+  verbs: [update]
+- apiGroups: [sequence.snowflake.hfl.dev]
+  resources:
+  - sequences
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [sequence.snowflake.hfl.dev]
+  resources:
+  - sequences/status
+  verbs: [get, update, patch]
+- apiGroups: [sequence.snowflake.hfl.dev]
+  resources:
   - sequences/finalizers
+  verbs: [update]
+- apiGroups: [service.snowflake.hfl.dev]
+  resources:
+  - servicefunctions
+  - services
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [service.snowflake.hfl.dev]
+  resources:
+  - servicefunctions/status
+  - services/status
+  verbs: [get, update, patch]
+- apiGroups: [service.snowflake.hfl.dev]
+  resources:
+  - servicefunctions/finalizers
   - services/finalizers
+  verbs: [update]
+- apiGroups: [session.snowflake.hfl.dev]
+  resources:
+  - sessionpolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [session.snowflake.hfl.dev]
+  resources:
+  - sessionpolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [session.snowflake.hfl.dev]
+  resources:
+  - sessionpolicies/finalizers
+  verbs: [update]
+- apiGroups: [share.snowflake.hfl.dev]
+  resources:
+  - shares
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [share.snowflake.hfl.dev]
+  resources:
+  - shares/status
+  verbs: [get, update, patch]
+- apiGroups: [share.snowflake.hfl.dev]
+  resources:
+  - shares/finalizers
+  verbs: [update]
+- apiGroups: [stage.snowflake.hfl.dev]
+  resources:
+  - stages
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [stage.snowflake.hfl.dev]
+  resources:
+  - stages/status
+  verbs: [get, update, patch]
+- apiGroups: [stage.snowflake.hfl.dev]
+  resources:
   - stages/finalizers
-  - streamlits/finalizers
+  verbs: [update]
+- apiGroups: [storage.snowflake.hfl.dev]
+  resources:
+  - storageintegrations
+  - storagelifecyclepolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [storage.snowflake.hfl.dev]
+  resources:
+  - storageintegrations/status
+  - storagelifecyclepolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [storage.snowflake.hfl.dev]
+  resources:
+  - storageintegrations/finalizers
+  - storagelifecyclepolicies/finalizers
+  verbs: [update]
+- apiGroups: [stream.snowflake.hfl.dev]
+  resources:
+  - streams
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [stream.snowflake.hfl.dev]
+  resources:
+  - streams/status
+  verbs: [get, update, patch]
+- apiGroups: [stream.snowflake.hfl.dev]
+  resources:
   - streams/finalizers
+  verbs: [update]
+- apiGroups: [streamlit.snowflake.hfl.dev]
+  resources:
+  - streamlits
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [streamlit.snowflake.hfl.dev]
+  resources:
+  - streamlits/status
+  verbs: [get, update, patch]
+- apiGroups: [streamlit.snowflake.hfl.dev]
+  resources:
+  - streamlits/finalizers
+  verbs: [update]
+- apiGroups: [table.snowflake.hfl.dev]
+  resources:
+  - tablecolumnmaskingpolicyapplications
+  - tableconstraints
+  - tables
+  - tablestoragelifecyclepolicyattachments
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [table.snowflake.hfl.dev]
+  resources:
+  - tablecolumnmaskingpolicyapplications/status
+  - tableconstraints/status
+  - tables/status
+  - tablestoragelifecyclepolicyattachments/status
+  verbs: [get, update, patch]
+- apiGroups: [table.snowflake.hfl.dev]
+  resources:
+  - tablecolumnmaskingpolicyapplications/finalizers
+  - tableconstraints/finalizers
   - tables/finalizers
+  - tablestoragelifecyclepolicyattachments/finalizers
+  verbs: [update]
+- apiGroups: [tag.snowflake.hfl.dev]
+  resources:
+  - tagassociations
+  - tags
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [tag.snowflake.hfl.dev]
+  resources:
+  - tagassociations/status
+  - tags/status
+  verbs: [get, update, patch]
+- apiGroups: [tag.snowflake.hfl.dev]
+  resources:
+  - tagassociations/finalizers
   - tags/finalizers
+  verbs: [update]
+- apiGroups: [task.snowflake.hfl.dev]
+  resources:
+  - tasks
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [task.snowflake.hfl.dev]
+  resources:
+  - tasks/status
+  verbs: [get, update, patch]
+- apiGroups: [task.snowflake.hfl.dev]
+  resources:
   - tasks/finalizers
+  verbs: [update]
+- apiGroups: [user.snowflake.hfl.dev]
+  resources:
+  - userauthenticationpolicyattachments
+  - userpasswordpolicyattachments
+  - userprogrammaticaccesstokens
+  - userpublickeysets
+  - userrolegrants
+  - users
+  - usersessionpolicyattachments
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [user.snowflake.hfl.dev]
+  resources:
+  - userauthenticationpolicyattachments/status
+  - userpasswordpolicyattachments/status
+  - userprogrammaticaccesstokens/status
+  - userpublickeysets/status
+  - userrolegrants/status
+  - users/status
+  - usersessionpolicyattachments/status
+  verbs: [get, update, patch]
+- apiGroups: [user.snowflake.hfl.dev]
+  resources:
+  - userauthenticationpolicyattachments/finalizers
+  - userpasswordpolicyattachments/finalizers
+  - userprogrammaticaccesstokens/finalizers
+  - userpublickeysets/finalizers
   - userrolegrants/finalizers
   - users/finalizers
+  - usersessionpolicyattachments/finalizers
+  verbs: [update]
+- apiGroups: [view.snowflake.hfl.dev]
+  resources:
+  - views
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [view.snowflake.hfl.dev]
+  resources:
+  - views/status
+  verbs: [get, update, patch]
+- apiGroups: [view.snowflake.hfl.dev]
+  resources:
   - views/finalizers
+  verbs: [update]
+- apiGroups: [warehouse.snowflake.hfl.dev]
+  resources:
+  - warehouseadaptives
+  - warehouseinteractives
+  - warehouses
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [warehouse.snowflake.hfl.dev]
+  resources:
+  - warehouseadaptives/status
+  - warehouseinteractives/status
+  - warehouses/status
+  verbs: [get, update, patch]
+- apiGroups: [warehouse.snowflake.hfl.dev]
+  resources:
+  - warehouseadaptives/finalizers
+  - warehouseinteractives/finalizers
   - warehouses/finalizers
-  verbs:
-  - update
-- apiGroups: [artifact.snowflake.hfl.dev]
-  resources: [artifactrepositories]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [artifact.snowflake.hfl.dev]
-  resources: [artifactrepositories/status]
-  verbs: [get, update, patch]
-- apiGroups: [artifact.snowflake.hfl.dev]
-  resources: [artifactrepositories/finalizers]
   verbs: [update]
-- apiGroups: [event.snowflake.hfl.dev]
-  resources: [eventtables]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [event.snowflake.hfl.dev]
-  resources: [eventtables/status]
-  verbs: [get, update, patch]
-- apiGroups: [event.snowflake.hfl.dev]
-  resources: [eventtables/finalizers]
-  verbs: [update]
-- apiGroups: [service.snowflake.hfl.dev]
-  resources: [servicefunctions]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [service.snowflake.hfl.dev]
-  resources: [servicefunctions/status]
-  verbs: [get, update, patch]
-- apiGroups: [service.snowflake.hfl.dev]
-  resources: [servicefunctions/finalizers]
-  verbs: [update]
-- apiGroups: [notification.snowflake.hfl.dev]
-  resources: [notificationintegrationinboundmultiqueues]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [notification.snowflake.hfl.dev]
-  resources: [notificationintegrationinboundmultiqueues/status]
-  verbs: [get, update, patch]
-- apiGroups: [notification.snowflake.hfl.dev]
-  resources: [notificationintegrationinboundmultiqueues/finalizers]
-  verbs: [update]
-- apiGroups: [aggregation.snowflake.hfl.dev]
-  resources: [aggregationpolicies]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [aggregation.snowflake.hfl.dev]
-  resources: [aggregationpolicies/status]
-  verbs: [get, update, patch]
-- apiGroups: [aggregation.snowflake.hfl.dev]
-  resources: [aggregationpolicies/finalizers]
-  verbs: [update]
-- apiGroups: [join.snowflake.hfl.dev]
-  resources: [joinpolicies]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [join.snowflake.hfl.dev]
-  resources: [joinpolicies/status]
-  verbs: [get, update, patch]
-- apiGroups: [join.snowflake.hfl.dev]
-  resources: [joinpolicies/finalizers]
-  verbs: [update]
-- apiGroups: [privacy.snowflake.hfl.dev]
-  resources: [privacypolicies]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: [privacy.snowflake.hfl.dev]
-  resources: [privacypolicies/status]
-  verbs: [get, update, patch]
-- apiGroups: [privacy.snowflake.hfl.dev]
-  resources: [privacypolicies/finalizers]
-  verbs: [update]
+# END generated: kinds
 - apiGroups:
   - core.snowflake.hfl.dev
   resources:

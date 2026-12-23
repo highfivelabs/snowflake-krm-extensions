@@ -1,0 +1,44 @@
+kind: DbtProject
+terraform: [snowflake_dbt_project]
+scope: schema
+fields:
+  from: {type: string, required: true}
+  dbt_version: {type: string}
+  default_target: {type: string}
+  default_environment: {type: string}
+  external_access_integrations: {type: identifiers}
+  auto_compile: {type: boolean}
+  default_writeback: {type: boolean}
+  comment: {type: string}
+  source_location: {type: string, output: true}
+create: CREATE DBT PROJECT {@id} FROM {from}[ DBT_VERSION = {dbt_version}][ DEFAULT_TARGET = {default_target}][ DEFAULT_ENVIRONMENT = {default_environment}][ EXTERNAL_ACCESS_INTEGRATIONS = ({external_access_integrations})][ AUTO_COMPILE = {auto_compile}][ DEFAULT_WRITEBACK = {default_writeback}][ COMMENT = {comment}]
+read:
+- statement: SHOW DBT PROJECTS LIKE {@like} IN SCHEMA {@parent}
+  match: {name: "{name}", database_name: "{database}", schema_name: "{schema}"}
+  columns: {dbt_version: dbt_version, default_target: default_target, default_environment: default_environment, external_access_integrations: external_access_integrations, auto_compile: auto_compile, default_writeback: default_writeback, comment: comment, source_location: default_version_source_location_uri}
+alter:
+  from: ALTER DBT PROJECT {@id} DEPLOY FROM {from}
+  dbt_version: ALTER DBT PROJECT {@id} SET DBT_VERSION = {dbt_version}
+  default_target: ALTER DBT PROJECT {@id} SET DEFAULT_TARGET = {default_target}
+  default_environment: ALTER DBT PROJECT {@id} SET DEFAULT_ENVIRONMENT = {default_environment}
+  external_access_integrations: ALTER DBT PROJECT {@id} SET EXTERNAL_ACCESS_INTEGRATIONS = ({external_access_integrations})
+  auto_compile: ALTER DBT PROJECT {@id} SET AUTO_COMPILE = {auto_compile}
+  default_writeback: ALTER DBT PROJECT {@id} SET DEFAULT_WRITEBACK = {default_writeback}
+  comment: ALTER DBT PROJECT {@id} SET COMMENT = {comment}
+unset:
+  dbt_version: ALTER DBT PROJECT {@id} UNSET DBT_VERSION
+  default_target: ALTER DBT PROJECT {@id} UNSET DEFAULT_TARGET
+  default_environment: ALTER DBT PROJECT {@id} UNSET DEFAULT_ENVIRONMENT
+  external_access_integrations: ALTER DBT PROJECT {@id} UNSET EXTERNAL_ACCESS_INTEGRATIONS
+  auto_compile: ALTER DBT PROJECT {@id} UNSET AUTO_COMPILE
+  default_writeback: ALTER DBT PROJECT {@id} UNSET DEFAULT_WRITEBACK
+  comment: ALTER DBT PROJECT {@id} UNSET COMMENT
+delete: DROP DBT PROJECT IF EXISTS {@id}
+sample:
+  database: example_db
+  schema: example_schema
+  name: example_project
+  from: "@example_db.example_schema.example_stage/project"
+  default_target: prod
+  external_access_integrations: [example_integration]
+  comment: example-comment

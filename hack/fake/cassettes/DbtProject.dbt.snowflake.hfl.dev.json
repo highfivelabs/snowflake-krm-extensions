@@ -1,0 +1,136 @@
+{
+  "recorded": "2000-01-01T00:05:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "table": "rehearsal-table"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"CREATE DBT PROJECT \\\"{{RUN_}}\\\".\\\"PUBLIC\\\".\\\"{{NAME_}}\\\" FROM '@{{run_}}.PUBLIC.PROJECTS/project' DEFAULT_TARGET = 'prod' EXTERNAL_ACCESS_INTEGRATIONS = (\\\"EXAMPLE_INTEGRATION\\\") COMMENT = 'example-comment'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 202,
+      "contentType": "application/json",
+      "response": "{\"code\":\"333334\",\"message\":\"Asynchronous execution in progress. Use provided query id to perform query monitoring and management.\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001243\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001243\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/statements/01c0ffee-0000-4000-8000-000000001243",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001243\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001243\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW DBT PROJECTS LIKE '{{NAME_}}' IN SCHEMA \\\"{{RUN_}}\\\".\\\"PUBLIC\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[null,\"example-comment\",\"{{RUN_}}\",null,null,\"prod\",\"example-source-location-91\",null,\"[EXAMPLE_INTEGRATION]\",\"{{NAME_}}\",\"PUBLIC\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"auto_compile\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"database_name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"dbt_version\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_environment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_target\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_version_source_location_uri\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_writeback\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"external_access_integrations\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"schema_name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001244\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001244\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW DBT PROJECTS LIKE '{{NAME_}}' IN SCHEMA \\\"{{RUN_}}\\\".\\\"PUBLIC\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[null,\"example-comment\",\"{{RUN_}}\",null,null,\"prod\",\"example-source-location-91\",null,\"[EXAMPLE_INTEGRATION]\",\"{{NAME_}}\",\"PUBLIC\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"auto_compile\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"database_name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"dbt_version\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_environment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_target\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_version_source_location_uri\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_writeback\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"external_access_integrations\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"schema_name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001245\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001245\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW DBT PROJECTS LIKE '{{NAME_}}' IN SCHEMA \\\"{{RUN_}}\\\".\\\"PUBLIC\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[null,\"example-comment\",\"{{RUN_}}\",null,null,\"prod\",\"example-source-location-91\",null,\"[EXAMPLE_INTEGRATION]\",\"{{NAME_}}\",\"PUBLIC\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"auto_compile\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"database_name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"dbt_version\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_environment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_target\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_version_source_location_uri\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_writeback\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"external_access_integrations\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"schema_name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001246\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001246\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"ALTER DBT PROJECT \\\"{{RUN_}}\\\".\\\"PUBLIC\\\".\\\"{{NAME_}}\\\" SET COMMENT = 'updated project'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001247\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001247\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"ALTER DBT PROJECT \\\"{{RUN_}}\\\".\\\"PUBLIC\\\".\\\"{{NAME_}}\\\" DEPLOY FROM '@{{run_}}.PUBLIC.PROJECTS/project'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001248\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001248\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW DBT PROJECTS LIKE '{{NAME_}}' IN SCHEMA \\\"{{RUN_}}\\\".\\\"PUBLIC\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[null,\"updated project\",\"{{RUN_}}\",null,null,\"prod\",\"example-source-location-91\",null,\"[EXAMPLE_INTEGRATION]\",\"{{NAME_}}\",\"PUBLIC\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"auto_compile\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"database_name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"dbt_version\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_environment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_target\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_version_source_location_uri\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_writeback\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"external_access_integrations\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"schema_name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001249\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001249\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW DBT PROJECTS LIKE '{{NAME_}}' IN SCHEMA \\\"{{RUN_}}\\\".\\\"PUBLIC\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[null,\"updated project\",\"{{RUN_}}\",null,null,\"prod\",\"example-source-location-91\",null,\"[EXAMPLE_INTEGRATION]\",\"{{NAME_}}\",\"PUBLIC\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"auto_compile\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"database_name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"dbt_version\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_environment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_target\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_version_source_location_uri\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_writeback\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"external_access_integrations\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"schema_name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001250\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001250\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"ALTER DBT PROJECT \\\"{{RUN_}}\\\".\\\"PUBLIC\\\".\\\"{{NAME_}}\\\" SET COMMENT = 'out-of-band comment'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001251\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001251\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW DBT PROJECTS LIKE '{{NAME_}}' IN SCHEMA \\\"{{RUN_}}\\\".\\\"PUBLIC\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[null,\"out-of-band comment\",\"{{RUN_}}\",null,null,\"prod\",\"example-source-location-91\",null,\"[EXAMPLE_INTEGRATION]\",\"{{NAME_}}\",\"PUBLIC\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"auto_compile\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"database_name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"dbt_version\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_environment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_target\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_version_source_location_uri\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_writeback\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"external_access_integrations\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"schema_name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001252\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001252\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"ALTER DBT PROJECT \\\"{{RUN_}}\\\".\\\"PUBLIC\\\".\\\"{{NAME_}}\\\" SET COMMENT = 'updated project'\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001253\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001253\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW DBT PROJECTS LIKE '{{NAME_}}' IN SCHEMA \\\"{{RUN_}}\\\".\\\"PUBLIC\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[null,\"updated project\",\"{{RUN_}}\",null,null,\"prod\",\"example-source-location-91\",null,\"[EXAMPLE_INTEGRATION]\",\"{{NAME_}}\",\"PUBLIC\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"auto_compile\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"database_name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"dbt_version\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_environment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_target\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_version_source_location_uri\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_writeback\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"external_access_integrations\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"schema_name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001254\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001254\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW DBT PROJECTS LIKE '{{NAME_}}' IN SCHEMA \\\"{{RUN_}}\\\".\\\"PUBLIC\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[null,\"updated project\",\"{{RUN_}}\",null,null,\"prod\",\"example-source-location-91\",null,\"[EXAMPLE_INTEGRATION]\",\"{{NAME_}}\",\"PUBLIC\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"auto_compile\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"database_name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"dbt_version\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_environment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_target\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_version_source_location_uri\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_writeback\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"external_access_integrations\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"schema_name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001255\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001255\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"DROP DBT PROJECT IF EXISTS \\\"{{RUN_}}\\\".\\\"PUBLIC\\\".\\\"{{NAME_}}\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[[\"Statement executed successfully.\"]],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":1,\"partitionInfo\":[{\"rowCount\":1}],\"rowType\":[{\"name\":\"status\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001256\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001256\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/statements?nullable=true",
+      "body": "{\"statement\":\"SHOW DBT PROJECTS LIKE '{{NAME_}}' IN SCHEMA \\\"{{RUN_}}\\\".\\\"PUBLIC\\\"\",\"timeout\":60,\"parameters\":{\"multi_statement_count\":1}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"code\":\"090001\",\"data\":[],\"message\":\"Statement executed successfully.\",\"resultSetMetaData\":{\"format\":\"jsonv2\",\"numRows\":0,\"partitionInfo\":[{\"rowCount\":0}],\"rowType\":[{\"name\":\"auto_compile\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"comment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"database_name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"dbt_version\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_environment\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_target\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_version_source_location_uri\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"default_writeback\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"external_access_integrations\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"name\",\"nullable\":true,\"type\":\"text\"},{\"name\":\"schema_name\",\"nullable\":true,\"type\":\"text\"}]},\"sqlState\":\"00000\",\"statementHandle\":\"01c0ffee-0000-4000-8000-000000001257\",\"statementStatusUrl\":\"/api/v2/statements/01c0ffee-0000-4000-8000-000000001257\"}\n"
+    }
+  ]
+}

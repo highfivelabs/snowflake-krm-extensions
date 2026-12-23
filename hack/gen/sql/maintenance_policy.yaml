@@ -1,0 +1,26 @@
+kind: MaintenancePolicy
+terraform: [snowflake_maintenance_policy]
+scope: schema
+fields:
+  schedule: {type: string, required: true}
+  comment: {type: string}
+create: CREATE MAINTENANCE POLICY {@id} SCHEDULE = {schedule}[ COMMENT = {comment}]
+read:
+- statement: SHOW MAINTENANCE POLICIES LIKE {@like} IN SCHEMA {@parent}
+  match: {name: "{name}", database_name: "{database}", schema_name: "{schema}"}
+  columns: {comment: comment}
+- statement: DESCRIBE MAINTENANCE POLICY {@id}
+  properties: {name: property, value: value}
+  columns: {schedule: schedule}
+alter:
+  schedule: ALTER MAINTENANCE POLICY {@id} SET SCHEDULE = {schedule}
+  comment: ALTER MAINTENANCE POLICY {@id} SET COMMENT = {comment}
+unset:
+  comment: ALTER MAINTENANCE POLICY {@id} UNSET COMMENT
+delete: DROP MAINTENANCE POLICY IF EXISTS {@id}
+sample:
+  database: example_db
+  schema: example_schema
+  name: example_policy
+  schedule: "USING CRON 0 3 * * SUN America/Chicago"
+  comment: example-comment

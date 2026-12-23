@@ -1,0 +1,27 @@
+kind: DataMovementRule
+terraform: [snowflake_data_movement_rule]
+scope: schema
+fields:
+  type: {type: string, required: true, enum: [COPY_INTO_EXTERNAL_STAGE, COPY_INTO_INTERNAL_STAGE, SNOWSIGHT_UI, AGENT_ACCESS, UI_DOWNLOAD, PROGRAMMATIC_FETCH]}
+  max_rows: {type: expression, required: true}
+  comment: {type: string}
+create: CREATE DATA MOVEMENT RULE {@id} TYPE = {type} MAX_ROWS AS () RETURNS INTEGER -> {max_rows}[ COMMENT = {comment}]
+read:
+- statement: SHOW DATA MOVEMENT RULES LIKE {@like} IN SCHEMA {@parent}
+  match: {name: "{name}", database_name: "{database}", schema_name: "{schema}"}
+  columns: {type: type, comment: comment}
+- statement: DESCRIBE DATA MOVEMENT RULE {@id}
+  columns: {max_rows: max_rows_body}
+alter:
+  max_rows: ALTER DATA MOVEMENT RULE {@id} SET MAX_ROWS AS () RETURNS INTEGER -> {max_rows}
+  comment: ALTER DATA MOVEMENT RULE {@id} SET COMMENT = {comment}
+unset:
+  comment: ALTER DATA MOVEMENT RULE {@id} UNSET COMMENT
+delete: DROP DATA MOVEMENT RULE IF EXISTS {@id}
+sample:
+  database: example_db
+  schema: example_schema
+  name: example_rule
+  type: COPY_INTO_EXTERNAL_STAGE
+  max_rows: "(1000)"
+  comment: example-comment
