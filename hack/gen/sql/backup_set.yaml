@@ -1,0 +1,28 @@
+kind: BackupSet
+terraform: [snowflake_backup_set]
+scope: schema
+fields:
+  for_table: {type: name}
+  for_dynamic_table: {type: name}
+  for_schema: {type: name}
+  for_database: {type: identifier}
+  backup_policy: {type: name}
+  comment: {type: string}
+create: CREATE BACKUP SET {@id}[ FOR TABLE {for_table}][ FOR DYNAMIC TABLE {for_dynamic_table}][ FOR SCHEMA {for_schema}][ FOR DATABASE {for_database}][ WITH BACKUP POLICY {backup_policy}][ COMMENT = {comment}]
+read:
+- statement: SHOW BACKUP SETS LIKE {@like} IN SCHEMA {@parent}
+  match: {name: "{name}", database_name: "{database}", schema_name: "{schema}"}
+  columns: {backup_policy: backup_policy_database_name.backup_policy_schema_name.backup_policy_name, comment: comment}
+alter:
+  backup_policy: ALTER BACKUP SET {@id} APPLY BACKUP POLICY {backup_policy} FORCE
+  comment: ALTER BACKUP SET {@id} SET COMMENT = {comment}
+unset:
+  comment: ALTER BACKUP SET {@id} UNSET COMMENT
+delete: DROP BACKUP SET IF EXISTS {@id}
+sample:
+  database: example_db
+  schema: example_schema
+  name: example_backup_set
+  for_schema: example_db.example_schema
+  backup_policy: example_db.example_schema.example_policy
+  comment: example-comment

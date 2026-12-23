@@ -3,11 +3,4 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- backup.snowflake.hfl.dev_backupsets.yaml
-- data.snowflake.hfl.dev_datamovementpolicies.yaml
-- data.snowflake.hfl.dev_datamovementrules.yaml
-- dbt.snowflake.hfl.dev_dbtprojects.yaml
-- dcm.snowflake.hfl.dev_dcmprojects.yaml
 - failover.snowflake.hfl.dev_failovergroupsecondaries.yaml
-- maintenance.snowflake.hfl.dev_maintenancepolicies.yaml
-- notification.snowflake.hfl.dev_notificationintegrationwebhooks.yaml

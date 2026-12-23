@@ -1,9 +1,0 @@
-resource,tier,category,rationale,source
-snowflake_notification_integration_webhook,1,notifications,Webhook destinations are used for application and task notifications.,https://docs.snowflake.com/en/user-guide/notifications/about-notifications
-snowflake_failover_group_secondary,2,continuity,Replicates account objects for recovery in another account.,https://docs.snowflake.com/en/sql-reference/sql/create-failover-group
-snowflake_backup_set,2,continuity,Groups backups for recovery and retention.,https://docs.snowflake.com/en/sql-reference/sql/create-backup-set
-snowflake_data_movement_policy,3,data-movement,Defines policy for automated data movement.,provider 2.25.0 resource schema
-snowflake_data_movement_rule,3,data-movement,Defines a rule referenced by a data movement policy.,provider 2.25.0 resource schema
-snowflake_maintenance_policy,3,maintenance,Manages scheduled maintenance settings.,provider 2.25.0 resource schema
-snowflake_dbt_project,3,projects,Manages a dbt project inside Snowflake.,provider 2.25.0 resource schema
-snowflake_dcm_project,3,projects,Manages a declarative project inside Snowflake.,provider 2.25.0 resource schema

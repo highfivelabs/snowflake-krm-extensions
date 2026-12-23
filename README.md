@@ -7,11 +7,11 @@ publishes no Kubernetes operator for account objects such as databases,
 warehouses, roles and grants.
 
 The coverage inventory tracks 172 resource types from
-`snowflakedb/snowflake` 2.25.0. This repository adds **116 kinds** covering
-**163 Terraform types** and three more kinds from Snowflake's OpenAPI spec.
-The [coverage priority](docs/coverage/priority.csv) lists the next gaps.
+`snowflakedb/snowflake` 2.25.0. This repository adds **126 kinds** covering
+**170 Terraform types** and three more kinds from Snowflake's OpenAPI spec.
+"Terraform resources not covered" says why the last two are missing.
 
-**Limits.** Roles, accounts and managed (reader) accounts are read by listing (the REST API has no get-one for them) and grants are links: an AccountRoleGrant is applied with POST /roles/{name}/grants and removed with grants:revoke. Snowflake uppercases unquoted names, so case alone is not drift. Deleting an `Account` object drops the account with a 90-day grace period (`gracePeriodInDays=90`, the longest the API allows), in which an ORGADMIN can still restore it (`UNDROP ACCOUNT`). What the REST API has no resource for, 75 kinds manage with SQL instead (see "SQL kinds" below).
+**Limits.** Roles, accounts and managed (reader) accounts are read by listing (the REST API has no get-one for them) and grants are links: an AccountRoleGrant is applied with POST /roles/{name}/grants and removed with grants:revoke. Snowflake uppercases unquoted names, so case alone is not drift. Deleting an `Account` object drops the account with a 90-day grace period (`gracePeriodInDays=90`, the longest the API allows), in which an ORGADMIN can still restore it (`UNDROP ACCOUNT`). What the REST API has no resource for, 84 kinds manage with SQL instead (see "SQL kinds" below).
 
 **Kinds Snowflake cannot update.** 28 kinds have no update in the REST API (no `ALTER`). By default a changed spec is reported, not applied: the object goes `Ready=False` (`SyncFailed`, "cannot be updated in place") and nothing is sent until the spec matches again or you delete and recreate the object. Twelve kinds that hold definitions, not data, may opt in, per object, to applying a change with `CREATE OR REPLACE` (the create call again with `createMode=orReplace`):
 
@@ -92,6 +92,7 @@ and pass `--groups` to the manager.
 | `api.snowflake.hfl.dev/v1alpha1` `ApiIntegrationGitRepositoryPrivateLink` | `snowflake_api_integration_git_repository_private_link` | sql (object) | `SQL: CREATE API INTEGRATION` |
 | `authentication.snowflake.hfl.dev/v1alpha1` `AuthenticationPolicy` | `snowflake_authentication_policy` | sql (object) | `SQL: CREATE AUTHENTICATION POLICY` |
 | `backup.snowflake.hfl.dev/v1alpha1` `BackupPolicy` | `snowflake_backup_policy` | sql (object) | `SQL: CREATE BACKUP POLICY` |
+| `backup.snowflake.hfl.dev/v1alpha1` `BackupSet` | `snowflake_backup_set` | sql (object) | `SQL: CREATE BACKUP SET` |
 | `catalog.snowflake.hfl.dev/v1alpha1` `CatalogIntegration` | `snowflake_catalog_integration_aws_glue`, `snowflake_catalog_integration_iceberg_rest`, `snowflake_catalog_integration_object_storage`, `snowflake_catalog_integration_open_catalog` | crud | `GET /api/v2/catalog-integrations/{name}` |
 | `code.snowflake.hfl.dev/v1alpha1` `CodeBundle` | `snowflake_code_bundle` | crud | `GET /api/v2/databases/{database}/schemas/{schema}/code-bundles/{name}` |
 | `compute.snowflake.hfl.dev/v1alpha1` `ComputePool` | `snowflake_compute_pool` | crud | `GET /api/v2/compute-pools/{name}` |
@@ -101,11 +102,15 @@ and pass `--groups` to the manager.
 | `cortex.snowflake.hfl.dev/v1alpha1` `CortexSearchService` | `snowflake_cortex_search_service` | crud | `GET /api/v2/databases/{database}/schemas/{schema}/cortex-search-services/{name}` |
 | `current.snowflake.hfl.dev/v1alpha1` `CurrentAccount` | `snowflake_current_account` | sql (set, field by field) | `SQL: ALTER ACCOUNT SET` |
 | `current.snowflake.hfl.dev/v1alpha1` `CurrentOrganizationAccount` | `snowflake_current_organization_account` | sql (set, field by field) | `SQL: ALTER ORGANIZATION ACCOUNT SET` |
+| `data.snowflake.hfl.dev/v1alpha1` `DataMovementPolicy` | `snowflake_data_movement_policy` | sql (object) | `SQL: CREATE DATA MOVEMENT POLICY` |
+| `data.snowflake.hfl.dev/v1alpha1` `DataMovementRule` | `snowflake_data_movement_rule` | sql (object) | `SQL: CREATE DATA MOVEMENT RULE` |
 | `database.snowflake.hfl.dev/v1alpha1` `Database` | `snowflake_database` | crud | `GET /api/v2/databases/{name}` |
 | `database.snowflake.hfl.dev/v1alpha1` `DatabaseRole` | `snowflake_database_role` | crud | `GET /api/v2/databases/{database}/database-roles` |
 | `database.snowflake.hfl.dev/v1alpha1` `DatabaseRoleGrant` | `snowflake_grant_database_role`, `snowflake_grant_privileges_to_database_role` | assoc | `GET /api/v2/databases/{database}/database-roles/{name}/grants` |
 | `database.snowflake.hfl.dev/v1alpha1` `SecondaryDatabase` | `snowflake_secondary_database` | sql (object) | `SQL: CREATE DATABASE AS` |
 | `database.snowflake.hfl.dev/v1alpha1` `SharedDatabase` | `snowflake_shared_database` | sql (object) | `SQL: CREATE DATABASE FROM` |
+| `dbt.snowflake.hfl.dev/v1alpha1` `DbtProject` | `snowflake_dbt_project` | sql (object) | `SQL: CREATE DBT PROJECT` |
+| `dcm.snowflake.hfl.dev/v1alpha1` `DcmProject` | `snowflake_dcm_project` | sql (object) | `SQL: CREATE DCM PROJECT` |
 | `dynamic.snowflake.hfl.dev/v1alpha1` `DynamicTable` | `snowflake_dynamic_table` | crud | `GET /api/v2/databases/{database}/schemas/{schema}/dynamic-tables/{name}` |
 | `external.snowflake.hfl.dev/v1alpha1` `ExternalAccessIntegration` | `snowflake_external_access_integration` | sql (object) | `SQL: CREATE EXTERNAL ACCESS INTEGRATION` |
 | `external.snowflake.hfl.dev/v1alpha1` `ExternalFunction` | `snowflake_external_function` | sql (object) | `SQL: CREATE EXTERNAL FUNCTION` |
@@ -130,6 +135,7 @@ and pass `--groups` to the manager.
 | `job.snowflake.hfl.dev/v1alpha1` `JobService` | `snowflake_job_service` | sql (object) | `SQL: EXECUTE JOB SERVICE IN` |
 | `join.snowflake.hfl.dev/v1alpha1` `JoinPolicy` | `snowflake_join_policy` | sql (object) | `SQL: DESCRIBE JOIN POLICY` |
 | `listing.snowflake.hfl.dev/v1alpha1` `Listing` | `snowflake_listing` | sql (object) | `SQL: CREATE EXTERNAL LISTING` |
+| `maintenance.snowflake.hfl.dev/v1alpha1` `MaintenancePolicy` | `snowflake_maintenance_policy` | sql (object) | `SQL: CREATE MAINTENANCE POLICY` |
 | `managed.snowflake.hfl.dev/v1alpha1` `ManagedAccount` | `snowflake_managed_account` | crud | `GET /api/v2/managed-accounts` |
 | `masking.snowflake.hfl.dev/v1alpha1` `MaskingPolicy` | `snowflake_masking_policy` | sql (object) | `SQL: CREATE MASKING POLICY` |
 | `materialized.snowflake.hfl.dev/v1alpha1` `MaterializedView` | `snowflake_materialized_view` | sql (object) | `SQL: MATERIALIZED VIEW` |
@@ -138,6 +144,7 @@ and pass `--groups` to the manager.
 | `network.snowflake.hfl.dev/v1alpha1` `NetworkPolicyAttachment` | `snowflake_network_policy_attachment` | sql (set) | `SQL: ALTER USER SET` |
 | `network.snowflake.hfl.dev/v1alpha1` `NetworkRule` | `snowflake_network_rule` | crud | `GET /api/v2/databases/{database}/schemas/{schema}/network-rules/{name}` |
 | `notebook.snowflake.hfl.dev/v1alpha1` `Notebook` | `snowflake_notebook` | crud | `GET /api/v2/databases/{database}/schemas/{schema}/notebooks/{name}` |
+| `notification.snowflake.hfl.dev/v1alpha1` `NotificationIntegrationWebhook` | `snowflake_notification_integration_webhook` | sql (object) | `SQL: CREATE NOTIFICATION INTEGRATION` |
 | `notification.snowflake.hfl.dev/v1alpha1` `NotificationIntegration` | `snowflake_notification_integration`, `snowflake_email_notification_integration`, and the [email and queue variants below](#notification-integrations) | crud | `GET /api/v2/notification-integrations/{name}` |
 | `notification.snowflake.hfl.dev/v1alpha1` `NotificationIntegrationInboundMultiQueue` | `snowflake_notification_integration_inbound_multi_queue` | sql (object) | `SQL: DESCRIBE NOTIFICATION INTEGRATION` |
 | `oauth.snowflake.hfl.dev/v1alpha1` `OauthIntegrationForCustomClients` | `snowflake_oauth_integration_for_custom_clients` | sql (object) | `SQL: CREATE SECURITY INTEGRATION` |
@@ -238,7 +245,7 @@ Deletion drops the integration and affects pipes that use it.
 
 ### SQL kinds
 
-75 kinds stand in for Terraform types Snowflake's REST API has no resource
+84 kinds stand in for Terraform types Snowflake's REST API has no resource
 for (or, for a few, has one only on another call than its kind's). Like
 Terraform's provider, they use SQL: each statement goes to the SQL API
 (`POST /api/v2/statements`, the same host, token and token type as the REST
@@ -420,22 +427,35 @@ required. Each kind reads the policy body with `DESCRIBE` and repairs
 changes to the body and comment with `ALTER`. Configure attachment and
 grants on the applicable Snowflake objects separately.
 
+These SQL kinds ran on the fake only, never against a Snowflake account:
+
+- `BackupSet` backs up one table, dynamic table, schema or database, which
+  cannot be changed. Applying a backup policy with a retention lock cannot be
+  undone, here or by Snowflake. Removing `backup_policy` from the spec does
+  not detach it: Snowflake has no statement for that.
+- `MaintenancePolicy` and `DcmProject` manage the definition only: attach the
+  policy, and deploy the project, separately.
+- `DbtProject`'s `from` is one location string (Terraform splits it into
+  blocks). Any change to the spec deploys it again; new files at the same
+  location alone are not noticed.
+- `DataMovementRule`'s `max_rows` is kept as written, parentheses included.
+  `DataMovementPolicy`'s rule lists are not watched for changes made
+  elsewhere: Snowflake answers only the rules' last names.
+- `NotificationIntegrationWebhook` never reads its URL, secret name, body or
+  headers back. Give a
+  URL that holds a secret through `spec.secretRefs.webhook_url`, or use the
+  `SNOWFLAKE_WEBHOOK_SECRET` placeholder with `webhook_secret`; in a header
+  value use only the placeholder.
+
 ### Terraform resources not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-9 of the 172 Terraform gap types have no kind: 8 are drafts (generated, never reconciled; each open item in `zz_generated.report.md`), and 1 is not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+2 of the 172 Terraform gap types have no kind: 1 is a draft (generated, never reconciled; each open item in `zz_generated.report.md`), and 1 is not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
-| `snowflake_backup_set` | draft `BackupSet` | The pinned REST spec has no backup-set endpoint. Confirm SQL lifecycle and retention behavior. |
-| `snowflake_data_movement_policy` | draft `DataMovementPolicy` | The pinned REST spec has no data-movement-policy endpoint. Confirm SQL lifecycle and rule references. |
-| `snowflake_data_movement_rule` | draft `DataMovementRule` | The pinned REST spec has no data-movement-rule endpoint. Confirm SQL argument types and observed state. |
-| `snowflake_dbt_project` | draft `DbtProject` | The pinned REST spec has no dbt-project endpoint. Confirm stage source, deployment and version behavior over SQL. |
-| `snowflake_dcm_project` | draft `DcmProject` | The pinned REST spec has no DCM-project endpoint. Confirm the SQL lifecycle and project parameters. |
 | `snowflake_execute` | not built | Runs the `execute`, `revert` and `query` statements its configuration holds, as written. A kind for it would let anyone allowed to create the kind run any SQL with the role the manager connects as; no template can check SQL that is free text. Not built: the owner's call whether to offer it at all (for example only behind a manager flag that is off by default). |
-| `snowflake_failover_group_secondary` | draft `FailoverGroupSecondary` | The pinned REST spec has no secondary failover group endpoint. Observe the replica through SQL and keep promotion explicit. |
-| `snowflake_maintenance_policy` | draft `MaintenancePolicy` | The pinned REST spec has no maintenance-policy endpoint. Confirm the SQL lifecycle and scheduled settings. |
-| `snowflake_notification_integration_webhook` | draft `NotificationIntegrationWebhook` | The destination URL is a sensitive provider field and needs secret input and status redaction before this variant can be offered. |
+| `snowflake_failover_group_secondary` | draft `FailoverGroupSecondary` | SHOW FAILOVER GROUPS also lists the linked groups of other accounts, so a replica of the same name elsewhere would hide that this account's is gone. Needs a read that tells the connected account's row apart. |
 <!-- END generated: not covered -->
 
 ## For agents (MCP)

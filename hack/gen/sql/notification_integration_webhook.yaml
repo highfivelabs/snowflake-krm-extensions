@@ -1,0 +1,41 @@
+kind: NotificationIntegrationWebhook
+terraform: [snowflake_notification_integration_webhook]
+scope: account
+fields:
+  enabled: {type: boolean, required: true}
+  webhook_url: {type: string, required: true}
+  webhook_secret: {type: name}
+  webhook_body_template: {type: string}
+  webhook_headers:
+    type: objects
+    item:
+      template: "{header} = {value}"
+      fields:
+        header: {type: string, required: true}
+        value: {type: string, required: true}
+  comment: {type: string}
+create: CREATE NOTIFICATION INTEGRATION {@id} TYPE = WEBHOOK ENABLED = {enabled} WEBHOOK_URL = {webhook_url}[ WEBHOOK_SECRET = {webhook_secret}][ WEBHOOK_BODY_TEMPLATE = {webhook_body_template}][ WEBHOOK_HEADERS = ({webhook_headers})][ COMMENT = {comment}]
+read:
+- statement: SHOW NOTIFICATION INTEGRATIONS LIKE {@like}
+  match: {name: "{name}", type: WEBHOOK}
+  columns: {enabled: enabled, comment: comment}
+alter:
+  enabled: ALTER NOTIFICATION INTEGRATION {@id} SET ENABLED = {enabled}
+  webhook_url: ALTER NOTIFICATION INTEGRATION {@id} SET WEBHOOK_URL = {webhook_url}
+  webhook_secret: ALTER NOTIFICATION INTEGRATION {@id} SET WEBHOOK_SECRET = {webhook_secret}
+  webhook_body_template: ALTER NOTIFICATION INTEGRATION {@id} SET WEBHOOK_BODY_TEMPLATE = {webhook_body_template}
+  webhook_headers: ALTER NOTIFICATION INTEGRATION {@id} SET WEBHOOK_HEADERS = ({webhook_headers})
+  comment: ALTER NOTIFICATION INTEGRATION {@id} SET COMMENT = {comment}
+unset:
+  webhook_secret: ALTER NOTIFICATION INTEGRATION {@id} UNSET WEBHOOK_SECRET
+  webhook_body_template: ALTER NOTIFICATION INTEGRATION {@id} UNSET WEBHOOK_BODY_TEMPLATE
+  webhook_headers: ALTER NOTIFICATION INTEGRATION {@id} UNSET WEBHOOK_HEADERS
+  comment: ALTER NOTIFICATION INTEGRATION {@id} UNSET COMMENT
+delete: DROP NOTIFICATION INTEGRATION IF EXISTS {@id}
+sample:
+  name: example_webhook
+  enabled: true
+  webhook_url: https://hooks.slack.com/services/SNOWFLAKE_WEBHOOK_SECRET
+  webhook_secret: example_db.example_schema.example_secret
+  webhook_headers: [{header: Content-Type, value: application/json}]
+  comment: example-comment

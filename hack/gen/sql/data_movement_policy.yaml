@@ -1,0 +1,27 @@
+kind: DataMovementPolicy
+terraform: [snowflake_data_movement_policy]
+scope: schema
+fields:
+  enforce_rules: {type: names}
+  alert_rules: {type: names}
+  comment: {type: string}
+create: CREATE DATA MOVEMENT POLICY {@id}[ ENFORCE_RULES = ({enforce_rules})][ ALERT_RULES = ({alert_rules})][ COMMENT = {comment}]
+read:
+- statement: SHOW DATA MOVEMENT POLICIES LIKE {@like} IN SCHEMA {@parent}
+  match: {name: "{name}", database_name: "{database}", schema_name: "{schema}"}
+  columns: {comment: comment}
+alter:
+  enforce_rules: ALTER DATA MOVEMENT POLICY {@id} SET ENFORCE_RULES = ({enforce_rules})
+  alert_rules: ALTER DATA MOVEMENT POLICY {@id} SET ALERT_RULES = ({alert_rules})
+  comment: ALTER DATA MOVEMENT POLICY {@id} SET COMMENT = {comment}
+unset:
+  enforce_rules: ALTER DATA MOVEMENT POLICY {@id} UNSET ENFORCE_RULES
+  alert_rules: ALTER DATA MOVEMENT POLICY {@id} UNSET ALERT_RULES
+  comment: ALTER DATA MOVEMENT POLICY {@id} UNSET COMMENT
+delete: DROP DATA MOVEMENT POLICY IF EXISTS {@id}
+sample:
+  database: example_db
+  schema: example_schema
+  name: example_policy
+  enforce_rules: [example_db.example_schema.example_rule]
+  comment: example-comment

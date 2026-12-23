@@ -21,6 +21,7 @@ resources:
 - artifact.snowflake.hfl.dev_artifactrepositories.yaml
 - authentication.snowflake.hfl.dev_authenticationpolicies.yaml
 - backup.snowflake.hfl.dev_backuppolicies.yaml
+- backup.snowflake.hfl.dev_backupsets.yaml
 - catalog.snowflake.hfl.dev_catalogintegrations.yaml
 - code.snowflake.hfl.dev_codebundles.yaml
 - compute.snowflake.hfl.dev_computepools.yaml
@@ -31,11 +32,15 @@ resources:
 - cortex.snowflake.hfl.dev_cortexsearchservices.yaml
 - current.snowflake.hfl.dev_currentaccounts.yaml
 - current.snowflake.hfl.dev_currentorganizationaccounts.yaml
+- data.snowflake.hfl.dev_datamovementpolicies.yaml
+- data.snowflake.hfl.dev_datamovementrules.yaml
 - database.snowflake.hfl.dev_databaserolegrants.yaml
 - database.snowflake.hfl.dev_databaseroles.yaml
 - database.snowflake.hfl.dev_databases.yaml
 - database.snowflake.hfl.dev_secondarydatabases.yaml
 - database.snowflake.hfl.dev_shareddatabases.yaml
+- dbt.snowflake.hfl.dev_dbtprojects.yaml
+- dcm.snowflake.hfl.dev_dcmprojects.yaml
 - dynamic.snowflake.hfl.dev_dynamictables.yaml
 - event.snowflake.hfl.dev_eventtables.yaml
 - external.snowflake.hfl.dev_externalaccessintegrations.yaml
@@ -61,6 +66,7 @@ resources:
 - job.snowflake.hfl.dev_jobservices.yaml
 - join.snowflake.hfl.dev_joinpolicies.yaml
 - listing.snowflake.hfl.dev_listings.yaml
+- maintenance.snowflake.hfl.dev_maintenancepolicies.yaml
 - managed.snowflake.hfl.dev_managedaccounts.yaml
 - masking.snowflake.hfl.dev_maskingpolicies.yaml
 - materialized.snowflake.hfl.dev_materializedviews.yaml
@@ -71,6 +77,7 @@ resources:
 - notebook.snowflake.hfl.dev_notebooks.yaml
 - notification.snowflake.hfl.dev_notificationintegrationinboundmultiqueues.yaml
 - notification.snowflake.hfl.dev_notificationintegrations.yaml
+- notification.snowflake.hfl.dev_notificationintegrationwebhooks.yaml
 - oauth.snowflake.hfl.dev_oauthintegrationforcustomclientses.yaml
 - oauth.snowflake.hfl.dev_oauthintegrationforpartnerapplicationses.yaml
 - object.snowflake.hfl.dev_objectparameters.yaml

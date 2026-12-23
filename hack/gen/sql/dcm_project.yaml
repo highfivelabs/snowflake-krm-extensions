@@ -1,0 +1,27 @@
+kind: DcmProject
+terraform: [snowflake_dcm_project]
+scope: schema
+fields:
+  log_level: {type: keyword, enum: [TRACE, DEBUG, INFO, WARN, ERROR, FATAL, "OFF"]}
+  comment: {type: string}
+create: CREATE DCM PROJECT {@id}[ LOG_LEVEL = {log_level}][ COMMENT = {comment}]
+read:
+- statement: SHOW DCM PROJECTS LIKE {@like} IN SCHEMA {@parent}
+  match: {name: "{name}", database_name: "{database}", schema_name: "{schema}"}
+  columns: {comment: comment}
+- statement: SHOW PARAMETERS LIKE 'LOG_LEVEL' IN DCM PROJECT {@id}
+  match: {key: LOG_LEVEL}
+  columns: {log_level: value}
+alter:
+  log_level: ALTER DCM PROJECT {@id} SET LOG_LEVEL = {log_level}
+  comment: ALTER DCM PROJECT {@id} SET COMMENT = {comment}
+unset:
+  log_level: ALTER DCM PROJECT {@id} UNSET LOG_LEVEL
+  comment: ALTER DCM PROJECT {@id} UNSET COMMENT
+delete: DROP DCM PROJECT IF EXISTS {@id}
+sample:
+  database: example_db
+  schema: example_schema
+  name: example_project
+  log_level: INFO
+  comment: example-comment
