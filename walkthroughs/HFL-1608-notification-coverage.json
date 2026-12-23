@@ -1,0 +1,37 @@
+{
+  "summary": "Expose email and cloud-queue configuration on the existing NotificationIntegration kind, and refresh Snowflake Terraform coverage to provider 2.25.0.",
+  "primer": {
+    "question": "How does an operator bring an email or cloud-queue notification integration into Kubernetes?",
+    "use_cases": [
+      {
+        "name": "Send task alerts to a Pub/Sub topic",
+        "teams": ["Data platform"],
+        "resources": ["NotificationIntegration/task-alerts"],
+        "decided": ["Select the outbound Pub/Sub hook and set the topic name through the existing Snowflake Connection."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Use the existing notification kind and Snowflake API",
+      "rationale": "Snowflake represents each supported destination as a discriminator variant of one notification integration. The CRD exposes the existing email and queue variants' input fields.",
+      "example": "An operator sets the Pub/Sub topic when creating a notification integration. The controller relays that field to Snowflake and reads the integration back.",
+      "eli5": "One Kubernetes kind supports several destinations. Pick the destination type and fill in its settings.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Pub/Sub hook settings",
+          "code": "spec:\n  name: TASK_ALERTS\n  enabled: false\n  notification_hook:\n    type: QUEUE_GCP_PUBSUB_OUTBOUND\n    gcp_pubsub_topic_name: projects/example-project/topics/task-alerts"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The Snowflake role and the destination's cloud permissions still determine whether the integration can deliver notifications. The Kubernetes manager retains its existing permissions.",
+    "The webhook URL can carry credentials. Webhook URL configuration remains a draft pending secret-safe handling.",
+    "The pinned REST spec has no update operation for notification integrations. The controller reports changed settings as drift."
+  ],
+  "questions": []
+}

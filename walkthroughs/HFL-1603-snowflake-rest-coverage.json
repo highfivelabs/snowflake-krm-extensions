@@ -1,0 +1,57 @@
+{
+  "summary": "Add ArtifactRepository, EventTable and ServiceFunction so Kubernetes can manage the three remaining configuration resources counted in the pinned Snowflake REST API coverage report.",
+  "primer": {
+    "question": "How can a Snowflake operator manage these three API resources through the existing Kubernetes controller?",
+    "use_cases": [
+      {
+        "name": "Provision a telemetry table",
+        "teams": [
+          "Data platform"
+        ],
+        "resources": [
+          "EventTable/telemetry"
+        ],
+        "decided": [
+          "Use the REST create, read and delete operations. Report changes as drift when the API has no update operation."
+        ],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Generate the kinds from named OpenAPI paths",
+      "rationale": "The pinned spec describes the resource shapes and lifecycle operations. Explicit path selection keeps Terraform coverage counts tied to actual Terraform resource names.",
+      "example": "An operator creates an EventTable that names the database and schema. The manager uses those fields and the table name to address it in Snowflake.",
+      "eli5": "The controller can use the API description to manage a table that has no Terraform equivalent.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "Event table manifest",
+          "code": "apiVersion: event.snowflake.hfl.dev/v1alpha1\nkind: EventTable\nmetadata:\n  name: telemetry\nspec:\n  database: OBSERVABILITY\n  schema: PUBLIC\n  name: TELEMETRY"
+        }
+      ]
+    },
+    {
+      "title": "Grant the manager only the reconciliation verbs for each new kind",
+      "rationale": "Kubernetes checks the API group, resource and subresource independently. Named rules grant the existing manager access to the new custom resources, status and finalizers.",
+      "example": "The manager can watch EventTable objects, update their readiness and remove the finalizer after Snowflake deletes the table.",
+      "eli5": "The controller gets the permissions it needs to do its job for the three new kinds.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "title": "EventTable status access",
+          "code": "apiGroups: [event.snowflake.hfl.dev]\nresources: [eventtables/status]\nverbs: [get, update, patch]"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "A Connection's Snowflake role determines which external resources the controller may manage. The new rules use the existing Connection and Secret permissions.",
+    "Deleting an EventTable custom resource can drop the Snowflake table. The kind reports drift for updates and has no automatic replacement.",
+    "The three new kinds have been exercised against the fake API. Their Snowflake lifecycle still needs authorized live validation."
+  ],
+  "questions": []
+}

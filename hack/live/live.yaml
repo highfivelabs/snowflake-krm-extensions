@@ -570,3 +570,36 @@ kinds:
 
 - kind: CurrentOrganizationAccount
   skip: "the organization account's settings (it needs a connection to the organization account, which the trial is not); live runs never change an account's settings"
+
+- kind: ArtifactRepository
+  skip: "needs an API integration configured for a Python package index"
+  replaceSample: true
+  spec: {database: "{{run_}}", schema: PUBLIC, name: "{{name_}}", type: PIP, api_integration: PACKAGE_INDEX, comment: first}
+  change: {comment: second}
+  driftFull: true
+
+- kind: EventTable
+  skip: "the event-table lifecycle has only been rehearsed against the fake API"
+  replaceSample: true
+  spec: {database: "{{run_}}", schema: PUBLIC, name: "{{name_}}", comment: first}
+
+- kind: ServiceFunction
+  skip: "needs a running Snowpark Container Services endpoint"
+  replaceSample: true
+  spec:
+    database: "{{run_}}"
+    schema: PUBLIC
+    name: "{{name_}}"
+    function_type: service-function
+    arguments: [{name: INPUT, datatype: VARCHAR}]
+    returns: VARCHAR
+    service: DEMO_SERVICE
+    endpoint: demo
+    path: /echo
+
+- kind: NotificationIntegrationInboundMultiQueue
+  skip: "needs configured Snowpipe queues in real cloud accounts"
+  spec:
+    name: "{{name_}}"
+  change: {active: secondary}
+  drift: primary
